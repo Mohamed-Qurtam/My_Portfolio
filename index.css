@@ -486,8 +486,10 @@ html[data-theme="light"] .nav__theme-btn {
   position: relative;
   cursor: pointer;
   user-select: none;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.15s ease, filter 0.15s ease, transform 0.15s ease;
+  min-height: 1.5em;
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 [data-role-title]:hover {
@@ -2245,6 +2247,8 @@ button.knob,
 #phoneRevealBtn {
   --size: clamp(76px, 11vw, 104px);
   display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 0.95rem;
@@ -2275,12 +2279,14 @@ button.knob,
   color: var(--text-secondary);
   transition: color 0.3s ease;
   white-space: nowrap;
+  flex-shrink: 0 !important;
 }
 
 .knob__dial {
   position: relative;
   width: var(--size);
   aspect-ratio: 1;
+  flex-shrink: 0 !important;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -2783,6 +2789,8 @@ html[data-theme="light"] .contact {
   #phoneRevealBtn {
     --size: clamp(52px, 18vw, 68px) !important;
     gap: 0.4rem !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
   }
 
   .knob__label {

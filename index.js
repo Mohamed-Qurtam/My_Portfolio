@@ -405,17 +405,15 @@
 
     if (!el.dataset.qtRoleBound) {
       el.dataset.qtRoleBound = '1';
-      const triggerReplay = (e) => {
-        if (e) e.stopPropagation();
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
         replayRole();
-      };
-      el.addEventListener('click', triggerReplay);
-      el.addEventListener('touchstart', triggerReplay, { passive: true });
-      el.addEventListener('pointerdown', triggerReplay);
+      });
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          triggerReplay(e);
+          e.stopPropagation();
+          replayRole();
         }
       });
     }
@@ -1815,34 +1813,50 @@
   /* ------------------------------------------------------------------ *
    * Typewriter Role Title on Load & On Click (Pic 4)
    * ------------------------------------------------------------------ */
-  let typeRoleTimer = null;
+  let typeRoleRaf = null;
   function typeRole() {
     const el = (S.role && S.role.el) || document.querySelector(CONFIG.roleSelector) || document.querySelector('[data-role-title]');
     if (!el) return;
     const fullText = (S.role && S.role.text) || CONFIG.roleText || 'Network & Security Engineer';
 
-    if (typeRoleTimer) {
-      clearInterval(typeRoleTimer);
-      typeRoleTimer = null;
+    if (typeRoleRaf) {
+      cancelAnimationFrame(typeRoleRaf);
+      typeRoleRaf = null;
     }
+
+    if (reduceMotion) {
+      el.textContent = fullText;
+      return;
+    }
+
     el.textContent = '';
+    const textNode = document.createTextNode('');
     const cursor = document.createElement('span');
     cursor.className = 'role-cursor';
     cursor.textContent = '|';
     cursor.setAttribute('aria-hidden', 'true');
     cursor.style.cssText = 'color:var(--accent,#3fb883);margin-left:3px;display:inline-block;animation:roleCursorBlink 0.75s infinite;';
+    el.appendChild(textNode);
     el.appendChild(cursor);
 
-    let i = 0;
-    typeRoleTimer = setInterval(() => {
-      if (i < fullText.length) {
-        cursor.before(fullText.charAt(i));
-        i++;
-      } else {
-        clearInterval(typeRoleTimer);
-        typeRoleTimer = null;
+    const speedMs = CONFIG.typeSpeedMs || 28;
+    const startTime = performance.now();
+    let lastCount = 0;
+
+    function step(now) {
+      const count = Math.min(fullText.length, Math.floor((now - startTime) / speedMs) + 1);
+      if (count !== lastCount) {
+        textNode.nodeValue = fullText.slice(0, count);
+        lastCount = count;
       }
-    }, CONFIG.typeSpeedMs || 42);
+      if (count < fullText.length) {
+        typeRoleRaf = requestAnimationFrame(step);
+      } else {
+        typeRoleRaf = null;
+      }
+    }
+
+    typeRoleRaf = requestAnimationFrame(step);
   }
 
   function replayRole() {
@@ -2547,11 +2561,14 @@
     btn.dataset.qtFeatInit = '1';
     var label = btn.querySelector('.certs-showall-btn__label');
     var count = btn.querySelector('.certs-showall-btn__count');
+    var totalCards = document.querySelectorAll('#certsList .cert-card-clean').length || 34;
+    var featuredCards = document.querySelectorAll('#certsList .cert-card-clean[data-featured="1"]').length || 6;
+    var extraCount = Math.max(0, totalCards - featuredCards);
     btn.addEventListener('click', function () {
       var expanded = document.body.classList.toggle('certs-expanded');
       btn.setAttribute('aria-expanded', String(expanded));
-      if (label) label.textContent = expanded ? 'Show featured six only' : 'Show all 31 credentials';
-      if (count) count.textContent = expanded ? '−26' : '+26';
+      if (label) label.textContent = expanded ? 'Show featured six only' : ('Show all ' + totalCards + ' credentials');
+      if (count) count.textContent = expanded ? ('\u2212' + extraCount) : ('+' + extraCount);
     });
   }
 
