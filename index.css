@@ -2727,12 +2727,38 @@ html[data-theme="light"] .contact {
     order: -1;
   }
 
-  /* Contact knob mobile adjustments (Pic 1) */
-  .knob {
-    --size: clamp(60px, 14vw, 76px);
-  }
+  /* Contact knob mobile adjustments: stack dials and labels centered */
   .knob-row {
-    gap: clamp(0.6rem, 2.5vw, 1.25rem);
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    gap: clamp(0.75rem, 2.5vw, 1.5rem) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    margin-block: 1.25rem !important;
+  }
+  .knob,
+  button.knob,
+  #phoneRevealBtn {
+    --size: clamp(52px, 12vw, 68px) !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 0.45rem !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-width: var(--size) !important;
+  }
+  .knob__dial {
+    order: 1 !important;
+  }
+  .knob__label {
+    order: 2 !important;
+    font-size: 0.65rem !important;
+    letter-spacing: 0.08em !important;
+    text-align: center !important;
+    white-space: nowrap !important;
   }
   .contact-details {
     flex-direction: column;
@@ -2771,15 +2797,15 @@ html[data-theme="light"] .contact {
     grid-template-columns: 1fr;
   }
 
-  /* Contact knob icons: responsive 1-line strip on phone view (Pic 1) */
+  /* Contact knob icons: responsive column dials on mobile devices */
   .knob-row {
     display: flex !important;
-    flex-wrap: nowrap !important;
-    justify-content: space-around !important;
-    align-items: center !important;
-    gap: 0.35rem !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    gap: clamp(0.5rem, 2vw, 1rem) !important;
     width: 100% !important;
-    max-width: 380px !important;
+    max-width: 100% !important;
     margin-inline: auto !important;
     margin-block: 1rem !important;
   }
@@ -2787,15 +2813,25 @@ html[data-theme="light"] .contact {
   .knob,
   button.knob,
   #phoneRevealBtn {
-    --size: clamp(52px, 18vw, 68px) !important;
-    gap: 0.4rem !important;
-    flex-direction: row !important;
+    --size: clamp(48px, 15vw, 62px) !important;
+    flex-direction: column !important;
     flex-wrap: nowrap !important;
+    gap: 0.4rem !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-width: var(--size) !important;
+  }
+
+  .knob__dial {
+    order: 1 !important;
   }
 
   .knob__label {
-    font-size: 0.62rem !important;
-    letter-spacing: 0.08em !important;
+    order: 2 !important;
+    font-size: 0.58rem !important;
+    letter-spacing: 0.06em !important;
+    text-align: center !important;
+    white-space: nowrap !important;
   }
 
   .contact-icons {

@@ -30,10 +30,15 @@
   window.__qtIndex = true;
 
   /* Force page to start from top on every load/reload */
-  if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-  }
-  window.scrollTo(0, 0);
+  try {
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+  } catch (e) {}
 
   /* ------------------------------------------------------------------ *
    * CONFIG
@@ -432,7 +437,11 @@
       S.revealed = true;
       S.role.el.setAttribute('data-qt-role', 'done');
     }
-    typeRole();
+    // Only type if it hasn't started yet
+    if (!S.roleStarted) {
+      S.roleStarted = true;
+      typeRole();
+    }
   }
 
   /* ------------------------------------------------------------------ *
@@ -2627,20 +2636,21 @@
       }
 
       window.__mqDebug[spec.sel] = { ticks: 0, elapsed: 0, half: 0, visible: null, hovered: null };
-      // الموضع محسوب من الزمن المتراكم — يصحح نفسه عند أي throttle
       function tick(now) {
         if (last === null) last = now;
         var dt = Math.max(0, Math.min(now - last, 200));
         last = now;
         if (!hovered && visible && half > 0) elapsed += dt;
-        /* الموضع من نسبة الزمن داخل الدورة — ثابت السرعة مهما تغير عرض المحتوى */
         var p = (elapsed % (spec.duration * 1000)) / (spec.duration * 1000) * half;
         track.style.transform = 'translate3d(' + (-(half - p)).toFixed(2) + 'px, 0, 0)';
         if (window.__mqDebug) { var d = window.__mqDebug[spec.sel]; d.ticks++; d.elapsed = Math.round(elapsed); d.half = Math.round(half); d.visible = visible; d.hovered = hovered; }
       }
       function step(now) { tick(now); requestAnimationFrame(step); }
       requestAnimationFrame(step);
-      setInterval(function () { tick(performance.now()); }, 250); // احتياط للخلفية/التبويبات المخفية (نفس الساعة)
+      setInterval(function () {
+        if (half <= 1) measure();
+        tick(performance.now());
+      }, 250);
     });
   }
 

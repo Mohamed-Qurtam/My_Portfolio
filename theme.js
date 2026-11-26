@@ -5,8 +5,13 @@
  */
 (function () {
   'use strict';
-  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
-  try { window.scrollTo(0, 0); } catch (e) {}
+  try {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+  } catch (e) {}
   var t = 'dark';
   try {
     var v = localStorage.getItem('qt-theme');
