@@ -4432,21 +4432,28 @@ body:not(.certs-expanded) .certs-filter-tabs {
     0 18px 40px -18px rgba(63, 184, 131, 0.65);
 }
 
-/* "FEATURED" corner chip (bottom-right, clear of the header icons) */
+/* Star-only corner mark (bottom-right, clear of the header icons).
+   The word "FEATURED" was dropped on request — the glowing gold star,
+   the accent border and the card glow are what mark the six flagship cards. */
 .cert-card-clean[data-featured]::after {
-  content: '★ FEATURED';
+  content: '★';
   position: absolute;
   bottom: 10px;
   right: 10px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  line-height: 1;
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   border: 1px solid var(--border-accent);
-  border-radius: 999px;
-  padding: 3px 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px -3px color-mix(in srgb, var(--accent) 70%, transparent);
+  padding: 0;
   pointer-events: none;
 }
 
@@ -4679,6 +4686,12 @@ body:not(.certs-expanded) #certifications .section-subheading {
 [dir="rtl"] .hero__stack-chip,
 [dir="rtl"] .cert-card-clean__provider {
   unicode-bidi: plaintext;
+}
+
+/* provider lines sit under the titles' right edge (plaintext alone left Latin-only
+   names such as "Netriders Academy" flush left, next to Arabic names flush right) */
+[dir="rtl"] .cert-card-clean__provider {
+  text-align: right;
 }
 
 /* ===================================================
@@ -5381,9 +5394,10 @@ html[data-theme="light"] .qt-l-spiral::before { opacity: 0.5; }
   .qt-l-shield-wrap { transform: scale(0.8); }
 }
 
-/* --- إصلاح تداخل شارة FEATURED مع نص المزود --- */
+/* --- star mark vs. provider text: fixed band so the mark never touches the text.
+       (A rem value shrank to 32.9px on phones, where the root font is 14px.) --- */
 .cert-card-clean[data-featured] {
-  padding-bottom: 2.35rem;
+  padding-bottom: 40px; /* 34px star mark + 6px clearance on every viewport */
 }
 
 .cert-card-clean[data-featured] .cert-card-clean__provider {
