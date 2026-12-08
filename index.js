@@ -204,7 +204,10 @@
       applyTheme(next);
       try { localStorage.setItem(CONFIG.themeStorageKey, next); } catch (e) { /* ignore */ }
     };
-    if (document.startViewTransition && !reduceMotion) {
+    // Hidden documents never run a View Transition's callback (Chrome skips them
+    // until the page is visible) — a click there must still flip immediately, so
+    // the transition API is used only when the page is actually being seen.
+    if (document.startViewTransition && !reduceMotion && document.visibilityState === 'visible') {
       let vt;
       try {
         vt = document.startViewTransition(run);
