@@ -118,7 +118,8 @@
     loaded: false, inited: false, settled: false, role: null, revealed: false, header: null, cta: null,
     nav: null, tools: null, burger: null, menuEl: null, lock: null, token: 0, active: null,
     marquee: false, cards: false, revealSet: false, heroDone: false, heroItems: false, about: false,
-    badge: false, fallback: {}, hero: null, checked: new WeakSet()
+    badge: false, fallback: {}, hero: null, checked: new WeakSet(),
+    marksPasses: 0, fadeDone: false, keepDone: false, chipsDone: false, btnDone: false, headerH: null
   };
 
   /* ------------------------------------------------------------------ *
@@ -194,14 +195,32 @@
   }
 
   function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || CONFIG.defaultTheme;
-    const next = current === 'light' ? 'dark' : 'light';
+    // The target is read when the change actually applies, not when the button was
+    // pressed: during a View Transition the DOM update waits a frame, so a quick
+    // second click used to compute the same target and its flip was lost.
     const run = () => {
+      const current = document.documentElement.getAttribute('data-theme') || CONFIG.defaultTheme;
+      const next = current === 'light' ? 'dark' : 'light';
       applyTheme(next);
       try { localStorage.setItem(CONFIG.themeStorageKey, next); } catch (e) { /* ignore */ }
     };
-    if (document.startViewTransition && !reduceMotion) document.startViewTransition(run);
-    else run();
+    if (document.startViewTransition && !reduceMotion) {
+      let vt;
+      try {
+        vt = document.startViewTransition(run);
+      } catch (e) {
+        run();
+        return;
+      }
+      // A transition is "skipped" when another one starts or the tab is hidden
+      // mid-animation; its promises then reject while the DOM update still runs.
+      // Absorb those rejections so they never surface as unhandled errors.
+      vt.ready.catch(() => {});
+      vt.finished.catch(() => {});
+      vt.updateCallbackDone.catch((err) => { console.error('Theme toggle failed:', err); });
+    } else {
+      run();
+    }
   }
 
   const SUN = '<svg class="qt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -211,7 +230,7 @@
    * Content: badge, About, links, labels, job titles, Kaspersky EDR
    * ------------------------------------------------------------------ */
   function hideBadge() {
-    if (S.badge) return;
+    if (S.badge || (S.badgeMisses || 0) > 5) return;
     for (const el of document.querySelectorAll('span,div,p,a')) {
       if (!CONFIG.hideBadge.test(ownText(el))) continue;
       let pill = el;
@@ -223,6 +242,7 @@
       S.badge = true;
       return;
     }
+    S.badgeMisses = (S.badgeMisses || 0) + 1; // nothing matched: stop rescanning after a few tries
   }
 
   function editAbout() {
@@ -260,6 +280,8 @@
   function openUrl(url) { window.open(url, '_blank', 'noopener,noreferrer'); }
 
   function fixLinks() {
+    if ((S.linkPasses || 0) >= 3) return;
+    S.linkPasses = (S.linkPasses || 0) + 1;
     document.querySelectorAll('a').forEach((a) => {
       const t = norm(a.textContent + ' ' + (a.getAttribute('aria-label') || '')).toLowerCase();
       const h = a.getAttribute('href') || '';
@@ -313,6 +335,8 @@
   }
 
   function fixLabels() {
+    if ((S.labelPasses || 0) >= 3) return;
+    S.labelPasses = (S.labelPasses || 0) + 1;
     // "All Projects (4)" -> "All Projects (2)"
     const want = 'All Projects (' + CONFIG.projectsCount + ')';
     document.querySelectorAll('button,a,span,li,div').forEach((el) => {
@@ -335,6 +359,7 @@
   }
 
   function addTool() {
+    if (S.toolDone || (S.toolMisses || 0) > 5 || document.querySelector('[data-qt-tool]')) { S.toolDone = true; return; }
     const wanted = CONFIG.newTool.toLowerCase();
     document.querySelectorAll('span,li,a,button,div,code,p').forEach((el) => {
       if (el.closest('[data-qt-clone]')) return;
@@ -349,21 +374,29 @@
       retext(clone, CONFIG.newTool);
       clone.setAttribute('data-qt-tool', 'added');
       unit.insertAdjacentElement('afterend', clone);
+      S.toolDone = true;
     });
+    if (!S.toolDone) S.toolMisses = (S.toolMisses || 0) + 1;
   }
 
   /* ------------------------------------------------------------------ *
    * Light mode: keep real colours for background photos and emoji
    * ------------------------------------------------------------------ */
   function markKeep() {
+    if (S.keepDone) return;
+    S.keepDone = true;
+    // Read phase first, write phase second: a class write between computed-style
+    // reads forced a full style recalculation for every remaining element.
+    const hits = [];
     document.querySelectorAll('body *').forEach((el) => {
       if (S.checked.has(el)) return;
       S.checked.add(el);
       if (/^(SCRIPT|STYLE|IMG|VIDEO|CANVAS|IFRAME|SVG|PATH|BR)$/i.test(el.tagName)) return;
       if (el.closest('.qt-keep,.qt-aurora,.qt-progress,.qt-spot')) return;
       const bg = getComputedStyle(el).backgroundImage;
-      if (bg && bg !== 'none' && /url\(/.test(bg)) el.classList.add('qt-keep');
+      if (bg && bg !== 'none' && /url\(/.test(bg)) hits.push(el);
     });
+    hits.forEach((el) => el.classList.add('qt-keep'));
   }
 
   const EMOJI_RE = /(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)(?:\uFE0F|\u200D(?:\p{Emoji_Presentation}|\p{Extended_Pictographic})\uFE0F?)*/u;
@@ -717,7 +750,7 @@
     size();
     frame();
     if ('ResizeObserver' in window) new ResizeObserver(size).observe(hero); else window.addEventListener('resize', size);
-    if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(hero);
+    if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; }).observe(hero);
     hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
     hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
   }
@@ -828,50 +861,66 @@
 
   function markCards() {
     if (S.cards || !CONFIG.motion.cards) return;
-    let n = 0;
+    const infos = [];
     document.querySelectorAll(inSection + ' div,' + inSection + ' article,' + inSection + ' li').forEach((el) => {
-      if (n >= 70 || skipZone(el)) return;
+      if (skipZone(el)) return;
       const st = getComputedStyle(el);
-      const border = parseFloat(st.borderTopWidth) + parseFloat(st.borderLeftWidth);
-      const radius = parseFloat(st.borderTopLeftRadius);
-      const h = el.offsetHeight, len = norm(el.textContent).length;
-      if (border > 0 && radius >= 6 && ((h >= 56 && h <= 360 && len > 20) || (h >= 34 && h < 56 && len > 32))) {
-        el.classList.add('qt-card');
+      infos.push({
+        el,
+        border: parseFloat(st.borderTopWidth) + parseFloat(st.borderLeftWidth),
+        radius: parseFloat(st.borderTopLeftRadius),
+        h: el.offsetHeight, len: norm(el.textContent).length,
+      });
+    });
+    let n = 0;
+    for (const c of infos) {
+      if (n >= 70) break;
+      if (c.border > 0 && c.radius >= 6 && ((c.h >= 56 && c.h <= 360 && c.len > 20) || (c.h >= 34 && c.h < 56 && c.len > 32))) {
+        c.el.classList.add('qt-card');
         n += 1;
       }
-    });
+    }
     S.cards = true;
   }
 
   function markChips() {
-    if (!CONFIG.motion.chips) return;
-    let n = 0;
+    if (S.chipsDone || !CONFIG.motion.chips) return;
+    S.chipsDone = true;
+    const cands = [];
     document.querySelectorAll(inSection + ' span,' + inSection + ' button,' + inSection + ' a,' + inSection + ' li,' + inSection + ' div').forEach((el) => {
-      if (n >= 140 || S.checked.has(el) && el.classList.contains('qt-chip') || skipZone(el) || el.classList.contains('qt-card')) return;
+      if (el.classList.contains('qt-chip') || skipZone(el) || el.classList.contains('qt-card')) return;
       if (el.children.length > 2) return;
-      const h = el.offsetHeight, len = norm(el.textContent).length;
-      if (h < 20 || h > 44 || len < 2 || len > 32 || el.offsetWidth > 320) return;
-      const st = getComputedStyle(el);
-      if ((parseFloat(st.borderTopWidth) > 0) && parseFloat(st.borderTopLeftRadius) >= 3 && !el.classList.contains('qt-chip')) {
-        el.classList.add('qt-chip');
+      cands.push({ el, h: el.offsetHeight, w: el.offsetWidth, len: norm(el.textContent).length });
+    });
+    let n = 0;
+    for (const c of cands) {
+      if (n >= 140) break;
+      if (c.h < 20 || c.h > 44 || c.len < 2 || c.len > 32 || c.w > 320) continue;
+      const st = getComputedStyle(c.el);
+      if ((parseFloat(st.borderTopWidth) > 0) && parseFloat(st.borderTopLeftRadius) >= 3) {
+        c.el.classList.add('qt-chip');
         n += 1;
       }
-    });
+    }
   }
 
   function markDots() {
     if (!CONFIG.motion.dots) return;
     const sec = getTarget('experience');
     if (!sec || sec.querySelector('.qt-dot')) return;
-    let first = true;
+    const cands = [];
     sec.querySelectorAll('span,div,i').forEach((el) => {
+      if (el.children.length) return;
       const w = el.offsetWidth, h = el.offsetHeight;
-      if (w < 6 || w > 16 || Math.abs(w - h) > 1 || el.children.length) return;
-      const r = getComputedStyle(el).borderTopLeftRadius;
-      if (!(r.indexOf('%') > -1 ? parseFloat(r) >= 50 : parseFloat(r) >= w / 2)) return;
-      el.classList.add('qt-dot');
-      if (first) { el.classList.add('qt-live'); first = false; }
+      if (w < 6 || w > 16 || Math.abs(w - h) > 1) return;
+      cands.push({ el, w, r: getComputedStyle(el).borderTopLeftRadius });
     });
+    let first = true;
+    for (const c of cands) {
+      if (!(c.r.indexOf('%') > -1 ? parseFloat(c.r) >= 50 : parseFloat(c.r) >= c.w / 2)) continue;
+      c.el.classList.add('qt-dot');
+      if (first) { c.el.classList.add('qt-live'); first = false; }
+    }
   }
 
   function markChecks() {
@@ -904,12 +953,15 @@
     if (!CONFIG.motion.labels || reduceMotion) return;
     document.querySelectorAll(inSection + ' span,' + inSection + ' p,' + inSection + ' div').forEach((el) => {
       if (el.classList.contains('qt-label') || el.children.length > 1) return;
-      if (/^\/\/\s*\d*/.test(ownText(el)) && ownText(el).length < 40) el.classList.add('qt-label');
+      const t = ownText(el);
+      if (/^\/\/\s*\d*/.test(t) && t.length < 40) el.classList.add('qt-label');
     });
   }
 
   function markButtons() {
-    if (!CONFIG.motion.buttons) return;
+    if (S.btnDone || !CONFIG.motion.buttons) return;
+    S.btnDone = true;
+    const cands = [];
     document.querySelectorAll('main button,main a,' + inSection + ' button,' + inSection + ' a,.qt-hero button,.qt-hero a').forEach((el) => {
       if (el.classList.contains('qt-btn') || skipZone(el) || el.closest('.qt-tools')) return;
       const t = norm(el.textContent);
@@ -917,10 +969,14 @@
         if (/back to top|^↑/i.test(t)) el.classList.add('qt-top');
         return;
       }
+      cands.push({ el, t, h: el.offsetHeight });
+    });
+    for (const c of cands) {
+      const el = c.el, t = c.t;
       const st = getComputedStyle(el);
-      if (st.position !== 'static' || el.offsetHeight < 28 || el.offsetHeight > 64) return;
+      if (st.position !== 'static' || c.h < 28 || c.h > 64) continue;
       const boxed = parseFloat(st.borderTopWidth) > 0 || (st.backgroundColor && st.backgroundColor !== 'rgba(0, 0, 0, 0)');
-      if (!boxed || parseFloat(st.paddingLeft) < 10 || parseFloat(st.borderTopLeftRadius) < 3) return;
+      if (!boxed || parseFloat(st.paddingLeft) < 10 || parseFloat(st.borderTopLeftRadius) < 3) continue;
       el.classList.add('qt-btn');
       if (CONFIG.motion.magnet && finePointer && !reduceMotion &&
           (el.closest('.qt-hero') || /project book|download cv|view projects|get in touch/i.test(t))) {
@@ -943,7 +999,7 @@
           s.addEventListener('animationend', () => s.remove());
         });
       }
-    });
+    }
   }
 
   /* ------------------------------------------------------------------ *
@@ -1041,7 +1097,8 @@
    * ------------------------------------------------------------------ */
   function updateVars() {
     const root = document.documentElement;
-    root.style.setProperty('--qt-header-h', Math.round(headerH()) + 'px');
+    const h = Math.round(headerH());
+    if (h !== S.headerH) { S.headerH = h; root.style.setProperty('--qt-header-h', h + 'px'); }
     const pick = (c) => (c && c !== 'transparent' && c !== 'rgba(0, 0, 0, 0)' ? c : null);
     const bg = pick(getComputedStyle(document.body).backgroundColor) || pick(getComputedStyle(root).backgroundColor);
     if (bg && !S.bgSet) { root.style.setProperty('--qt-bg', bg); S.bgSet = true; }
@@ -1066,23 +1123,29 @@
       spot.className = 'qt-spot';
       spot.setAttribute('aria-hidden', 'true');
       document.body.appendChild(spot);
-      const move = rafThrottle(() => {});
+      let sx = 0, sy = 0, queued = false;
       window.addEventListener('pointermove', (e) => {
-        spot.style.setProperty('--qt-x', e.clientX + 'px');
-        spot.style.setProperty('--qt-y', e.clientY + 'px');
-        spot.classList.add('qt-on');
+        sx = e.clientX; sy = e.clientY;
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          spot.style.setProperty('--qt-x', sx + 'px');
+          spot.style.setProperty('--qt-y', sy + 'px');
+          spot.classList.add('qt-on');
+        });
       }, { passive: true });
       document.addEventListener('pointerleave', () => spot.classList.remove('qt-on'));
-      void move;
     }
 
     const onScroll = rafThrottle(() => {
+      updateSpy(); // layout reads run first, while the tree is clean
+      const y = window.scrollY;
+      if (S.header) S.header.classList.toggle('qt-scrolled', y > 8);
       if (S.bar) {
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        S.bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0).toFixed(4) + ')';
+        S.bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
       }
-      if (S.header) S.header.classList.toggle('qt-scrolled', window.scrollY > 8);
-      updateSpy();
     });
     window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -1873,6 +1936,8 @@
   }
 
   function fixFadeIn() {
+    if (S.fadeDone) return;
+    S.fadeDone = true;
     document.querySelectorAll('.fade-in').forEach((el) => {
       el.classList.add('visible');
     });
@@ -2348,7 +2413,12 @@
     safe(decorateHero);
     safe(markHeroItems);
     if (CONFIG.motion.marquee) safe(buildMarquee);
-    if (S.loaded) {
+    // Motion marks read computed styles across the page, so re-running them on
+    // every mutation batch used to cost hundreds of ms of main-thread time.
+    // The markup is static: two passes max — now, plus one late pass ~1.2s later
+    // in case late font swaps shifted element sizes.
+    if (S.loaded && (S.marksPasses || 0) < 2) {
+      S.marksPasses = (S.marksPasses || 0) + 1;
       safe(markEmoji);
       safe(markKeep);
       safe(markCards);
@@ -2359,6 +2429,7 @@
       safe(markLabels);
       safe(markButtons);
       safe(setupReveal);
+      if (S.marksPasses === 1) setTimeout(run, 1200);
     }
     safe(setupInteractiveTelemetry);
     safe(setupStatCounters);
@@ -2374,7 +2445,7 @@
     safe(setupPhoneReveal);
     safe(setupMobileNav);
     safe(updateVars);
-    safe(updateSpy);
+    if (window.scrollY !== S.spyY) { S.spyY = window.scrollY; safe(updateSpy); }
   }
 
   // After the first seconds only the cheap content fixes keep running (filters, re-renders)
@@ -2395,7 +2466,9 @@
       if (!S.settled) { prepareRole(); hideBadge(); editAbout(); markHeroItems(); }
       schedule();
     });
-    observer.observe(document.documentElement, { childList: true, subtree: true });
+    // body scope: the preloader lives on <html> and updates its percentage text
+    // every 120ms — observing <html> turned each loader tick into a full pass.
+    observer.observe(document.body, { childList: true, subtree: true });
     prepareRole();
     schedule();
 
@@ -2619,20 +2692,34 @@
       track.classList.add('qt-js-marquee');
 
       var half = 1;
+      var rtl = document.documentElement.getAttribute('dir') === 'rtl';
       function measure() {
         var g = track.children;
-        var h = (g.length > 1) ? (g[1].offsetLeft - g[0].offsetLeft) : (track.scrollWidth / 2);
+        // Children are two cloned groups; the delta between them is the seamless
+        // loop width. offsetLeft order flips on RTL pages, so use Math.abs —
+        // a negative delta used to leave the Arabic page stuck at half=1px (frozen).
+        var h = (g.length > 1) ? Math.abs(g[1].offsetLeft - g[0].offsetLeft) : 0;
+        if (!h) h = track.scrollWidth / 2;
         if (h > 0) half = h;
       }
-      measure();
-      window.addEventListener('resize', function () { measure(); }, { passive: true });
+      // Reading offsets on a dirty tree forces a full-page layout, so the width is
+      // measured inside the animation tick — merged with the layout that frame needs
+      // anyway — and only when something can have changed it: start, web fonts
+      // finishing (text width changes), the load event (images) and a viewport resize.
+      var needsMeasure = true;
+      var requestMeasure = function () { needsMeasure = true; };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(requestMeasure, function () {});
+      window.addEventListener('resize', requestMeasure, { passive: true });
+      window.addEventListener('load', requestMeasure);
 
       var hovered = false, visible = true, last = null, elapsed = 0;
       var container = track.closest(spec.container) || track;
       container.addEventListener('mouseenter', function () { hovered = true; }, { passive: true });
       container.addEventListener('mouseleave', function () { hovered = false; }, { passive: true });
       if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(track);
+        new IntersectionObserver(function (en) {
+          visible = en[en.length - 1].isIntersecting; // last entry wins: a [false, true] batch must not stick at false
+        }).observe(track);
       }
 
       window.__mqDebug[spec.sel] = { ticks: 0, elapsed: 0, half: 0, visible: null, hovered: null };
@@ -2642,15 +2729,19 @@
         last = now;
         if (!hovered && visible && half > 0) elapsed += dt;
         var p = (elapsed % (spec.duration * 1000)) / (spec.duration * 1000) * half;
-        track.style.transform = 'translate3d(' + (-(half - p)).toFixed(2) + 'px, 0, 0)';
+        // RTL: the track overflows toward the left, so drift content rightward
+        // (the reading direction) with +p instead of p - half.
+        track.style.transform = 'translate3d(' + (rtl ? p : (p - half)).toFixed(2) + 'px, 0, 0)';
         if (window.__mqDebug) { var d = window.__mqDebug[spec.sel]; d.ticks++; d.elapsed = Math.round(elapsed); d.half = Math.round(half); d.visible = visible; d.hovered = hovered; }
       }
-      function step(now) { tick(now); requestAnimationFrame(step); }
+      function step(now) {
+        if (visible && needsMeasure) { needsMeasure = false; measure(); }
+        tick(now);
+        requestAnimationFrame(step);
+      }
       requestAnimationFrame(step);
-      setInterval(function () {
-        if (half <= 1) measure();
-        tick(performance.now());
-      }, 250);
+      // Keeps the loop advancing in background tabs, where animation frames pause
+      setInterval(function () { tick(performance.now()); }, 250);
     });
   }
 
