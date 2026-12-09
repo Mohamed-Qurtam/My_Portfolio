@@ -458,13 +458,6 @@
         }
       });
     }
-
-    // Start typing immediately on load across all devices
-    if (!S.roleStarted) {
-      S.roleStarted = true;
-      el.textContent = '';
-      typeRole();
-    }
   }
 
   function revealRole() {
@@ -473,12 +466,18 @@
       S.revealed = true;
       S.role.el.setAttribute('data-qt-role', 'done');
     }
-    // Only type if it hasn't started yet
     if (!S.roleStarted) {
       S.roleStarted = true;
       typeRole();
     }
   }
+
+  // Re-trigger typing right as the preloader fades out so it's always visible on load
+  window.addEventListener('qt:hero-visible', () => {
+    if (S.role && S.revealed) {
+      typeRole();
+    }
+  }, { once: true });
 
   /* ------------------------------------------------------------------ *
    * Navigation
@@ -1963,6 +1962,20 @@
         btn.setAttribute('aria-selected', 'true');
 
         const filter = btn.dataset.filter || 'all';
+        if (filter !== 'all' && !document.body.classList.contains('certs-expanded')) {
+          document.body.classList.add('certs-expanded');
+          const showAllBtn = document.getElementById('certsShowAllBtn');
+          if (showAllBtn) {
+            showAllBtn.setAttribute('aria-expanded', 'true');
+            const totalCards = certsList.querySelectorAll('.cert-card-clean').length || 35;
+            const featuredCards = certsList.querySelectorAll('.cert-card-clean[data-featured="1"]').length || 6;
+            const extraCount = Math.max(0, totalCards - featuredCards);
+            const lbl = showAllBtn.querySelector('.certs-showall-btn__label');
+            const cnt = showAllBtn.querySelector('.certs-showall-btn__count');
+            if (lbl) lbl.textContent = 'Show featured six only';
+            if (cnt) cnt.textContent = '\u2212' + extraCount;
+          }
+        }
         let matchIdx = 0;
         cards.forEach((card) => {
           const category = card.dataset.category;
@@ -1996,10 +2009,11 @@
 
     let width = 0;
     let height = 0;
-    let dpr = window.devicePixelRatio || 1;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let nodes = [];
-    const NODE_COUNT = 38;
+    let NODE_COUNT = 36;
     const MAX_DIST = 110;
+    const MAX_DIST_SQ = MAX_DIST * MAX_DIST;
     let animId = null;
     let isVisible = true;
     let mouse = { x: -9999, y: -9999, active: false };
@@ -2008,7 +2022,8 @@
       const rect = hero.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
-      dpr = window.devicePixelRatio || 1;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      NODE_COUNT = width < 768 ? 22 : 36;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = width + 'px';
@@ -2051,7 +2066,7 @@
     }, { passive: true });
 
     function draw() {
-      if (!isVisible) return;
+      if (!isVisible || document.hidden) { animId = null; return; }
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < nodes.length; i++) {
@@ -2072,8 +2087,9 @@
         for (let j = i + 1; j < nodes.length; j++) {
           const dx = nodes[i].x - nodes[j].x;
           const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < MAX_DIST) {
+          const distSq = dx * dx + dy * dy;
+          if (distSq < MAX_DIST_SQ) {
+            const dist = Math.sqrt(distSq);
             const alpha = (1 - dist / MAX_DIST) * 0.22;
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
@@ -2087,8 +2103,9 @@
         if (mouse.active) {
           const mdx = nodes[i].x - mouse.x;
           const mdy = nodes[i].y - mouse.y;
-          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-          if (mdist < 140) {
+          const mdistSq = mdx * mdx + mdy * mdy;
+          if (mdistSq < 19600) {
+            const mdist = Math.sqrt(mdistSq);
             const alpha = (1 - mdist / 140) * 0.35;
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
@@ -2139,32 +2156,46 @@
 
   let spotlightInit = false;
   function setupCardSpotlightGlow() {
-    if (spotlightInit) return;
+    if (spotlightInit || !finePointer) return;
     const cards = document.querySelectorAll(
       '.skill-card, .cert-card-clean, .education-card, .what-card, .beyond-card, .featured-project-card, .stat-card'
     );
     if (!cards.length) return;
     spotlightInit = true;
 
-    cards.forEach((card) => {
-      card.classList.add('card-spotlight');
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-        card.style.setProperty('--mx', `${x}px`);
-        card.style.setProperty('--my', `${y}px`);
-      }, { passive: true });
+    cards.forEach((card) => card.classList.add('card-spotlight'));
 
-      card.addEventListener('mouseleave', () => {
-        card.style.removeProperty('--mouse-x');
-        card.style.removeProperty('--mouse-y');
-        card.style.removeProperty('--mx');
-        card.style.removeProperty('--my');
-      }, { passive: true });
-    });
+    let activeCard = null;
+    let rafPending = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      const card = e.target && e.target.closest ? e.target.closest('.card-spotlight') : null;
+      if (activeCard && activeCard !== card) {
+        activeCard.style.removeProperty('--mouse-x');
+        activeCard.style.removeProperty('--mouse-y');
+        activeCard.style.removeProperty('--mx');
+        activeCard.style.removeProperty('--my');
+      }
+      activeCard = card;
+      if (!card) return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        if (!activeCard) return;
+        const rect = activeCard.getBoundingClientRect();
+        const x = lastX - rect.left;
+        const y = lastY - rect.top;
+        activeCard.style.setProperty('--mouse-x', `${x}px`);
+        activeCard.style.setProperty('--mouse-y', `${y}px`);
+        activeCard.style.setProperty('--mx', `${x}px`);
+        activeCard.style.setProperty('--my', `${y}px`);
+      });
+    }, { passive: true });
   }
 
   let phoneRevealInit = false;
@@ -2646,7 +2677,7 @@
     btn.dataset.qtFeatInit = '1';
     var label = btn.querySelector('.certs-showall-btn__label');
     var count = btn.querySelector('.certs-showall-btn__count');
-    var totalCards = document.querySelectorAll('#certsList .cert-card-clean').length || 34;
+    var totalCards = document.querySelectorAll('#certsList .cert-card-clean').length || 35;
     var featuredCards = document.querySelectorAll('#certsList .cert-card-clean[data-featured="1"]').length || 6;
     var extraCount = Math.max(0, totalCards - featuredCards);
     btn.addEventListener('click', function () {
@@ -2744,7 +2775,10 @@
       }
       requestAnimationFrame(step);
       // Keeps the loop advancing in background tabs, where animation frames pause
-      setInterval(function () { tick(performance.now()); }, 250);
+      setInterval(function () {
+        if (document.hidden || !visible || hovered) return;
+        tick(performance.now());
+      }, 250);
     });
   }
 

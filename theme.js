@@ -108,20 +108,20 @@
 
   document.documentElement.appendChild(L);
 
-  /* --- محرك التقدم: 0 -> 88% خلال 1.9 ثانية، الإكمال عند جاهزية الموقع --- */
+  /* --- محرك التقدم: 0 -> 88% سريع ثم الإكمال عند جاهزية الموقع --- */
   var fillEl = fill, pctEl = pct, t0 = performance.now();
-  var MIN_SHOW = 1800, CAP = 4200, finished = false;
+  var MIN_SHOW = 450, CAP = 2500, finished = false;
   function setP(v) {
     fillEl.style.width = v.toFixed(1) + '%';
     pctEl.textContent = Math.round(v) + '%';
   }
   function tick(now) {
     if (finished) return;
-    var elapsed = Math.min(now - t0, 1900);
-    var eased = 1 - Math.pow(1 - Math.min(elapsed / 1900, 1), 3);   // easeOutCubic
+    var elapsed = Math.min(now - t0, 500);
+    var eased = 1 - Math.pow(1 - Math.min(elapsed / 500, 1), 3);   // easeOutCubic
     setP(eased * 88);
   }
-  var iv = setInterval(function () { tick(performance.now()); }, 120);
+  var iv = setInterval(function () { tick(performance.now()); }, 80);
   function finish() {
     if (finished) return;
     finished = true;
@@ -129,11 +129,12 @@
     setP(100);
     setTimeout(function () {
       L.classList.add('qt-l-done');
+      try { window.dispatchEvent(new CustomEvent('qt:hero-visible')); } catch (e) {}
       setTimeout(function () {
         if (L.parentNode) L.parentNode.removeChild(L);
         try { delete window.qtLoaderFinish; } catch (e) {}
-      }, 780);
-    }, 380);
+      }, 360);
+    }, 120);
   }
   window.qtLoaderFinish = function () {
     /* حدّ أدنى موحد: أي مسار إغلاق يلتزم بـ 1.8 ثانية عرضًا */

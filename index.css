@@ -4405,11 +4405,6 @@ body:not(.certs-expanded) .cert-card-clean:not([data-featured]) {
   display: none;
 }
 
-/* Filter tabs are only meaningful once the full wall is open */
-body:not(.certs-expanded) .certs-filter-tabs {
-  display: none !important;  /* the base rule sets flex !important */
-}
-
 /* Featured cards lead the grid */
 .cert-card-clean[data-featured] {
   order: -1;
