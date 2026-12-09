@@ -1859,7 +1859,7 @@ a.education-card--link:hover .education-card__ext,
 
 .certs-list-clean {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: var(--space-md);
   margin-top: var(--space-md);
   width: 100%;
@@ -5405,4 +5405,89 @@ html[data-theme="light"] .qt-l-spiral::before { opacity: 0.5; }
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* ===================================================
+   THEME-AWARE PORTRAIT CROSS-FADE & RESPONSIVE UI/UX POLISH
+   =================================================== */
+html, body {
+  overflow-x: clip;
+}
+
+.frame-card__photo--dark,
+.frame-card__photo--light {
+  transition: opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.frame-card__photo--light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-theme="light"] .frame-card__photo--dark {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-theme="light"] .frame-card__photo--light {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hanging-frame-card {
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease;
+  transform-style: preserve-3d;
+}
+
+.hanging-frame-container:focus-visible {
+  outline: none;
+}
+
+.hanging-frame-container:focus-visible .hanging-frame-card {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Accessible focus-visible rings for interactive cards & filter tabs */
+.cert-card-clean:focus-visible,
+.certs-filter-btn:focus-visible,
+.project-filter-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Mobile & small-screen responsive refinements */
+@media (max-width: 640px) {
+  .certs-filter-tabs,
+  .project-filters {
+    width: 100% !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    padding: 5px !important;
+  }
+
+  .certs-filter-btn,
+  .project-filter-btn {
+    font-size: 0.72rem !important;
+    padding: 6px 10px !important;
+    min-height: 38px !important;
+  }
+
+  .cert-card-clean__title {
+    overflow-wrap: anywhere;
+  }
+
+  .hero__content {
+    text-align: left;
+  }
+
+  [dir="rtl"] .hero__content {
+    text-align: right;
+  }
 }

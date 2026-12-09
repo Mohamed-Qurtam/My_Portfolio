@@ -278,12 +278,12 @@
 
               <div class="frame-card__photo-stage">
                 <span class="frame-card__spotlight" aria-hidden="true"></span>
-                <picture>
-                  <!-- portrait.webp: 600px-wide re-encode of the original 2773×4160 photo (689 KB → ~40 KB) -->
-                  <source srcset="images/portrait-600.webp" type="image/webp">
-                  <img data-hero-photo fetchpriority="high" src="images/portrait-600.webp" alt="صورة محمد قرطام — مهندس اتصالات وأمن سيبراني"
-                    class="frame-card__photo" width="280" height="350">
-                </picture>
+                <img data-hero-photo fetchpriority="high" decoding="async" src="images/picblack.jpeg"
+                  alt="صورة محمد قرطام — مهندس اتصالات وأمن سيبراني"
+                  class="frame-card__photo frame-card__photo--dark" width="280" height="350">
+                <img data-hero-photo fetchpriority="high" decoding="async" src="images/picwhite.jpeg"
+                  alt="صورة محمد قرطام — مهندس اتصالات وأمن سيبراني"
+                  class="frame-card__photo frame-card__photo--light" width="280" height="350">
               </div>
 
               <div class="frame-card__footer">

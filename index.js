@@ -2240,9 +2240,11 @@
     if (!container) return;
     hangingFrameInit = true;
 
-    const triggerSwing = (e) => {
+    const card = container.querySelector('.hanging-frame-card') || container;
+
+    const triggerSwing = () => {
       container.dataset.swinging = '1';
-      container.style.transform = '';
+      card.style.transform = '';
       container.classList.remove('swinging');
       void container.offsetWidth; // trigger reflow
       container.classList.add('swinging');
@@ -2285,16 +2287,16 @@
           const dy = Math.min(1, Math.max(-1, (e.clientY - cy) / maxDistY));
           const rotX = -dy * 8;
           const rotY = dx * 8;
-          const transX = dx * 6;
+          const transX = dx * 5;
           const transY = dy * 4;
-          container.style.transform = `perspective(800px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translate3d(${transX.toFixed(1)}px, ${transY.toFixed(1)}px, 0)`;
+          card.style.transform = `perspective(800px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translate3d(${transX.toFixed(1)}px, ${transY.toFixed(1)}px, 0)`;
         });
       };
 
       hero.addEventListener('mousemove', onMove, { passive: true });
       hero.addEventListener('mouseleave', () => {
         if (raf) cancelAnimationFrame(raf);
-        container.style.transform = '';
+        card.style.transform = '';
       });
     }
   }
