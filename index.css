@@ -5408,34 +5408,31 @@ html[data-theme="light"] .qt-l-spiral::before { opacity: 0.5; }
 }
 
 /* ===================================================
-   THEME-AWARE PORTRAIT CROSS-FADE & RESPONSIVE UI/UX POLISH
+   TRANSPARENT PORTRAIT STAGE & RESPONSIVE UI/UX POLISH
    =================================================== */
 html, body {
   overflow-x: clip;
 }
 
-.frame-card__photo--dark,
-.frame-card__photo--light {
-  transition: opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
-              transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-  will-change: opacity, transform;
+.frame-card__photo-stage {
+  background: radial-gradient(circle at 50% 34%, rgba(77, 187, 138, 0.2), rgba(77, 187, 138, 0.04) 48%, transparent 74%);
 }
 
-.frame-card__photo--light {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
+html[data-theme="light"] .frame-card__photo-stage {
+  background: radial-gradient(circle at 50% 34%, rgba(15, 122, 86, 0.14), rgba(15, 122, 86, 0.03) 48%, transparent 74%);
 }
 
-html[data-theme="light"] .frame-card__photo--dark {
-  opacity: 0;
-  pointer-events: none;
+.frame-card__photo {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.45));
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+              filter 0.35s ease;
 }
 
-html[data-theme="light"] .frame-card__photo--light {
-  opacity: 1;
-  pointer-events: auto;
+html[data-theme="light"] .frame-card__photo {
+  filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.18));
 }
 
 .hanging-frame-card {
