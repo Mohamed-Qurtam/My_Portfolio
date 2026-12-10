@@ -5715,3 +5715,14 @@ html[data-theme="light"] .frame-card__photo {
   flex: 0 0 auto;
   align-self: flex-start;
 }
+
+/* Footer: contact line above the copyright in both directions, and a link
+   label never breaks mid-phrase on a narrow phone */
+[dir="rtl"] .footer__inner {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer__contact a {
+  white-space: nowrap;
+}

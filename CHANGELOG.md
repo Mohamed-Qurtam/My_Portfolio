@@ -14,11 +14,17 @@ All notable improvements, security hardening measures, architectural decouplings
 - **Hero Portrait 814 KB → 21 KB:** `portrait-560.avif` / `.webp` / `.png` behind a `<picture>`, sized 2× the rendered box.
 - **SEO:** `/ar` is self-canonical, `hreflang` and `og:url` point at `/ar` instead of the redirecting `/ar.html`, and `sitemap.xml` lists `/ar`.
 - **Honest Skills Line:** removed "Hover over any skill or domain to see how I use it" — no tooltip ever existed.
-- **Reachable Contact:** plain text contact row (email, phone + copy button, LinkedIn, GitHub) in Contact, and an email · phone · WhatsApp · CV line in the footer of both languages.
+- **Reachable Contact:** plain text contact row (email, phone + copy button, LinkedIn, GitHub) in Contact, and an email · phone · WhatsApp · CV line in the footer of both languages. *(Removed later the same day at his request — see 2.2.1.)*
 
 - **Projects Section Rebuilt:** the block now lists his real repositories (Nmap recon automation, Bookstore Management System, Memory Match Game, Restaurant website, Digital clock circuit) with the five written references kept in their own strip. The bookstore card points at the team repo `ProjectC5M/bookstore` and carries a `Team project` chip on both languages.
 - **Certifications Section Renamed:** `Certifications & Badges` is now `Certifications & Training` (`الشهادات والتدريب` in Arabic), so the title matches the four credential types below it; the vendor badge strip keeps its own heading.
 - **Dead Assets Removed:** `images/portrait-transparent.png`, `images/picblack.jpeg` and `images/picwhite.jpeg` deleted. Nothing referenced them after the 560px portrait set landed.
+
+## [2.2.1] - 2026-12-10
+
+### Contact Shows Icons Only
+- **No Printed Email or Phone:** the plain-text row in Contact (email, `+20 101 522 0163`, the copy button, and the LinkedIn/GitHub text links) is gone, and the footer drops its email and phone links in both languages. The five knob buttons (Email, GitHub, LinkedIn, Phone, WhatsApp) and the footer's WhatsApp and Download CV links are untouched and still work; the `mailto:`/`tel:` targets stay on the buttons.
+- **Footer Line Fixed in RTL:** the Arabic footer stacks the contact line above the copyright, matching English, and footer link labels no longer break mid-phrase at 390px.
 
 ## [2.1.0] - 2026-11-12
 
