@@ -2247,11 +2247,11 @@ button.knob,
 #phoneRevealBtn {
   --size: clamp(76px, 11vw, 104px);
   display: inline-flex !important;
-  flex-direction: row !important;
+  flex-direction: column !important;
   flex-wrap: nowrap !important;
   align-items: center !important;
-  justify-content: center !important;
-  gap: 0.95rem;
+  justify-content: flex-start !important;
+  gap: 0.6rem;
   text-decoration: none;
   color: var(--text-secondary);
   font: 600 0.72rem/1 var(--font-mono);
@@ -2272,10 +2272,13 @@ button.knob,
 }
 
 .knob__label {
+  order: 2;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-align: center;
   color: var(--text-secondary);
   transition: color 0.3s ease;
   white-space: nowrap;
@@ -2284,6 +2287,7 @@ button.knob,
 
 .knob__dial {
   position: relative;
+  order: 1;
   width: var(--size);
   aspect-ratio: 1;
   flex-shrink: 0 !important;
@@ -2756,7 +2760,7 @@ html[data-theme="light"] .contact {
   }
   .knob__label {
     order: 2 !important;
-    font-size: 0.65rem !important;
+    font-size: 0.68rem !important;
     letter-spacing: 0.08em !important;
     text-align: center !important;
     white-space: nowrap !important;
@@ -2829,7 +2833,7 @@ html[data-theme="light"] .contact {
 
   .knob__label {
     order: 2 !important;
-    font-size: 0.58rem !important;
+    font-size: 0.62rem !important;
     letter-spacing: 0.06em !important;
     text-align: center !important;
     white-space: nowrap !important;

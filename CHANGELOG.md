@@ -20,6 +20,14 @@ All notable improvements, security hardening measures, architectural decouplings
 - **Certifications Section Renamed:** `Certifications & Badges` is now `Certifications & Training` (`الشهادات والتدريب` in Arabic), so the title matches the four credential types below it; the vendor badge strip keeps its own heading.
 - **Dead Assets Removed:** `images/portrait-transparent.png`, `images/picblack.jpeg` and `images/picwhite.jpeg` deleted. Nothing referenced them after the 560px portrait set landed.
 
+## [2.2.2] - 2026-12-10
+
+### Contact Labels Under Their Icons, Crawler Copy Removed, Badges Loop On Phones
+- **Labels Centred Under Every Knob:** the base `.knob` rule was a row, so from 768px up the EMAIL / GITHUB / LINKEDIN / PHONE / WHATSAPP labels sat beside their dials. The knob is now a column at every width (label below the dial, `text-align: center`, even gaps), with the phone label sizes raised from 0.58/0.65rem to 0.62/0.68rem so they stay readable at 360px. Verified at 1440, 1280, 1024, 900, 768, 600, 414, 390 and 360px in both languages: label centre matches dial centre within 0.02px, no horizontal overflow, RTL order kept.
+- **No Email or Phone in Structured Data:** `email` and `telephone` removed from the `Person` node in both pages' JSON-LD. The rest of the graph is untouched. The `mailto:`/`tel:` targets stay on the knob buttons, which is what keeps them working.
+- **Vendor Badges Loop On Phones:** the badge strip under `ACCREDITED VENDOR BADGES` froze on phones while the hero ticker kept looping. Both are moved by the rAF marquee driver, which only advanced when an IntersectionObserver reported the track on screen; the badge track lives inside `#certifications`, which uses `content-visibility: auto`, and iOS Safari never reports a track inside that subtree as intersecting. Visibility now comes from a `getBoundingClientRect` check (~120ms throttle) plus a re-measure every 2s while visible, so it works on every engine and still pauses off-screen.
+- **Cache Busting:** stylesheet and script query strings bumped to `?v=2.7.4` on both pages.
+
 ## [2.2.1] - 2026-12-10
 
 ### Contact Shows Icons Only

@@ -2732,10 +2732,21 @@
       var container = track.closest(spec.container) || track;
       container.addEventListener('mouseenter', function () { hovered = true; }, { passive: true });
       container.addEventListener('mouseleave', function () { hovered = false; }, { passive: true });
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (en) {
-          visible = en[en.length - 1].isIntersecting; // last entry wins: a [false, true] batch must not stick at false
-        }).observe(track);
+      // Visibility comes from geometry, not IntersectionObserver: iOS Safari never
+      // reports the vendor track as intersecting while it sits inside the
+      // content-visibility:auto #certifications section, which left that strip
+      // frozen on phones while the hero ticker kept looping. A rect read is
+      // engine-independent and costs one cheap layout query per ~120ms.
+      var lastVisCheck = -1e9;
+      function inViewport(now) {
+        if (now - lastVisCheck < 120) return visible;
+        lastVisCheck = now;
+        var r = track.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var v = r.bottom > -200 && r.top < vh + 200;
+        if (v && !visible) needsMeasure = true;
+        visible = v;
+        return v;
       }
 
       window.__mqDebug[spec.sel] = { ticks: 0, elapsed: 0, half: 0, visible: null, hovered: null };
@@ -2750,8 +2761,17 @@
         track.style.transform = 'translate3d(' + (rtl ? p : (p - half)).toFixed(2) + 'px, 0, 0)';
         if (window.__mqDebug) { var d = window.__mqDebug[spec.sel]; d.ticks++; d.elapsed = Math.round(elapsed); d.half = Math.round(half); d.visible = visible; d.hovered = hovered; }
       }
+      var lastMeasureAt = -1e9;
       function step(now) {
-        if (visible && needsMeasure) { needsMeasure = false; measure(); }
+        visible = inViewport(now);
+        // Re-measure on the first visible frame, and again every couple of seconds:
+        // a track inside a skipped content-visibility subtree can report zero-width
+        // groups the first time it is laid out.
+        if (visible && (needsMeasure || now - lastMeasureAt > 2000)) {
+          needsMeasure = false;
+          lastMeasureAt = now;
+          measure();
+        }
         tick(now);
         requestAnimationFrame(step);
       }
