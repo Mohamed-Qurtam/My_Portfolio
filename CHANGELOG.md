@@ -16,6 +16,10 @@ All notable improvements, security hardening measures, architectural decouplings
 - **Honest Skills Line:** removed "Hover over any skill or domain to see how I use it" — no tooltip ever existed.
 - **Reachable Contact:** plain text contact row (email, phone + copy button, LinkedIn, GitHub) in Contact, and an email · phone · WhatsApp · CV line in the footer of both languages.
 
+- **Projects Section Rebuilt:** the block now lists his real repositories (Nmap recon automation, Bookstore Management System, Memory Match Game, Restaurant website, Digital clock circuit) with the five written references kept in their own strip. The bookstore card points at the team repo `ProjectC5M/bookstore` and carries a `Team project` chip on both languages.
+- **Certifications Section Renamed:** `Certifications & Badges` is now `Certifications & Training` (`الشهادات والتدريب` in Arabic), so the title matches the four credential types below it; the vendor badge strip keeps its own heading.
+- **Dead Assets Removed:** `images/portrait-transparent.png`, `images/picblack.jpeg` and `images/picwhite.jpeg` deleted. Nothing referenced them after the 560px portrait set landed.
+
 ## [2.1.0] - 2026-11-12
 
 ### Premium & Bilingual (Phase 4)
