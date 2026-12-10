@@ -2693,9 +2693,14 @@
   var reduceMotion = false;
   try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
+  // The vendor badge strip is NOT driven from here. It runs on the CSS
+  // @keyframes vendor-marquee-loop animation instead: a compositor animation
+  // needs no layout query, no width measurement and no visibility gate, and
+  // every JS version of this loop froze on iPhone Safari (IntersectionObserver
+  // first, then getBoundingClientRect — both unreliable inside the
+  // content-visibility:auto #certifications subtree that used to hold it).
   var SPECS = [
-    { sel: '.tech-ticker__track', container: '.tech-ticker', duration: 34 },
-    { sel: '.vendor-badges-track', container: '.vendor-badges-marquee', duration: 28 }
+    { sel: '.tech-ticker__track', container: '.tech-ticker', duration: 34 }
   ];
 
   function init() {

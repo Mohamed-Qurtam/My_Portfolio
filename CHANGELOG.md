@@ -20,6 +20,14 @@ All notable improvements, security hardening measures, architectural decouplings
 - **Certifications Section Renamed:** `Certifications & Badges` is now `Certifications & Training` (`الشهادات والتدريب` in Arabic), so the title matches the four credential types below it; the vendor badge strip keeps its own heading.
 - **Dead Assets Removed:** `images/portrait-transparent.png`, `images/picblack.jpeg` and `images/picwhite.jpeg` deleted. Nothing referenced them after the 560px portrait set landed.
 
+## [2.2.3] - 2026-12-10
+
+### Vendor Badges Loop On iPhone (CSS Animation, No Layout Queries)
+- **Root Cause:** the badge strip was moved by the rAF marquee driver, which only advanced a track after its own `getBoundingClientRect()` said it was on screen. The strip lives inside `#certifications`, which carried `content-visibility: auto`, and layout reads inside a skipped subtree are unreliable on iOS: the rect never reported the track as on screen, so `elapsed` never advanced and the track sat at its initial `-1px` transform. That is why the strip froze while the hero ticker, outside the skipped subtree, kept looping, and why it froze in Safari and Chrome on the phone (Chrome on iOS is WebKit too).
+- **Fix:** the badge strip no longer goes through the JS driver at all. It runs on the `@keyframes vendor-marquee-loop` CSS animation, which is compositor-driven and needs no width measurement, no rect read and no visibility gate. `index.js` no longer claims the track, so the `qt-js-marquee` class (which sets `animation: none !important`) is no longer applied to it. The hero ticker keeps the JS driver, unchanged.
+- **Containment Removed From `#certifications`:** dropped from the `content-visibility: auto` list so nothing inside that section depends on a skipped-subtree layout read, and so the badge animation is not running inside paint containment.
+- **Cache Busting:** stylesheet and script query strings bumped to `?v=2.7.5` on both pages.
+
 ## [2.2.2] - 2026-12-10
 
 ### Contact Labels Under Their Icons, Crawler Copy Removed, Badges Loop On Phones

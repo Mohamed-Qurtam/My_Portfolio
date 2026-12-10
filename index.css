@@ -3108,6 +3108,38 @@ html[data-theme="light"] .chip {
   }
 }
 
+/* RTL: the track's inline-start is the right edge, so its overflow sits to the
+   LEFT of the container. Translating it by -50% pushes it clear of the visible
+   box and the strip renders blank. Drift the other way instead (0 -> +50%),
+   which keeps a full group inside the mask at every frame and matches the
+   rightward drift the old JS driver used on the Arabic page. */
+@-webkit-keyframes vendor-marquee-loop-rtl {
+  0% {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    -webkit-transform: translate3d(50%, 0, 0);
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+@keyframes vendor-marquee-loop-rtl {
+  0% {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    -webkit-transform: translate3d(50%, 0, 0);
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+[dir="rtl"] .vendor-badges-track {
+  -webkit-animation-name: vendor-marquee-loop-rtl !important;
+  animation-name: vendor-marquee-loop-rtl !important;
+}
+
 html[data-theme="light"] .vendor-badges-marquee {
   background: var(--bg-secondary);
   border-color: var(--border-primary);
@@ -3140,6 +3172,12 @@ html[data-theme="light"] .vendor-badge-img {
     -webkit-animation-play-state: running !important;
     animation-play-state: running !important;
   }
+  [dir="rtl"] .vendor-badges-track {
+    -webkit-animation: vendor-marquee-loop-rtl 28s linear infinite !important;
+    animation: vendor-marquee-loop-rtl 28s linear infinite !important;
+    -webkit-animation-play-state: running !important;
+    animation-play-state: running !important;
+  }
   .vendor-badges-group {
     gap: 1.25rem;
     padding-right: 1.25rem;
@@ -3158,7 +3196,9 @@ html[data-theme="light"] .vendor-badge-img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vendor-badges-track {
+  .vendor-badges-track,
+  [dir="rtl"] .vendor-badges-track {
+    -webkit-animation: none !important;
     animation: none !important;
   }
   .vendor-badges-marquee {
@@ -4791,17 +4831,23 @@ body:not(.certs-expanded) #certifications .section-subheading {
 /* ===================================================
    PERF LAYER — skip rendering below-fold sections
    =================================================== */
+/* #certifications is deliberately NOT in this list. It holds the vendor badge
+   marquee, and content-visibility:auto made every layout query for that track
+   (IntersectionObserver first, then getBoundingClientRect) unreliable on iOS:
+   the strip stayed frozen on iPhone Safari while the hero ticker, outside the
+   skipped subtree, kept looping. The badge strip now runs on a CSS animation
+   and the section renders normally, so nothing inside it depends on a
+   skipped-subtree layout read. */
 #skills,
 #education,
 #projects,
-#certifications,
 #contact {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #skills, #education, #projects, #certifications, #contact {
+  #skills, #education, #projects, #contact {
     content-visibility: visible;
   }
 }
