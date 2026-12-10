@@ -4,6 +4,18 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [2.2.0] - 2026-12-10
+
+### Contact, Mobile Hero & Credential Integrity
+- **Correct Phone Everywhere:** WhatsApp (`wa.me/201015220163`), the JSON-LD `telephone`, the PHONE knob and both footers now use the same number as the CV (`+20 101 522 0163`). The PHONE knob is a real `tel:` link again instead of a JS reveal.
+- **Mobile Hero Order:** stacked layouts (≤1024px) now render name → role → intro → CTAs → portrait, with the portrait card capped at 190–250px so `Download CV` stays above the fold. Fixes the "photo first" first screen on phones.
+- **One Credential Count:** 20 certificates + 9 training + 5 self-study + 1 fast-track = 35 credentials, consistent across the hero stat, the certifications subheading, the filter tabs and the Arabic page. Drops the unsupported "28 verified certificates" and the stale "23" on the share card.
+- **Clean OG Card:** new 1200×630 share card built from the portrait (no third-party event watermark, no certificate count), plus an Arabic variant for `/ar`.
+- **Hero Portrait 814 KB → 21 KB:** `portrait-560.avif` / `.webp` / `.png` behind a `<picture>`, sized 2× the rendered box.
+- **SEO:** `/ar` is self-canonical, `hreflang` and `og:url` point at `/ar` instead of the redirecting `/ar.html`, and `sitemap.xml` lists `/ar`.
+- **Honest Skills Line:** removed "Hover over any skill or domain to see how I use it" — no tooltip ever existed.
+- **Reachable Contact:** plain text contact row (email, phone + copy button, LinkedIn, GitHub) in Contact, and an email · phone · WhatsApp · CV line in the footer of both languages.
+
 ## [2.1.0] - 2026-11-12
 
 ### Premium & Bilingual (Phase 4)

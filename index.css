@@ -2672,7 +2672,8 @@ html[data-theme="light"] .contact {
   }
 
   .hero__photo-col {
-    order: -1;
+    /* Stacked layouts lead with the name and role, then the portrait */
+    order: 2;
     display: flex;
     justify-content: center;
     width: 100%;
@@ -4700,6 +4701,8 @@ body:not(.certs-expanded) #certifications .section-subheading {
 }
 
 .repo-card {
+  display: flex;
+  flex-direction: column;
   background: var(--bg-secondary);
   border: 1px solid var(--border-primary);
   border-radius: var(--radius-md);
@@ -4938,18 +4941,18 @@ html[data-theme="light"] .hero-watermark__name {
   font-family: var(--font-mono);
   font-size: clamp(0.7rem, 1.2vw, 1rem);
   letter-spacing: 0.42em;
-  color: rgba(77, 187, 138, 0.2);
+  color: rgba(77, 187, 138, 0.075);
   white-space: nowrap;
 }
 
 html[data-theme="light"] .hero-watermark__role {
-  color: rgba(12, 125, 85, 0.22);
+  color: rgba(12, 125, 85, 0.08);
 }
 
 .hero-watermark__line {
   width: min(320px, 30vw);
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(77, 187, 138, 0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(77, 187, 138, 0.14), transparent);
   background-size: 200% 100%;
   animation: qt-watermark-shimmer 5s ease-in-out infinite;
 }
@@ -4958,11 +4961,11 @@ html[data-theme="light"] .hero-watermark__role {
   font-family: var(--font-mono);
   font-style: italic;
   font-size: 0.85rem;
-  color: rgba(146, 157, 169, 0.4);
+  color: rgba(146, 157, 169, 0.14);
 }
 
 html[data-theme="light"] .hero-watermark__caption {
-  color: rgba(90, 107, 127, 0.5);
+  color: rgba(90, 107, 127, 0.16);
 }
 
 [dir="rtl"] .hero-watermark__role {
@@ -5515,4 +5518,200 @@ html[data-theme="light"] .frame-card__photo {
   [dir="rtl"] .hero__content {
     text-align: right;
   }
+}
+
+/* =====================================================================
+   2026-12 technical pass
+   Mobile hero order and portrait size, <picture> wrapper, footer contact
+   line, and the copyable phone row in Contact.
+   ===================================================================== */
+
+/* The <picture> wrapper must not introduce a layout box inside the frame */
+.frame-card__photo-stage picture { display: contents; }
+
+@media (max-width: 768px) {
+  /* Portrait follows the name on phones, and stays small enough that the
+     name, role and Download CV keep the first screen */
+  .hero__photo-col {
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .hanging-frame-card {
+    width: clamp(190px, 58vw, 250px);
+  }
+}
+
+/* Footer contact line: email, phone, WhatsApp and CV one tap from anywhere */
+.footer__inner {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.footer__contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.footer__contact a:hover,
+.footer__contact a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Contact: plain readable row beside the knob buttons */
+.contact__direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.contact__direct a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.contact__direct a:hover,
+.contact__direct a:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* One entry keeps its link and its dot together, so a wrapped line can
+   never end on a dangling separator */
+.contact__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.copy-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.copy-phone:hover { background: var(--bg-secondary); }
+.copy-phone:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- Projects: section sub-heads, repo links row, reference notes ---- */
+.projects-subhead {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin: var(--space-xl) 0 var(--space-md);
+}
+
+.repo-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.projects-note-intro {
+  font-size: 0.9rem;
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-md);
+}
+
+.repo-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.6rem 1rem;
+  margin-bottom: var(--space-xl);
+}
+
+.repo-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.repo-note:hover,
+.repo-note:focus-visible {
+  color: var(--accent);
+  border-color: var(--border-accent);
+}
+
+.repo-note__meta {
+  color: var(--text-tertiary);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.repo-card__link,
+.repo-card__links {
+  margin-top: auto;
+}
+
+.repo-card__tags {
+  margin-bottom: var(--space-md);
+}
+
+/* RTL: mono labels must not letter-space Arabic (it breaks the joins) */
+[dir="rtl"] .projects-subhead {
+  letter-spacing: 0;
+  word-spacing: 0.12em;
+}
+
+[dir="rtl"] .hero__tagline {
+  font-style: normal;
+}
+
+/* Narrow screens: let the language badge drop under the title at its own width */
+.repo-card__head {
+  flex-wrap: wrap;
+}
+
+.repo-card__lang {
+  flex: 0 0 auto;
+  align-self: flex-start;
 }

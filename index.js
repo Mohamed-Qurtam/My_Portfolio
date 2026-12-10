@@ -364,8 +364,12 @@
   function addTool() {
     if (S.toolDone || (S.toolMisses || 0) > 5 || document.querySelector('[data-qt-tool]')) { S.toolDone = true; return; }
     const wanted = CONFIG.newTool.toLowerCase();
-    document.querySelectorAll('span,li,a,button,div,code,p').forEach((el) => {
-      if (el.closest('[data-qt-clone]')) return;
+    // Scope the lookup to the skills block: matching the whole document let a
+    // link elsewhere on the page (a project or reference note that starts with
+    // the anchor word) get cloned into its own list.
+    const toolScope = getTarget('skills') || document;
+    toolScope.querySelectorAll('span,li,a,button,div,code,p').forEach((el) => {
+      if (el.closest('[data-qt-clone]') || el.closest('a')) return;
       const t = ownText(el);
       if (!t || t.length > 30 || !CONFIG.toolAnchor.test(t)) return;
       let unit = el, depth = 0;
@@ -2198,38 +2202,14 @@
     }, { passive: true });
   }
 
-  let phoneRevealInit = false;
-  function setupPhoneReveal() {
-    if (phoneRevealInit) return;
-    const btn = document.getElementById('phoneRevealBtn');
-    if (!btn) return;
-    phoneRevealInit = true;
-
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const a = btn.dataset.phA || '';
-      const b = btn.dataset.phB || '';
-      const phone = (a + b).trim();
-      const cleanPhone = phone.replace(/\s+/g, '');
-
-      const label = btn.querySelector('.knob__label');
-      if (label) label.textContent = phone;
-      btn.setAttribute('aria-label', 'Phone: ' + phone);
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(phone).then(() => {
-          showToast('Phone copied: ' + phone);
-        }).catch(() => {
-          showToast('Phone: ' + phone);
-        });
-      } else {
-        showToast('Phone: ' + phone);
-      }
-
-      // Next click opens dialer directly
-      btn.onclick = () => {
-        window.location.href = 'tel:' + cleanPhone;
-      };
+  let copyTextInit = false;
+  function setupCopyText() {
+    if (copyTextInit) return;
+    copyTextInit = true;
+    document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        copyToClipboard(btn.dataset.copyText || '');
+      });
     });
   }
 
@@ -2478,7 +2458,7 @@
     safe(setupHeroTelemetryTicker);
     safe(setupCardSpotlightGlow);
     safe(setupHangingFrameCard);
-    safe(setupPhoneReveal);
+    safe(setupCopyText);
     safe(setupMobileNav);
     safe(updateVars);
     if (window.scrollY !== S.spyY) { S.spyY = window.scrollY; safe(updateSpy); }
