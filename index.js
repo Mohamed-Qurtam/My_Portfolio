@@ -288,10 +288,13 @@
     document.querySelectorAll('a').forEach((a) => {
       const t = norm(a.textContent + ' ' + (a.getAttribute('aria-label') || '')).toLowerCase();
       const h = a.getAttribute('href') || '';
+      // A link that already points at a specific repository (github.com/<owner>/<repo>)
+      // keeps its own target; only bare profile links get the generic profile URL.
+      const ownGithubRepo = /^https?:\/\/(?:www\.)?github\.com\/[^\/?#]+\/[^\/?#]+/i.test(h);
       let url = null;
       if (CONFIG.projectBookPattern.test(t)) url = CONFIG.projectBook;
       else if (/linkedin/.test(t) || /linkedin\.com/i.test(h)) url = CONFIG.linkedin;
-      else if (/github/.test(t) || /github\.com/i.test(h)) url = CONFIG.github;
+      else if (!ownGithubRepo && (/github/.test(t) || /github\.com/i.test(h))) url = CONFIG.github;
       if (!url) return;
       if (h !== url) a.setAttribute('href', url);
       a.setAttribute('target', '_blank');
