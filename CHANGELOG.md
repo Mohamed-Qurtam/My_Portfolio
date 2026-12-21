@@ -4,6 +4,14 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [2.3.0] - 2026-12-21
+
+### Five Veeam VSP 2026 Badges Added
+- **Five Veeam Certified Specialist (VSP) 2026 badges** join the `ACCREDITED VENDOR BADGES` strip, placed after the seven existing badges: Cyber Resilience & Recovery, Modern Apps & Kubernetes, On Prem & Cloud, Provider Delivery, SaaS Cloud Protection. Inserted into both marquee groups on `index.html` and `ar.html`, so each loop now carries 12 badges and the CSS `-50%` loop stays seamless.
+- **New assets in `Badges/`:** `VSP_*.png`, 617×375 with a transparent background to match the existing Veeam badges in both themes. The supplied source files were 1280×777 JPEGs on a flat `#F7F7F7` field; the field is now transparent and the artwork was smoothed and palette-reduced to about 20 KB per badge.
+- **Non-clickable for now:** each new badge is a `<div>` rather than an `<a>`, because there is no Google Drive credential file for these five yet. Clicking one still opens the existing credential popup with the badge enlarged, and no "Open" button appears. Give them an `href` once the credential links exist.
+- **`content/site.json`:** `vendorBadges` extended to 12 entries so `build.js` reports the right count.
+
 ## [2.2.0] - 2026-12-10
 
 ### Contact, Mobile Hero & Credential Integrity

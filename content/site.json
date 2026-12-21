@@ -169,6 +169,31 @@
       "name": "SaaS Protection",
       "image": "Badges/SaaS.png",
       "category": "M365 Backup"
+    },
+    {
+      "name": "Cyber Resilience & Recovery",
+      "image": "Badges/VSP_Cyber_Resilience_Recovery.png",
+      "category": "Veeam VSP 2026"
+    },
+    {
+      "name": "Modern Apps & Kubernetes",
+      "image": "Badges/VSP_Modern_Apps_Kubernetes.png",
+      "category": "Veeam VSP 2026"
+    },
+    {
+      "name": "On Prem & Cloud",
+      "image": "Badges/VSP_On_Prem_Cloud.png",
+      "category": "Veeam VSP 2026"
+    },
+    {
+      "name": "Provider Delivery",
+      "image": "Badges/VSP_Provider_Delivery.png",
+      "category": "Veeam VSP 2026"
+    },
+    {
+      "name": "SaaS Cloud Protection",
+      "image": "Badges/VSP_SaaS_Cloud_Protection.png",
+      "category": "Veeam VSP 2026"
     }
   ]
 }
