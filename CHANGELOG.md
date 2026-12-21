@@ -4,6 +4,12 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [2.3.1] - 2026-12-21
+
+### Veeam VSP Badges Now Open Their Certificates
+- The five VSP 2026 badges are now `<a>` elements pointing at their Google Drive certificate files, matching the seven existing badges: clicking one opens the credential popup with the badge, its title and an `Open ↗` button to the certificate. Titles are `View Veeam VSP 2026 <name> credential badge` on the English page and `عرض شارة اعتماد Veeam VSP 2026: <name>` on the Arabic one, and the duplicate marquee copies keep `tabindex="-1"` so they stay out of the tab order.
+- No change to `content/site.json`: badge entries carry name, image and category only, as the existing seven do.
+
 ## [2.3.0] - 2026-12-21
 
 ### Five Veeam VSP 2026 Badges Added
