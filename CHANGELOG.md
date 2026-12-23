@@ -4,6 +4,13 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [2.3.2] - 2026-12-23
+
+### Why Two Checks Were Red on Every Commit
+- **Neither was a site problem.** Every push since at least Dec 9 carried two failing checks, `deployment` (`Autodeploy`) and `audit-and-validate` (`CI Security & Quality Gate`). Vercel's own deployment status is `success` on all of those commits, and the site serves the new badges.
+- **`audit-and-validate` was a false positive.** The step searched the whole page for the text `javascript:` and matched the Restaurant website description "… in plain HTML, CSS and JavaScript: menu, about and testimonials pages …", and the Arabic line on `ar.html`. That is prose, not a `javascript:` URL. Both descriptions now read without the colon ("… and JavaScript, with menu, about and testimonials pages …"), so the gate passes again and the meaning is unchanged. The check itself is still a plain text search and will trip again on any future "JavaScript:" in prose; replacing it with one that only looks at `href`, `src`, `action` and `formaction` is the next cleanup.
+- **`deployment` cannot pass as written.** `Autodeploy` is scaffolding carried over from the `portfolio-ideas-main` template (recorded in `docs/discovery.md`): its third step is `chmod +x extract.sh`, and `extract.sh` was deliberately never tracked, so the job dies there on every run; the later `npm run format` step has no script to run either. Vercel deploys `main` on push, so the workflow is dead weight and should be deleted. Deleting it needs a GitHub token with workflow permission, which the portfolio token does not have yet.
+
 ## [2.3.1] - 2026-12-21
 
 ### Veeam VSP Badges Now Open Their Certificates
