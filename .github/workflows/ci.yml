@@ -26,32 +26,7 @@ jobs:
           fi
 
       - name: HTML5 & Link Validation Check
-        run: |
-          node -e "
-            const fs = require('fs');
-            const html = fs.readFileSync('index.html', 'utf8');
-            
-            // Check for unclosed tags or dangerous eval/inline event handlers
-            if (/onclick=|onload=|onerror=/i.test(html)) {
-              console.error('Error: Found inline event handlers in index.html');
-              process.exit(1);
-            }
-            if (/javascript:/i.test(html)) {
-              console.error('Error: Found javascript: pseudo-protocol URL');
-              process.exit(1);
-            }
-            
-            // Ensure all target=_blank have rel containing noopener and noreferrer
-            const blanks = html.match(/<a\s+[^>]*target=[\"']_blank[\"'][^>]*>/gi) || [];
-            for (const tag of blanks) {
-              if (!/rel=[\"'][^\"']*noopener/i.test(tag) || !/rel=[\"'][^\"']*noreferrer/i.test(tag)) {
-                console.error('Insecure target=_blank link detected:', tag);
-                process.exit(1);
-              }
-            }
-            console.log('Static security and HTML link verification passed!');
-          "
-
+        run: node scripts/check-html.js
 
   lighthouse-budget:
     runs-on: ubuntu-latest
@@ -59,9 +34,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
-      - name: Create Lighthouse config
-        run: cp lighthouserc.json ${{ github.workspace }}/lighthouserc.json
 
       - name: Run Lighthouse CI against production preview
         run: |
