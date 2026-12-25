@@ -4,6 +4,17 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [3.0.0] - 2026-12-25
+
+### Full Audit and Rebuild of the Front End (English and Arabic)
+The findings are in `docs/audit-2026-12-25.md`. Text, links and contact details are unchanged apart from the removals listed here.
+- **Fixed:** links such as `/#projects` land on their section instead of the top; the 404 page is styled at any depth; certificates, badges and the degree are real links that also work without JavaScript; light-theme text that missed the contrast minimum; heading order; tap targets and very small text on phones.
+- **Added:** a button that pauses all looping motion, a native dialog for credentials, a print layout, a scroll progress line, and Arabic text for the network diagram console.
+- **Removed:** the preloader, custom cursor, sparkles, magnetic buttons, click ripples, the second canvas, the small labels above section titles, and the script that rewrote page text at runtime.
+- **Lighter:** `index.css` went from 148 KB to 36 KB and `index.js` from 2,840 lines to about 470. `ar.js`, `fonts/fonts.css` and 37 unused or duplicate font files are gone.
+- **Security headers:** styles no longer need `unsafe-inline`, and only Google Drive may be framed. Internal files (`OPEN-DECISIONS.md`, `lighthouserc.json`, `scripts/`) are no longer published.
+- **Checks:** `npm test` also catches duplicate ids, broken anchors, missing files, invalid structured data, and entries present in one language only.
+
 ## [2.3.3] - 2026-12-25
 
 ### Hero Tightened (English and Arabic)

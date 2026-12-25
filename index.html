@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mohamed Qurtam — Network & Security Engineer</title>
+  <script src="theme.js?v=3.0.0"></script>
+  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="index.css?v=3.0.0">
+  <script src="index.js?v=3.0.0" defer></script>
+  <title>Mohamed Qurtam — Network &amp; Security Engineer</title>
   <meta name="description"
     content="Mohamed Qurtam — Network and security engineer in Egypt: Palo Alto and FortiGate firewall policy, network segmentation and Splunk monitoring. Open to SOC analyst and network security roles, on-site or remote.">
   <meta name="author" content="Mohamed Ahmed Qurtam">
   <meta name="robots" content="index, follow">
-
-  <!-- Canonical + Open Graph (SITE_URL: update these two constants if the deploy domain changes) -->
-  <!-- $SITE_URL=https://qurtamportfolio.vercel.app/ -->
   <link rel="canonical" href="https://qurtamportfolio.vercel.app/">
   <meta property="og:title" content="Mohamed Qurtam — Network &amp; Security Engineer">
   <meta property="og:description" content="Network and security engineer in Egypt: firewalls, segmentation and SIEM monitoring. Open to SOC and network security roles.">
@@ -19,18 +19,15 @@
   <meta property="og:url" content="https://qurtamportfolio.vercel.app/">
   <meta property="og:site_name" content="Mohamed Qurtam — Portfolio">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_AR">
   <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-card-v2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Mohamed Qurtam — Network &amp; Security Engineer">
-
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mohamed Qurtam — Network &amp; Security Engineer">
   <meta name="twitter:description" content="Network and security engineer in Egypt: firewalls, segmentation and SIEM monitoring. Open to SOC and network security roles.">
   <meta name="twitter:image" content="https://qurtamportfolio.vercel.app/images/og-card-v2.jpg">
-
-  <!-- Structured data: helps search engines show a correct person snippet -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,7 +56,6 @@
       "inLanguage": "en"
     },
     {
-      "@context": "https://schema.org",
       "@type": "Person",
       "name": "Mohamed Qurtam",
       "jobTitle": "Network & Security Engineer",
@@ -92,62 +88,35 @@
   ]
 }
   </script>
-
-  <!-- Favicon: shield mark rendered as SVG so it looks identical on every OS -->
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1012'/%3E%3Cpath d='M32 10 14 17v14c0 12 8 19 18 23 10-4 18-11 18-23V17L32 10z' fill='none' stroke='%234dbb8a' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M24 31.5l6 6 11-11' fill='none' stroke='%234dbb8a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-
-  <!-- Fonts: self-hosted WOFF2 for zero external requests, strict CSP font-src 'self', and faster loading -->
-  <!-- theme.js: sync pre-paint theme restore (tiny); index.js runs deferred -->
-  <script src="theme.js?v=2.7.6"></script>
-
-  <link rel="stylesheet" href="fonts/fonts.css">
-
-  <!-- Security: CSP meta fallback (note: frame-ancestors and HSTS cannot be set via meta tag) -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; frame-src 'self' https://drive.google.com https://verification.mindtickle.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-
+    content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; frame-src 'self' https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/">
   <link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar">
   <link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/">
-
-  <link rel="stylesheet" href="index.css?v=2.7.6">
-
-  <!-- Core script: loaded without defer so saved theme applies before first paint -->
-  <script src="index.js?v=2.7.6" defer></script>
 </head>
-
-<body>
-
-  <!-- Skip link: first focusable element, for keyboard and screen-reader users -->
+<body id="top">
   <a href="#main" class="skip-link">Skip to content</a>
+  <svg class="sprite" aria-hidden="true"><symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol></svg>
 
-  <!-- Top Anchor -->
-  <a id="top"></a>
-
-  <!-- ========== NAVIGATION ========== -->
-  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+  <header class="nav" id="nav">
     <div class="nav__inner">
       <a href="#top" class="nav__wordmark" aria-label="Mohamed Qurtam — Home"><span>M</span>Qurtam</a>
-
-      <div class="nav__overlay" id="navOverlay" aria-hidden="true"></div>
-
-      <ul class="nav__links" id="navLinks" role="list">
-        <li><a href="#about" class="nav__link" id="nav-about">About</a></li>
-        <li><a href="#experience" class="nav__link" id="nav-experience">Experience</a></li>
-        <li><a href="#skills" class="nav__link" id="nav-skills">Skills</a></li>
-        <li><a href="#education" class="nav__link" id="nav-education">Education</a></li>
-        <li><a href="#projects" class="nav__link" id="nav-projects">Projects</a></li>
-        <li><a href="#certifications" class="nav__link" id="nav-certifications">Certifications</a></li>
-        <li><a href="#contact" class="nav__link" id="nav-contact">Contact</a></li>
+      <nav class="nav__menu" id="navLinks" aria-label="Main navigation">
+        <ul class="nav__links" role="list">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#experience" class="nav__link">Experience</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#education" class="nav__link">Education</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#certifications" class="nav__link">Certifications</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
       </ul>
-
+      </nav>
       <div class="nav__actions">
-        <!-- Theme Toggle Pill Button (Pic 3 matching) -->
-        <a href="ar.html" class="nav__lang-btn" lang="ar" hreflang="ar" aria-label="Switch to the Arabic version of this page">العربية</a>
-
+        <a href="/ar" class="nav__lang-btn" lang="ar" hreflang="ar">العربية</a>
         <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="Toggle light and dark theme">
           <svg class="nav__theme-icon nav__theme-icon--sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -167,86 +136,64 @@
           </svg>
           <span class="nav__theme-label" id="navThemeLabel">Light</span>
         </button>
-
-        <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false"
-          aria-controls="navLinks">
+        <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
           <span class="nav__toggle-bar"></span>
           <span class="nav__toggle-bar"></span>
           <span class="nav__toggle-bar"></span>
         </button>
       </div>
     </div>
-  </nav>
+    <span class="nav__progress" aria-hidden="true"></span>
+  </header>
 
   <main id="main">
-    <!-- ========== HERO SECTION (Photo in Hero per Edit.md / mmaklad.online) ========== -->
-    <section class="hero container reveal" id="hero" aria-label="Hero Introduction">
-      <!-- Ambient Cyber Network Mesh Canvas -->
-      <canvas id="hero-cyber-canvas" class="hero__cyber-canvas" aria-hidden="true"></canvas>
 
-      <div class="hero__grid">
+    <section class="hero" id="hero" aria-labelledby="hero-name">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__grid container">
         <div class="hero__content">
-          <div class="hero__status-badge"
-            aria-label="Availability: open to SOC analyst and network security roles, Egypt or remote">
+          <p class="hero__status">
             <span class="hero__status-dot" aria-hidden="true"></span>
-            <span class="hero__status-text">OPEN TO SOC &amp; NETWORK SECURITY ROLES · EGYPT / REMOTE</span>
-          </div>
-          <h1 class="hero__name">Mohamed Qurtam</h1>
-
-          <!-- Role line: final text always in the DOM; CSS reveal replays on click -->
-          <h2 class="hero__role-line" data-role-title>
-            Network &amp; Security Engineer
-          </h2>
-
+            <span class="hero__status-text">Open to SOC &amp; network security roles · Egypt / remote</span>
+          </p>
+          <h1 class="hero__name" id="hero-name">Mohamed Qurtam</h1>
+          <p class="hero__role" id="heroRole"><span>Network &amp; Security Engineer</span></p>
           <p class="hero__tagline">
             I build enterprise networks, then I defend them.
           </p>
-
           <p class="hero__intro">
             At <strong>Co-brand Solution</strong> I manage Palo Alto and FortiGate firewall policy, segmentation and
             Splunk monitoring for enterprise clients. Certified in Cisco CyberOps, Kaspersky and Veeam.
           </p>
-
-
           <div class="hero__actions">
-            
-            <a href="Mohamed-Qurtam_Network security engineer.pdf" class="btn-primary" id="hero-cv-btn" target="_blank"
-              rel="noopener noreferrer" aria-label="Download Mohamed Qurtam's CV (PDF)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="12" y1="18" x2="12" y2="12" />
-                <line x1="9" y1="15" x2="12" y2="18" />
-                <line x1="15" y1="15" x2="12" y2="18" />
-              </svg>
+            <a href="Mohamed-Qurtam_Network%20security%20engineer.pdf" class="btn btn--primary" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 20h14" /></svg>
               Download CV
             </a>
-            <a href="#contact" class="btn-secondary" id="hero-contact-btn">
+            <a href="#contact" class="btn btn--ghost">
               Get in touch
             </a>
-            <a href="#projects" class="hero__text-link" id="hero-projects-btn">View Projects</a>
+            <a href="#projects" class="hero__text-link">View Projects</a>
           </div>
-
           <div class="hero__socials">
-            <a href="mailto:moqurtam@gmail.com" class="hero__social-link" id="hero-email"
-              aria-label="Email Mohamed Qurtam">
-              <svg viewBox="0 0 24 24">
+            <a href="mailto:moqurtam@gmail.com" class="hero__social-link">
+              <svg width="18" height="18" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24">
                 <path
                   d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
               </svg>
               Email
             </a>
-            <a href="https://www.linkedin.com/in/mohamed-qurtam-128296215/" class="hero__social-link" id="hero-linkedin"
-              target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-              <svg viewBox="0 0 24 24">
+            <a href="https://www.linkedin.com/in/mohamed-qurtam-128296215/" class="hero__social-link"
+              target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24">
                 <path
                   d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
               </svg>
               LinkedIn
             </a>
-            <a href="https://github.com/Mohamed-Qurtam" class="hero__social-link" id="hero-github" target="_blank"
-              rel="noopener noreferrer" aria-label="GitHub Profile">
-              <svg viewBox="0 0 24 24">
+            <a href="https://github.com/Mohamed-Qurtam" class="hero__social-link" target="_blank"
+              rel="noopener noreferrer">
+              <svg width="18" height="18" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24">
                 <path
                   d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z" />
               </svg>
@@ -254,525 +201,192 @@
             </a>
           </div>
         </div>
-
-        <!-- Interactive Hanging Portrait Card (Pic 3 matching) -->
         <div class="hero__photo-col">
-          <div class="hanging-frame-container" id="heroPortraitCard" role="button" tabindex="0"
-            aria-label="Interactive Portrait Frame — Click to swing">
-            <!-- Top hanging fixture & cord -->
-            <div class="hanging-fixture" aria-hidden="true">
-              <span class="hanging-mount"></span>
-              <span class="hanging-cord"></span>
-            </div>
-
-            <!-- The Portrait Card -->
-            <div class="hanging-frame-card">
-              <div class="frame-card__header">
-                <div class="frame-card__eyebrow">
-                  <span class="frame-card__category">NETWORK &amp; DEFENSE</span>
-                  <span class="frame-card__role">ENGINEER</span>
+          <div class="badge" id="heroBadge">
+            <span class="badge__cord" aria-hidden="true"></span>
+            <div class="badge__card">
+              <div class="badge__head">
+                  <span class="badge__category">NETWORK &amp; DEFENSE</span>
+                  <span class="badge__role">ENGINEER</span>
                 </div>
-                <span class="frame-card__status-dot" aria-hidden="true" title="System Active"></span>
-              </div>
-
-              <div class="frame-card__photo-stage">
-                <span class="frame-card__spotlight" aria-hidden="true"></span>
+              <div class="badge__photo">
                 <picture>
                   <source type="image/avif" srcset="images/portrait-560.avif">
                   <source type="image/webp" srcset="images/portrait-560.webp">
-                  <img data-hero-photo fetchpriority="high" decoding="async" src="images/portrait-560.png"
-                    alt="Portrait of Mohamed Qurtam — Network &amp; Security Engineer"
-                    class="frame-card__photo" width="280" height="350">
+                  <img fetchpriority="high" decoding="async" src="images/portrait-560.png"
+                    alt="Portrait of Mohamed Qurtam — Network &amp; Security Engineer" width="280" height="350">
                 </picture>
               </div>
-
-              <div class="frame-card__footer">
-                <span class="frame-card__caption">Benha University · Class of 2024</span>
-              </div>
+              <p class="badge__foot">Benha University · Class of 2024</p>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- ========== TECH TICKER (Infinite Logo Marquee matching Pic 3 & 4) ========== -->
-    <div class="container tech-ticker-container">
-      <section class="tech-ticker" aria-label="Core Technologies Marquee">
-        <div class="tech-ticker__track">
-        <!-- Group 1: 14 core infrastructure & security technologies -->
-        <div class="tech-ticker__group">
-          <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-              Palo Alto
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path
-                  d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
-              </svg>
-              Firepower
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" rx="1" />
-                <rect x="14" y="3" width="7" height="7" rx="1" />
-                <rect x="14" y="14" width="7" height="7" rx="1" />
-                <rect x="3" y="14" width="7" height="7" rx="1" />
-              </svg>
-              FortiGate
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <polyline points="9 18 15 12 9 6" />
-                <line x1="16" y1="19" x2="21" y2="19" />
-              </svg>
-              Splunk
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <polyline points="9 12 11 14 15 10" />
-              </svg>
-              Kaspersky EDR
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M2 12h20" />
-                <path d="M20 12l-4-4" />
-                <path d="M20 12l-4 4" />
-                <path d="M4 8v8" />
-              </svg>
-              Wireshark
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <circle cx="12" cy="12" r="6" />
-                <circle cx="12" cy="12" r="2" />
-                <line x1="12" y1="2" x2="12" y2="12" />
-              </svg>
-              Nmap
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <line x1="12" y1="8" x2="12" y2="12" />
-                <line x1="12" y1="16" x2="12.01" y2="16" />
-              </svg>
-              IDS/IPS
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <rect x="2" y="7" width="20" height="10" rx="2" />
-                <circle cx="6" cy="12" r="1" />
-                <circle cx="10" cy="12" r="1" />
-                <circle cx="14" cy="12" r="1" />
-                <circle cx="18" cy="12" r="1" />
-              </svg>
-              CCNA
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <polyline points="4 17 10 11 4 5" />
-                <line x1="12" y1="19" x2="20" y2="19" />
-              </svg>
-              Linux
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-              </svg>
-              AWS
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-              Python
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M4 17l6-6-6-6" />
-                <line x1="12" y1="19" x2="20" y2="19" />
-              </svg>
-              Bash
-            </span>
-            <span class="tech-ticker__item">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
-                <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
-                <line x1="6" y1="6" x2="6.01" y2="6" />
-                <line x1="6" y1="18" x2="6.01" y2="18" />
-              </svg>
-              Data Center
-            </span>
-        </div>
-
-        <!-- Group 2: duplicate for seamless -50% to 0% infinite loop -->
-        <div class="tech-ticker__group" aria-hidden="true">
-          <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-              Palo Alto
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path
-                  d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
-              </svg>
-              Firepower
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" rx="1" />
-                <rect x="14" y="3" width="7" height="7" rx="1" />
-                <rect x="14" y="14" width="7" height="7" rx="1" />
-                <rect x="3" y="14" width="7" height="7" rx="1" />
-              </svg>
-              FortiGate
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <polyline points="9 18 15 12 9 6" />
-                <line x1="16" y1="19" x2="21" y2="19" />
-              </svg>
-              Splunk
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <polyline points="9 12 11 14 15 10" />
-              </svg>
-              Kaspersky EDR
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M2 12h20" />
-                <path d="M20 12l-4-4" />
-                <path d="M20 12l-4 4" />
-                <path d="M4 8v8" />
-              </svg>
-              Wireshark
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <circle cx="12" cy="12" r="6" />
-                <circle cx="12" cy="12" r="2" />
-                <line x1="12" y1="2" x2="12" y2="12" />
-              </svg>
-              Nmap
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <line x1="12" y1="8" x2="12" y2="12" />
-                <line x1="12" y1="16" x2="12.01" y2="16" />
-              </svg>
-              IDS/IPS
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <rect x="2" y="7" width="20" height="10" rx="2" />
-                <circle cx="6" cy="12" r="1" />
-                <circle cx="10" cy="12" r="1" />
-                <circle cx="14" cy="12" r="1" />
-                <circle cx="18" cy="12" r="1" />
-              </svg>
-              CCNA
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <polyline points="4 17 10 11 4 5" />
-                <line x1="12" y1="19" x2="20" y2="19" />
-              </svg>
-              Linux
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-              </svg>
-              AWS
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-              Python
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M4 17l6-6-6-6" />
-                <line x1="12" y1="19" x2="20" y2="19" />
-              </svg>
-              Bash
-            </span>
-            <span class="tech-ticker__item" tabindex="-1">
-              <svg class="tech-ticker__icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
-                <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
-                <line x1="6" y1="6" x2="6.01" y2="6" />
-                <line x1="6" y1="18" x2="6.01" y2="18" />
-              </svg>
-              Data Center
-            </span>
-        </div>
+    <div class="ticker container">
+      <div class="marquee" data-marquee>
+        <ul class="marquee__group" role="list" aria-label="Core technologies">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>Palo Alto</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><pathd="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></svg>Firepower</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>FortiGate</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /><line x1="16" y1="19" x2="21" y2="19" /></svg>Splunk</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></svg>Kaspersky EDR</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20" /><path d="M20 12l-4-4" /><path d="M20 12l-4 4" /><path d="M4 8v8" /></svg>Wireshark</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /><line x1="12" y1="2" x2="12" y2="12" /></svg>Nmap</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>IDS/IPS</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2" /><circle cx="6" cy="12" r="1" /><circle cx="10" cy="12" r="1" /><circle cx="14" cy="12" r="1" /><circle cx="18" cy="12" r="1" /></svg>CCNA</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></svg>Linux</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" /></svg>AWS</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>Python</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6" /><line x1="12" y1="19" x2="20" y2="19" /></svg>Bash</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2" /><rect x="2" y="14" width="20" height="8" rx="2" ry="2" /><line x1="6" y1="6" x2="6.01" y2="6" /><line x1="6" y1="18" x2="6.01" y2="18" /></svg>Data Center</li>
+        </ul>
       </div>
-      </section>
+      <button type="button" class="motion-toggle" id="motionToggle" aria-pressed="false" aria-label="Pause motion" title="Pause motion" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" /><path class="i-play" d="M8 5v14l11-7z" /></svg></button>
     </div>
 
-    <!-- ========== ABOUT SECTION (#about) ========== -->
-    <section class="about container fade-in" id="about" aria-label="About Mohamed Qurtam">
-      <span class="section-code-label">WHO I AM</span>
-      <h2 class="section-heading">About</h2>
-      <h3 class="about__headline">Networks. Security.</h3>
-
-      <!-- Body verbatim from Edit.md with bold specialized titles (Pic 3) -->
-      <p class="about__lead-text">
-        <strong>Network &amp; Security Engineer</strong> with SOC-aligned monitoring experience, Communication &amp;
+    <section class="section about container" id="about" aria-labelledby="about-title">
+      <h2 class="section__title" id="about-title">About</h2>
+      <div class="about__grid">
+        <div class="about__text">
+          <p class="about__headline">Networks. Security.</p>
+          <p class="about__lead">
+            <strong>Network &amp; Security Engineer</strong> with SOC-aligned monitoring experience, Communication &amp;
         Electronics Engineering graduate (Excellent with Honors), with hands-on expertise in router/switch configuration,
         firewall administration, and real-time SIEM monitoring. Skilled in combining network topology insights with
         security operations to analyze log data, perform initial triage, and accelerate incident response. Proven track
         record in designing resilient architectures, minimizing attack surfaces, and executing proactive threat
         detection strategies to defend enterprise environments.
-      </p>
-
-      <!-- WHAT I DO Grid (3 Cards per Edit.md) -->
-      <div class="what-i-do">
-        <h4 class="what-i-do__title">WHAT I DO</h4>
-        <div class="what-i-do__grid">
-          <div class="what-card">
-            <span class="what-card__num">01</span>
-            <h5 class="what-card__name">Network Engineering</h5>
-            <p class="what-card__desc">
-              Design and deploy campus switching, routing, Wi-Fi and SD-WAN with predictable performance and controlled
-              growth.
-            </p>
-          </div>
-
-          <div class="what-card">
-            <span class="what-card__num">02</span>
-            <h5 class="what-card__name">Firewall &amp; Defensive Security</h5>
-            <p class="what-card__desc">
-              Configure Palo Alto and FortiGate policies, segmentation and IDS/IPS to protect enterprise networks in
-              layers.
-            </p>
-          </div>
-
-          <div class="what-card">
-            <span class="what-card__num">03</span>
-            <h5 class="what-card__name">Monitoring &amp; Response</h5>
-            <p class="what-card__desc">
-              Use SIEM monitoring, log analysis and incident-response playbooks to detect, investigate and contain
-              threats.
-            </p>
-          </div>
+          </p>
+          <dl class="about__meta">
+            <div><dt>Strengths</dt><dd>Analytical thinking · Clear documentation · Knowledge sharing · Problem solving · Team leading</dd></div>
+            <div><dt>Languages</dt><dd>Arabic (Native) · English (Very Good)</dd></div>
+          </dl>
+        </div>
+        <div class="glance">
+          <h3 class="glance__title">At a glance</h3>
+          <dl class="glance__list">
+            <div><dt>Certificates <small>(+14 training &amp; self-study)</small></dt><dd data-count="21">21</dd></div>
+            <div><dt>Cybersecurity modules created</dt><dd data-count="20">20+</dd></div>
+            <div><dt>Technical sessions managed</dt><dd data-count="200">200+</dd></div>
+            <div><dt>B.Sc. graduate, Excellent with Honors</dt><dd data-count="2024">2024</dd></div>
+          </dl>
         </div>
       </div>
-
-      <!-- AT A GLANCE (Stat counters with dynamic counter hooks) -->
-      <div class="at-a-glance">
-        <h4 class="at-a-glance__title">AT A GLANCE</h4>
-        <div class="stats-grid">
-          <div class="stat-card" tabindex="0" role="region" aria-label="21 certificates, plus 14 training, self-study and fast-track items">
-            <span class="stat-card__number" data-count="21">21</span>
-            <span class="stat-card__label">Certificates <small>(+14 training &amp; self-study)</small></span>
-          </div>
-          <div class="stat-card" tabindex="0" role="region" aria-label="20 plus Cybersecurity modules created">
-            <span class="stat-card__number" data-count="20" data-suffix="+">20+</span>
-            <span class="stat-card__label">Cybersecurity modules created</span>
-          </div>
-          <div class="stat-card" tabindex="0" role="region" aria-label="200 plus Technical sessions managed">
-            <span class="stat-card__number" data-count="200" data-suffix="+">200+</span>
-            <span class="stat-card__label">Technical sessions managed</span>
-          </div>
-          <div class="stat-card" tabindex="0" role="region" aria-label="2024 B.Sc. graduate, Excellent with Honors">
-            <span class="stat-card__number" data-count="2024">2024</span>
-            <span class="stat-card__label">B.Sc. graduate, Excellent with Honors</span>
-          </div>
+      <h3 class="subhead">What I do</h3>
+      <div class="what">
+        <div class="what__item">
+          <h4>Network Engineering</h4>
+          <p>Design and deploy campus switching, routing, Wi-Fi and SD-WAN with predictable performance and controlled
+              growth.</p>
         </div>
-      </div>
-
-      <!-- Strengths & Languages -->
-      <div class="about__meta-row">
-        <div><strong>Strengths:</strong> Analytical thinking · Clear documentation · Knowledge sharing · Problem solving · Team leading
+        <div class="what__item">
+          <h4>Firewall &amp; Defensive Security</h4>
+          <p>Configure Palo Alto and FortiGate policies, segmentation and IDS/IPS to protect enterprise networks in
+              layers.</p>
         </div>
-        <div><strong>Languages:</strong> Arabic (Native) · English (Very Good)</div>
+        <div class="what__item">
+          <h4>Monitoring &amp; Response</h4>
+          <p>Use SIEM monitoring, log analysis and incident-response playbooks to detect, investigate and contain
+              threats.</p>
+        </div>
       </div>
     </section>
 
-    <!-- ========== EXPERIENCE SECTION (#experience) ========== -->
-    <section class="experience container fade-in" id="experience" aria-label="Professional Experience">
-      <span class="section-code-label">CAREER</span>
-      <h2 class="section-heading">Experience</h2>
-
-      <div class="timeline">
-        <!-- Role 1: Co-brand Solution -->
-        <div class="timeline-item">
-          <div class="timeline-item__date">Sep 2026 – Present</div>
+    <section class="section experience container" id="experience" aria-labelledby="experience-title">
+      <h2 class="section__title" id="experience-title">Experience</h2>
+      <ol class="timeline" role="list">
+        <li class="timeline-item">
+          <p class="timeline-item__date">Sep 2026 – Present</p>
           <div class="timeline-item__content">
             <h3 class="timeline-item__role">Network &amp; Security Engineer</h3>
-            <span class="timeline-item__company">Co-brand Solution</span>
+            <p class="timeline-item__company">Co-brand Solution</p>
             <p class="timeline-item__description">
               Design, deploy and secure enterprise network and security infrastructure for clients across the MENA
               region, including firewalls, switching, Wi-Fi and SD-WAN. Monitor and troubleshoot to meet SLAs, run
               security hardening and vulnerability assessments, and document solutions for client handover.
             </p>
-            <div class="timeline-item__tags">
-              <span class="role-tag">Firewalls</span>
-              <span class="role-tag">Switching</span>
-              <span class="role-tag">Wi-Fi</span>
-              <span class="role-tag">SD-WAN</span>
-              <span class="role-tag">Hardening</span>
-              <span class="role-tag">Vulnerability Assessment</span>
-            </div>
+            <ul class="tags" role="list">
+              <li>Firewalls</li>
+              <li>Switching</li>
+              <li>Wi-Fi</li>
+              <li>SD-WAN</li>
+              <li>Hardening</li>
+              <li>Vulnerability Assessment</li>
+            </ul>
           </div>
-        </div>
-
-        <!-- Role 2: iSchool -->
-        <div class="timeline-item">
-          <div class="timeline-item__date">Jul 2026 – Aug 2026</div>
+        </li>
+        <li class="timeline-item">
+          <p class="timeline-item__date">Jul 2026 – Aug 2026</p>
           <div class="timeline-item__content">
             <h3 class="timeline-item__role">Programming Tutor (DEMI)</h3>
-            <span class="timeline-item__company">iSchool</span>
+            <p class="timeline-item__company">iSchool</p>
             <p class="timeline-item__description">
               Delivered programming lessons, guided students through coding projects and problem-solving activities, and
               helped them build logical thinking and fundamental programming skills.
             </p>
-            <div class="timeline-item__tags">
-              <span class="role-tag">Python</span>
-              <span class="role-tag">Problem Solving</span>
-              <span class="role-tag">Teaching</span>
-            </div>
+            <ul class="tags" role="list">
+              <li>Python</li>
+              <li>Problem Solving</li>
+              <li>Teaching</li>
+            </ul>
           </div>
-        </div>
-
-        <!-- Role 3: Egyptian Military Academy -->
-        <div class="timeline-item">
-          <div class="timeline-item__date">Apr 2025 – Jun 2026</div>
+        </li>
+        <li class="timeline-item">
+          <p class="timeline-item__date">Apr 2025 – Jun 2026</p>
           <div class="timeline-item__content">
             <h3 class="timeline-item__role">IT Specialist</h3>
-            <span class="timeline-item__company">Information Systems Department, Egyptian Military Academy</span>
+            <p class="timeline-item__company">Information Systems Department, Egyptian Military Academy</p>
             <p class="timeline-item__description">
               Performed maintenance and repairs for computers, monitors and printers. Managed account administration and
               installed firmware, updates and system images for PCs.
             </p>
-            <div class="timeline-item__tags">
-              <span class="role-tag">Account Administration</span>
-              <span class="role-tag">Imaging</span>
-              <span class="role-tag">Hardware Support</span>
-            </div>
+            <ul class="tags" role="list">
+              <li>Account Administration</li>
+              <li>Imaging</li>
+              <li>Hardware Support</li>
+            </ul>
           </div>
-        </div>
-
-        <!-- Role 4: Armstrong -->
-        <div class="timeline-item">
-          <div class="timeline-item__date">Jul 2024 – Sep 2024</div>
+        </li>
+        <li class="timeline-item">
+          <p class="timeline-item__date">Jul 2024 – Sep 2024</p>
           <div class="timeline-item__content">
             <h3 class="timeline-item__role">Content Creator, Cybersecurity Track</h3>
-            <span class="timeline-item__company">Armstrong</span>
+            <p class="timeline-item__company">Armstrong</p>
             <p class="timeline-item__description">
               Created 20+ educational modules simplifying cybersecurity concepts and boosted learner engagement through
               structured content.
             </p>
-            <div class="timeline-item__tags">
-              <span class="role-tag">Cybersecurity</span>
-              <span class="role-tag">Technical Writing</span>
-            </div>
+            <ul class="tags" role="list">
+              <li>Cybersecurity</li>
+              <li>Technical Writing</li>
+            </ul>
           </div>
-        </div>
-
-        <!-- Role 5: Almentor -->
-        <div class="timeline-item">
-          <div class="timeline-item__date">Dec 2023 – Apr 2025</div>
+        </li>
+        <li class="timeline-item">
+          <p class="timeline-item__date">Dec 2023 – Apr 2025</p>
           <div class="timeline-item__content">
             <h3 class="timeline-item__role">Session Coordinator</h3>
-            <span class="timeline-item__company">Almentor</span>
+            <p class="timeline-item__company">Almentor</p>
             <p class="timeline-item__description">
               Managed 200+ technical sessions with high participant satisfaction and reduced session issues through
               refined coordination workflows.
             </p>
-            <div class="timeline-item__tags">
-              <span class="role-tag">Coordination</span>
-              <span class="role-tag">Workflow Improvement</span>
-            </div>
+            <ul class="tags" role="list">
+              <li>Coordination</li>
+              <li>Workflow Improvement</li>
+            </ul>
           </div>
-        </div>
-      </div>
+        </li>
+      </ol>
     </section>
 
-    <!-- ========== SKILLS SECTION (#skills) ========== -->
-    <section class="skills container fade-in" id="skills" aria-label="Skills & Capabilities">
-      <span class="section-code-label">CAPABILITIES</span>
-      <h2 class="section-heading">Skills</h2>
-      <p class="section-subheading">Core competencies spanning enterprise firewalls, defensive SOC operations, cloud
+    <section class="section skills container" id="skills" aria-labelledby="skills-title">
+      <h2 class="section__title" id="skills-title">Skills</h2>
+      <p class="section__lead">Core competencies spanning enterprise firewalls, defensive SOC operations, cloud
         security and scripting.</p>
-
-      <!-- 3-Column Responsive Skills Cards matching Screenshot 1 & Edit.md T4 -->
-      <div class="skills-grid" role="region" aria-label="Core Technical Domains">
-        <!-- 1. Network & Firewall Engineering -->
-        <div class="skill-card card-spotlight" tabindex="0">
+      <div class="skills-grid">
+        <div class="skill-card">
           <div class="skill-card__header">
             <span class="skill-card__eyebrow">SECURE</span>
             <div class="skill-card__icon-tile" aria-hidden="true">
@@ -786,20 +400,18 @@
           <h3 class="skill-card__title">Network &amp; Firewall Engineering</h3>
           <p class="skill-card__desc">Designing segmented, policy-driven networks and enforcing them with
             next-generation firewalls.</p>
-          <div class="skill-card__chips">
-            <span class="chip">Palo Alto</span>
-            <span class="chip">Firepower</span>
-            <span class="chip">FortiGate</span>
-            <span class="chip">IDS/IPS</span>
-            <span class="chip">Firewall Policies</span>
-            <span class="chip">Network Segmentation</span>
-            <span class="chip">Traffic Analysis</span>
-            <span class="chip">CCNA Routing &amp; Switching</span>
-          </div>
+          <ul class="tags" role="list">
+            <li>Palo Alto</li>
+            <li>Firepower</li>
+            <li>FortiGate</li>
+            <li>IDS/IPS</li>
+            <li>Firewall Policies</li>
+            <li>Network Segmentation</li>
+            <li>Traffic Analysis</li>
+            <li>CCNA Routing &amp; Switching</li>
+          </ul>
         </div>
-
-        <!-- 2. Blue Team & SOC -->
-        <div class="skill-card card-spotlight" tabindex="0">
+        <div class="skill-card">
           <div class="skill-card__header">
             <span class="skill-card__eyebrow">DEFEND</span>
             <div class="skill-card__icon-tile" aria-hidden="true">
@@ -819,20 +431,18 @@
           <h3 class="skill-card__title">Blue Team &amp; SOC</h3>
           <p class="skill-card__desc">Detecting, investigating and containing threats with repeatable playbooks and
             metrics.</p>
-          <div class="skill-card__chips">
-            <span class="chip">Incident Response</span>
-            <span class="chip">Threat Detection</span>
-            <span class="chip">Log Analysis</span>
-            <span class="chip">Security Monitoring</span>
-            <span class="chip">SOC Metrics</span>
-            <span class="chip">Playbooks</span>
-            <span class="chip">Malware Analysis</span>
-            <span class="chip">Digital Forensics</span>
-          </div>
+          <ul class="tags" role="list">
+            <li>Incident Response</li>
+            <li>Threat Detection</li>
+            <li>Log Analysis</li>
+            <li>Security Monitoring</li>
+            <li>SOC Metrics</li>
+            <li>Playbooks</li>
+            <li>Malware Analysis</li>
+            <li>Digital Forensics</li>
+          </ul>
         </div>
-
-        <!-- 3. Network & Security Tools -->
-        <div class="skill-card card-spotlight" tabindex="0">
+        <div class="skill-card">
           <div class="skill-card__header">
             <span class="skill-card__eyebrow">INSPECT</span>
             <div class="skill-card__icon-tile" aria-hidden="true">
@@ -846,17 +456,15 @@
           <h3 class="skill-card__title">Network &amp; Security Tools</h3>
           <p class="skill-card__desc">Hands-on tooling for monitoring, endpoint protection, packet inspection and
             testing.</p>
-          <div class="skill-card__chips">
-            <span class="chip">Splunk (SIEM)</span>
-            <span class="chip">Kaspersky EDR</span>
-            <span class="chip">Wireshark</span>
-            <span class="chip">Nmap</span>
-            <span class="chip">Metasploit</span>
-          </div>
+          <ul class="tags" role="list">
+            <li>Splunk (SIEM)</li>
+            <li>Kaspersky EDR</li>
+            <li>Wireshark</li>
+            <li>Nmap</li>
+            <li>Metasploit</li>
+          </ul>
         </div>
-
-        <!-- 4. Systems & Cloud -->
-        <div class="skill-card card-spotlight" tabindex="0">
+        <div class="skill-card">
           <div class="skill-card__header">
             <span class="skill-card__eyebrow">INFRASTRUCTURE</span>
             <div class="skill-card__icon-tile" aria-hidden="true">
@@ -868,18 +476,16 @@
           </div>
           <h3 class="skill-card__title">Systems &amp; Cloud</h3>
           <p class="skill-card__desc">Operating Linux and Windows systems and securing workloads on AWS.</p>
-          <div class="skill-card__chips">
-            <span class="chip">Linux</span>
-            <span class="chip">Windows</span>
-            <span class="chip">AWS Architecture</span>
-            <span class="chip">AWS Core Services</span>
-            <span class="chip">Veeam</span>
-            <span class="chip">Cloud Security Basics</span>
-          </div>
+          <ul class="tags" role="list">
+            <li>Linux</li>
+            <li>Windows</li>
+            <li>AWS Architecture</li>
+            <li>AWS Core Services</li>
+            <li>Veeam</li>
+            <li>Cloud Security Basics</li>
+          </ul>
         </div>
-
-        <!-- 5. Programming -->
-        <div class="skill-card card-spotlight" tabindex="0">
+        <div class="skill-card">
           <div class="skill-card__header">
             <span class="skill-card__eyebrow">BUILD</span>
             <div class="skill-card__icon-tile" aria-hidden="true">
@@ -892,286 +498,152 @@
           </div>
           <h3 class="skill-card__title">Programming</h3>
           <p class="skill-card__desc">Scripting and building small tools, automations and web interfaces.</p>
-          <div class="skill-card__chips">
-            <span class="chip">Python</span>
-            <span class="chip">Bash</span>
-            <span class="chip">C/C++</span>
-            <span class="chip">HTML</span>
-            <span class="chip">CSS</span>
-            <span class="chip">JavaScript</span>
-            <span class="chip">Backend Concepts</span>
-          </div>
+          <ul class="tags" role="list">
+            <li>Python</li>
+            <li>Bash</li>
+            <li>C/C++</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Backend Concepts</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ========== EDUCATION SECTION (#education) ========== -->
-    <section class="education container fade-in" id="education" aria-label="Academic Education">
-      <span class="section-code-label">ACADEMIC BACKGROUND</span>
-      <h2 class="section-heading">Education</h2>
-
-      <div class="education-card education-card--link education-card--clickable" id="educationCard"
-        tabindex="0" role="button"
-        aria-label="Open graduation certificate (B.Sc. Communication &amp; Electronics Engineering)">
-        <div class="education-card__header">
-          <h3 class="education-card__degree">B.Sc. Communication &amp; Electronics Engineering</h3>
-          <svg class="education-card__ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
+    <section class="section education container" id="education" aria-labelledby="education-title">
+      <h2 class="section__title" id="education-title">Education</h2>
+      <article class="edu">
+        <div>
+          <h3 class="edu__degree"><a class="edu__link" id="eduLink" href="https://drive.google.com/file/d/1-AZlTNMwmeJ9LeW6W23xMRvUwEHdLBbf/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">B.Sc. Communication &amp; Electronics Engineering</a></h3>
+          <p class="edu__uni">Benha University · Faculty of Engineering at Shoubra · June 2024</p>
+          <p class="edu__desc">An engineering foundation in communication, electronics and technical problem-solving.</p>
         </div>
-        <p class="education-card__university">Benha University · Faculty of Engineering at Shoubra · June 2024</p>
-        <div class="education-card__honors">Excellent with Honors</div>
-        <p class="education-card__description">
-          An engineering foundation in communication, electronics and technical problem-solving.
-        </p>
-      </div>
+        <p class="edu__honors">Excellent with Honors</p>
+        <svg class="edu__ext" width="20" height="20" aria-hidden="true"><use href="#i-ext" /></svg>
+      </article>
     </section>
 
-    <!-- ========== PROJECTS SECTION (#projects) ========== -->
-    <section class="projects container fade-in" id="projects" aria-label="Projects">
-      <span class="section-code-label">ENGINEERING PORTFOLIO</span>
-      <h2 class="section-heading">Projects</h2>
-
-      <!-- Featured Project: Network Security Architecture -->
-      <article class="featured-project-card" id="featured-project">
-        <div class="featured-project__grid">
-          <div class="featured-project__diagram">
-            <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" role="img"
-              aria-label="Network diagram: external network passes through a Palo Alto firewall into three segmented security zones">
-              <defs>
-                <pattern id="grid2" width="30" height="30" patternUnits="userSpaceOnUse">
-                  <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(42,48,56,0.3)" stroke-width="0.5" />
-                </pattern>
-              </defs>
-              <rect width="520" height="380" fill="url(#grid2)" />
-
-              <!-- Internet / WAN -->
-              <g data-zone="wan" transform="translate(260, 30)" role="button" tabindex="0"
-                aria-label="Inspect WAN / Internet Perimeter">
-                <ellipse cx="0" cy="0" rx="45" ry="16" fill="none" stroke="#4dbb8a" stroke-width="1"
-                  stroke-dasharray="3 2" opacity="0.7" />
-                <text x="0" y="5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9"
-                  fill="#929da9">WAN / INTERNET</text>
-              </g>
-
-              <line id="flow-wan-fw" class="topology-flow-line" x1="260" y1="46" x2="260" y2="75" stroke="#2a3038"
-                stroke-width="1.5" />
-
-              <!-- Palo Alto NGFW -->
-              <g data-zone="firewall" transform="translate(260, 100)" role="button" tabindex="0"
-                aria-label="Inspect Palo Alto NGFW Core Engine">
-                <rect x="-80" y="-25" width="160" height="50" rx="4" fill="#1c2126" stroke="#4dbb8a"
-                  stroke-width="1.5" />
-                <text x="0" y="-6" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10"
-                  fill="#4dbb8a" font-weight="600">PALO ALTO NGFW</text>
-                <text x="0" y="10" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7.5"
-                  fill="#929da9">Virtual Routers · Policies</text>
-              </g>
-
-              <!-- Branch lines -->
-              <line id="flow-fw-trust" class="topology-flow-line" x1="180" y1="125" x2="90" y2="175" stroke="#2a3038"
-                stroke-width="1.2" />
-              <line id="flow-fw-dmz" class="topology-flow-line" x1="260" y1="125" x2="260" y2="175" stroke="#2a3038"
-                stroke-width="1.2" />
-              <line id="flow-fw-untrust" class="topology-flow-line" x1="340" y1="125" x2="430" y2="175" stroke="#2a3038"
-                stroke-width="1.2" />
-
-              <!-- Security Zones -->
-              <g data-zone="trust" transform="translate(90, 200)" role="button" tabindex="0"
-                aria-label="Inspect Trust Zone: Internal Network">
-                <rect x="-65" y="-22" width="130" height="44" rx="3" fill="#161a1d" stroke="#4dbb8a" stroke-width="1"
-                  opacity="0.8" />
-                <text x="0" y="-5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5"
-                  fill="#4dbb8a" font-weight="600">TRUST ZONE</text>
-                <text x="0" y="10" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7"
-                  fill="#b6bfc9">Internal LAN</text>
-              </g>
-
-              <g data-zone="dmz" transform="translate(260, 200)" role="button" tabindex="0"
-                aria-label="Inspect DMZ Zone: Public Services">
-                <rect x="-65" y="-22" width="130" height="44" rx="3" fill="#161a1d" stroke="#f0ede8" stroke-width="1"
-                  opacity="0.8" />
-                <text x="0" y="-5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5"
-                  fill="#f0ede8" font-weight="600">DMZ ZONE</text>
-                <text x="0" y="10" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7"
-                  fill="#b6bfc9">Public-Facing</text>
-              </g>
-
-              <g data-zone="untrust" transform="translate(430, 200)" role="button" tabindex="0"
-                aria-label="Inspect Untrust Zone: External Network">
-                <rect x="-65" y="-22" width="130" height="44" rx="3" fill="#161a1d" stroke="#929da9" stroke-width="1"
-                  opacity="0.8" />
-                <text x="0" y="-5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5"
-                  fill="#929da9" font-weight="600">UNTRUST ZONE</text>
-                <text x="0" y="10" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7"
-                  fill="#929da9">External Traffic</text>
-              </g>
-
-              <!-- Policies Layer -->
-              <g data-zone="policies" transform="translate(260, 270)" role="button" tabindex="0"
-                aria-label="Inspect Security Policies Layer">
-                <line x1="-200" y1="0" x2="200" y2="0" stroke="#2a3038" stroke-width="0.8" stroke-dasharray="6 3" />
-                <rect x="-110" y="-10" width="220" height="20" rx="2" fill="#0e1012" />
-                <text x="0" y="4" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7.5"
-                  fill="#4dbb8a">SECURITY POLICIES LAYER</text>
-              </g>
-
-              <!-- Policy Items -->
-              <g data-zone="nat" transform="translate(80, 310)" role="button" tabindex="0"
-                aria-label="Inspect Network Address Translation (NAT) Rules">
-                <rect x="-55" y="-14" width="110" height="28" rx="2" fill="#161a1d" stroke="#2a3038"
-                  stroke-width="0.8" />
-                <text x="0" y="4" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7"
-                  fill="#b6bfc9">NAT</text>
-              </g>
-              <g data-zone="appid" transform="translate(210, 310)" role="button" tabindex="0"
-                aria-label="Inspect App-ID Rules">
-                <rect x="-55" y="-14" width="110" height="28" rx="2" fill="#161a1d" stroke="#2a3038"
-                  stroke-width="0.8" />
-                <text x="0" y="4" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7"
-                  fill="#b6bfc9">App-ID Rules</text>
-              </g>
-              <g data-zone="qos" transform="translate(340, 310)" role="button" tabindex="0"
-                aria-label="Inspect Quality of Service (QoS) Policies">
-                <rect x="-45" y="-14" width="90" height="28" rx="2" fill="#161a1d" stroke="#2a3038"
-                  stroke-width="0.8" />
-                <text x="0" y="4" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7"
-                  fill="#b6bfc9">QoS</text>
-              </g>
-              <g data-zone="dos" transform="translate(450, 310)" role="button" tabindex="0"
-                aria-label="Inspect DoS Protection Profiles">
-                <rect x="-50" y="-14" width="100" height="28" rx="2" fill="#161a1d" stroke="#2a3038"
-                  stroke-width="0.8" />
-                <text x="0" y="4" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7"
-                  fill="#b6bfc9">DoS Protection</text>
-              </g>
-
-              <text x="260" y="365" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7"
-                fill="#929da9" opacity="0.8">Illustrative diagram based on graduation project scope.</text>
+    <section class="section projects container" id="projects" aria-labelledby="projects-title">
+      <h2 class="section__title" id="projects-title">Projects</h2>
+      <article class="feature" id="featured-project">
+        <div class="feature__grid">
+          <div class="topology" dir="ltr">
+            <svg viewBox="0 0 440 400" role="group" aria-label="Network diagram: external network passes through a Palo Alto firewall into three segmented security zones">
+              <g class="flow" aria-hidden="true"><path d="M220 50V84" /><path d="M220 144C220 170 76 160 76 192" /><path d="M220 144V192" /><path d="M220 144C220 170 364 160 364 192" /><path d="M220 248V276" /></g>
+              <g class="zone zone--wan" data-zone="wan" role="button" tabindex="0" aria-pressed="false" aria-label="WAN / Internet"><rect x="145" y="10" width="150" height="40" rx="6" /><text x="220" y="35" class="zone__name">WAN / INTERNET</text></g>
+              <g class="zone zone--firewall" data-zone="firewall" role="button" tabindex="0" aria-pressed="false" aria-label="Palo Alto firewall"><rect x="110" y="84" width="220" height="60" rx="6" /><text x="220" y="111" class="zone__name">PALO ALTO NGFW</text><text x="220" y="129" class="zone__sub">Virtual Routers · Policies</text></g>
+              <g class="zone zone--trust" data-zone="trust" role="button" tabindex="0" aria-pressed="false" aria-label="Trust zone"><rect x="10" y="192" width="132" height="56" rx="6" /><text x="76" y="217" class="zone__name">TRUST ZONE</text><text x="76" y="235" class="zone__sub">Internal LAN</text></g>
+              <g class="zone zone--dmz" data-zone="dmz" role="button" tabindex="0" aria-pressed="false" aria-label="DMZ zone"><rect x="154" y="192" width="132" height="56" rx="6" /><text x="220" y="217" class="zone__name">DMZ ZONE</text><text x="220" y="235" class="zone__sub">Public-Facing</text></g>
+              <g class="zone zone--untrust" data-zone="untrust" role="button" tabindex="0" aria-pressed="false" aria-label="Untrust zone"><rect x="298" y="192" width="132" height="56" rx="6" /><text x="364" y="217" class="zone__name">UNTRUST ZONE</text><text x="364" y="235" class="zone__sub">External Traffic</text></g>
+              <g class="zone zone--policies" data-zone="policies" role="button" tabindex="0" aria-pressed="false" aria-label="Security policies layer"><rect x="10" y="276" width="420" height="36" rx="6" /><text x="220" y="299" class="zone__name">SECURITY POLICIES LAYER</text></g>
+              <g class="zone zone--policy" data-zone="nat" role="button" tabindex="0" aria-pressed="false" aria-label="NAT"><rect x="10" y="328" width="70" height="40" rx="6" /><text x="45" y="353" class="zone__name">NAT</text></g>
+              <g class="zone zone--policy" data-zone="appid" role="button" tabindex="0" aria-pressed="false" aria-label="App-ID rules"><rect x="90" y="328" width="118" height="40" rx="6" /><text x="149" y="353" class="zone__name">App-ID Rules</text></g>
+              <g class="zone zone--policy" data-zone="qos" role="button" tabindex="0" aria-pressed="false" aria-label="QoS"><rect x="218" y="328" width="66" height="40" rx="6" /><text x="251" y="353" class="zone__name">QoS</text></g>
+              <g class="zone zone--policy" data-zone="dos" role="button" tabindex="0" aria-pressed="false" aria-label="DoS protection"><rect x="294" y="328" width="136" height="40" rx="6" /><text x="362" y="353" class="zone__name">DoS Protection</text></g>
             </svg>
+            <p class="topology__console" id="zoneConsole" aria-live="polite"><strong></strong><span>Select a zone or policy to see what it does.</span></p>
+            <p class="topology__note">Illustrative diagram based on graduation project scope.</p>
           </div>
-
-          <div class="featured-project__details">
-            <h3 class="featured-project__title">Network Security Architecture (Graduation Project)</h3>
-            <p class="featured-project__lead">
+          <div class="feature__details">
+            <h3 class="feature__title">Network Security Architecture (Graduation Project)</h3>
+            <p class="feature__lead">
               A secure network built with Palo Alto firewalls, designed for scalability, performance and layered
               protection.
             </p>
-
-            <ul class="project-bullets" role="list">
-              <li class="project-bullet">
-                <span class="project-bullet__marker" aria-hidden="true"></span>
-                <span class="project-bullet__text"><strong>Zone-based segmentation:</strong> virtual routers and
-                  multiple security zones establish the network architecture.</span>
-              </li>
-              <li class="project-bullet">
-                <span class="project-bullet__marker" aria-hidden="true"></span>
-                <span class="project-bullet__text"><strong>Application-aware policies:</strong> NAT policies and
-                  application-based security rules control network traffic.</span>
-              </li>
-              <li class="project-bullet">
-                <span class="project-bullet__marker" aria-hidden="true"></span>
-                <span class="project-bullet__text"><strong>Performance &amp; protection:</strong> QoS policies and DoS
-                  protection support a secure, scalable network.</span>
-              </li>
+            <ul class="bullets" role="list">
+              <li><strong>Zone-based segmentation:</strong> virtual routers and
+                  multiple security zones establish the network architecture.</li>
+              <li><strong>Application-aware policies:</strong> NAT policies and
+                  application-based security rules control network traffic.</li>
+              <li><strong>Performance &amp; protection:</strong> QoS policies and DoS
+                  protection support a secure, scalable network.</li>
             </ul>
-
-            <div class="case-study">
-              <h4 class="case-study__title">Case study — graduation security architecture</h4>
-              <dl class="case-study__grid">
-                <div class="case-study__cell">
+            <a class="btn btn--ghost" href="https://drive.google.com/file/d/16xB6Mx-rEupEh8hRWhIrd3jw6Q8Gj5_u/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Read the project book<svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg></a>
+          </div>
+        </div>
+        <div class="case-study">
+          <h4 class="case-study__title">Case study — graduation security architecture</h4>
+          <dl class="case-study__grid">
+                <div>
                   <dt>Problem</dt>
                   <dd>Protect a multi-zone enterprise network from lateral movement and uncontrolled egress traffic.</dd>
                 </div>
-                <div class="case-study__cell">
+                <div>
                   <dt>Architecture</dt>
                   <dd>WAN perimeter → Palo Alto NGFW core → three segmented zones on virtual routers.</dd>
                 </div>
-                <div class="case-study__cell">
+                <div>
                   <dt>Security controls</dt>
                   <dd>Zone-based segmentation, NAT and application-aware policies, IDS/IPS, QoS and DoS protection.</dd>
                 </div>
-                <div class="case-study__cell">
+                <div>
                   <dt>Outcome</dt>
                   <dd>Graduation project delivered and defended — B.Sc. awarded <strong>Excellent with Honors</strong> (June 2024); full design documented in the project book.</dd>
                 </div>
               </dl>
-              <a href="https://drive.google.com/file/d/16xB6Mx-rEupEh8hRWhIrd3jw6Q8Gj5_u/view?usp=drive_link"
-              class="project-book-btn" target="_blank" rel="noopener noreferrer"
-              aria-label="Read the project book (PDF)">
-              Read the project book ↗
-            </a>
-            </div>
-          </div>
         </div>
       </article>
-
-      <!-- Software projects and labs (his own GitHub repositories) -->
-      <h3 class="projects-subhead">Code &amp; labs</h3>
+      <h3 class="subhead">Code &amp; labs</h3>
       <div class="repo-grid">
         <article class="repo-card">
           <div class="repo-card__head">
-            <h3 class="repo-card__title">Nmap recon automation</h3>
+            <h4 class="repo-card__title">Nmap recon automation</h4>
             <span class="repo-card__lang">Bash + Python</span>
           </div>
           <p class="repo-card__desc">Two tools that run service discovery across a large target list: a Python script turns an
             IP,port export into nmap-ready lines, and a Bash wrapper scans each host with the default and safe script
             set, writing one result set per IP and a run log per domain.</p>
-          <div class="repo-card__tags"><span>Nmap</span><span>Bash</span><span>Python</span><span>Service enumeration</span></div>
+          <ul class="tags" role="list"><li>Nmap</li><li>Bash</li><li>Python</li><li>Service enumeration</li></ul>
           <div class="repo-card__links">
-            <a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/Nmap" target="_blank"
-              rel="noopener noreferrer" aria-label="Open the nmap scan wrapper repository on GitHub">scan wrapper ↗</a>
-            <a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/Nmap-input-file" target="_blank"
-              rel="noopener noreferrer" aria-label="Open the nmap input formatter repository on GitHub">input formatter ↗</a>
+            <div class="repo-card__links"><a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/Nmap" target="_blank"
+              rel="noopener noreferrer" aria-label="Open the nmap scan wrapper repository on GitHub">scan wrapper<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a></div>
+            <div class="repo-card__links"><a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/Nmap-input-file" target="_blank"
+              rel="noopener noreferrer" aria-label="Open the nmap input formatter repository on GitHub">input formatter<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a></div>
           </div>
         </article>
         <article class="repo-card">
           <div class="repo-card__head">
-            <h3 class="repo-card__title">Bookstore Management System</h3>
+            <h4 class="repo-card__title">Bookstore Management System</h4>
             <span class="repo-card__lang">C</span>
           </div>
           <p class="repo-card__desc">A console bookstore manager built on a linked-list data structure: insert, delete and search books with file-based persistence per category and an interactive menu UI, built with Make.</p>
-          <div class="repo-card__tags"><span>C</span><span>Linked Lists</span><span>File I/O</span><span>Makefile</span><span>Team project</span></div>
-          <a class="repo-card__link" href="https://github.com/ProjectC5M/bookstore" target="_blank" rel="noopener noreferrer" aria-label="Open the bookstore repository on GitHub">View on GitHub ↗</a>
+          <ul class="tags" role="list"><li>C</li><li>Linked Lists</li><li>File I/O</li><li>Makefile</li><li>Team project</li></ul>
+          <div class="repo-card__links"><a class="repo-card__link" href="https://github.com/ProjectC5M/bookstore" target="_blank" rel="noopener noreferrer" aria-label="Open the bookstore repository on GitHub">View on GitHub<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a></div>
         </article>
         <article class="repo-card">
           <div class="repo-card__head">
-            <h3 class="repo-card__title">Memory Match Game</h3>
+            <h4 class="repo-card__title">Memory Match Game</h4>
             <span class="repo-card__lang">Python</span>
           </div>
           <p class="repo-card__desc">A desktop matching-pairs game with a Tkinter GUI: selectable difficulty levels, shuffled image tiles, a live timer, score and tries tracking, and a full reset flow.</p>
-          <div class="repo-card__tags"><span>Python</span><span>Tkinter</span><span>Desktop GUI</span></div>
-          <a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/findmatches-py" target="_blank" rel="noopener noreferrer" aria-label="Open the memory match game repository on GitHub">View on GitHub ↗</a>
+          <ul class="tags" role="list"><li>Python</li><li>Tkinter</li><li>Desktop GUI</li></ul>
+          <div class="repo-card__links"><a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/findmatches-py" target="_blank" rel="noopener noreferrer" aria-label="Open the memory match game repository on GitHub">View on GitHub<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a></div>
         </article>
         <article class="repo-card">
           <div class="repo-card__head">
-            <h3 class="repo-card__title">Restaurant website</h3>
+            <h4 class="repo-card__title">Restaurant website</h4>
             <span class="repo-card__lang">HTML / CSS / JS</span>
           </div>
           <p class="repo-card__desc">A multi-page site in plain HTML, CSS and JavaScript, with menu, about and testimonials
             pages, plus a registration form with its own client-side validation.</p>
-          <div class="repo-card__tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Form validation</span></div>
-          <a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/Web-Project" target="_blank"
-            rel="noopener noreferrer" aria-label="Open the restaurant website repository on GitHub">View on GitHub ↗</a>
+          <ul class="tags" role="list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Form validation</li></ul>
+          <div class="repo-card__links"><a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/Web-Project" target="_blank"
+            rel="noopener noreferrer" aria-label="Open the restaurant website repository on GitHub">View on GitHub<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a></div>
         </article>
         <article class="repo-card">
           <div class="repo-card__head">
-            <h3 class="repo-card__title">Digital clock circuit</h3>
+            <h4 class="repo-card__title">Digital clock circuit</h4>
             <span class="repo-card__lang">Proteus 8</span>
           </div>
           <p class="repo-card__desc">A digital clock designed and simulated in Proteus 8, kept as the project file so the
             circuit can be opened, run and probed.</p>
-          <div class="repo-card__tags"><span>Proteus</span><span>Digital logic</span><span>Simulation</span></div>
-          <a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/Clock" target="_blank"
-            rel="noopener noreferrer" aria-label="Open the digital clock repository on GitHub">View on GitHub ↗</a>
+          <ul class="tags" role="list"><li>Proteus</li><li>Digital logic</li><li>Simulation</li></ul>
+          <div class="repo-card__links"><a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/Clock" target="_blank"
+            rel="noopener noreferrer" aria-label="Open the digital clock repository on GitHub">View on GitHub<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a></div>
         </article>
       </div>
-
-      <!-- Written references on GitHub: documents, not applications -->
-      <h3 class="projects-subhead">Reference notes on GitHub</h3>
+      <h3 class="subhead">Reference notes on GitHub</h3>
       <p class="projects-note-intro">Technical references I keep for my own work. These are PDFs, not running code.</p>
       <div class="repo-notes">
         <a class="repo-note" href="https://github.com/Mohamed-Qurtam/Splunk_Queries" target="_blank"
@@ -1185,744 +657,269 @@
         <a class="repo-note" href="https://github.com/Mohamed-Qurtam/Cybersecurity-Terms-Summary" target="_blank"
           rel="noopener noreferrer"><span>Cybersecurity terms summary</span><span class="repo-note__meta">PDF · 2023</span></a>
       </div>
-
 </section>
 
-    <!-- ========== CERTIFICATIONS & TRAINING SECTION (#certifications) ========== -->
-    <section class="certifications container fade-in" id="certifications" aria-label="Certifications and Training">
-      <span class="section-code-label">CREDENTIALS</span>
-      <h2 class="section-heading">Certifications &amp; Training</h2>
-      <p class="section-subheading">21 certificates, plus 9 specialized training programs, 4 self-study paths and
+    <section class="section certifications container" id="certifications" aria-labelledby="certifications-title">
+      <h2 class="section__title" id="certifications-title">Certifications &amp; Training</h2>
+      <p class="section__lead">21 certificates, plus 9 specialized training programs, 4 self-study paths and
         1 fast-track module — 35 credentials in total.</p>
-      <!-- Category Filter Tabs -->
-      <div class="certs-filter-tabs" role="tablist" aria-label="Filter credentials by category">
-        <button type="button" class="certs-filter-btn active" data-filter="all" role="tab" aria-selected="true">All Credentials (35)</button>
-        <button type="button" class="certs-filter-btn" data-filter="certs" role="tab" aria-selected="false">Certificates &amp; Programs (21)</button>
-        <button type="button" class="certs-filter-btn" data-filter="training" role="tab"
-          aria-selected="false">Specialized Training (9)</button>
-        <button type="button" class="certs-filter-btn" data-filter="self" role="tab" aria-selected="false">Self-Study
+      <div class="filters" id="certFilters" role="group" aria-label="Filter credentials by category">
+        <button type="button" class="filters__btn" data-filter="all" aria-pressed="true">All Credentials (35)</button>
+        <button type="button" class="filters__btn" data-filter="certs" aria-pressed="false">Certificates &amp; Programs (21)</button>
+        <button type="button" class="filters__btn" data-filter="training" aria-pressed="false">Specialized Training (9)</button>
+        <button type="button" class="filters__btn" data-filter="self" aria-pressed="false">Self-Study
           Paths (4)</button>
-
-        <button type="button" class="certs-filter-btn" data-filter="fasttrack" role="tab" aria-selected="false">Fast
+        <button type="button" class="filters__btn" data-filter="fasttrack" aria-pressed="false">Fast
           Track (1)</button>
       </div>
-
-      <!-- All 30 Credentials with Direct Links -->
-      <div class="certs-list-clean" id="certsList">
-        <div class="cert-card-clean cert-card--clickable" data-category="certs" data-featured="1"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1EVPT_vLqbjV3Nx4u_JmcIQiecmXrWNZv/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Fortinet NSE 4 certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">CERTIFIED</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Fortinet NSE 4</h3>
-          <span class="cert-card-clean__provider">Fortinet</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs" data-featured="1"
-          data-links='[{"label":"Verify credential","url":"https://verification.mindtickle.com/01-D0ZgE6ukSRSWR4OYTNlUZg"}]'
-          tabindex="0" role="button" aria-label="Open Black Belt ASA and Firewall Support Stage 3 certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">BADGE</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Black Belt ASA and Firewall Support Stage 3 (Jul 2025)</h3>
-          <span class="cert-card-clean__provider">Cisco · Mindtickle verification</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs" data-featured="1"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1U3nc-dl__KVdkAw0PaqUIPF5vKrxSHwd/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open eLearnSecurity Certified Incident Responder (eCIR) certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">PROGRAM</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">eLearnSecurity Certified Incident Responder (eCIR)</h3>
-          <span class="cert-card-clean__provider">Netriders Academy</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/16mzr0Lk03SLLSQ0HiTNbxEDPSj6NuuA4/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Cisco CyberOps certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">EXAM TRACK</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Cisco CyberOps</h3>
-          <span class="cert-card-clean__provider">National Telecommunication Institute (NTI)</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Verify credential","url":"https://verification.mindtickle.com/01-bhe9EWWyTPCdkHAv1QysoQ"}]'
-          tabindex="0" role="button" aria-label="Verify Black Belt Firewall Support Stage 2 (Jan 2026) credential">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">BADGE</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Black Belt Firewall Support Stage 2 (Jan 2026)</h3>
-          <span class="cert-card-clean__provider">Cisco · Mindtickle verification</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1DiLk07fHYl5PI_iGY6O1MElSpWVvdUg-/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Fortinet NSE 3 certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">PROGRAM</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Fortinet NSE 3</h3>
-          <span class="cert-card-clean__provider">Fortinet</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1Ui8skz5i6TUpEWZVqttZzLvNLgC4G55t/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Fortinet NSE 2 certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">PROGRAM</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Fortinet NSE 2</h3>
-          <span class="cert-card-clean__provider">Fortinet</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1yKGISHdaqezAW8PbhkDEHyNET48Z5kYr/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Fortinet NSE 1 certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">PROGRAM</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Fortinet NSE 1</h3>
-          <span class="cert-card-clean__provider">Fortinet</span>
-          </div>
-
-        <div class="cert-card-clean" data-category="training"
-          tabindex="0" aria-label="CCNP Security Core training">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--training">TRAINING</span>
-          </div>
-          <h3 class="cert-card-clean__title">CCNP Security Core</h3>
-          <span class="cert-card-clean__provider">Netriders Academy</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Verify Credential","url":"https://verification.mindtickle.com/01-wLphz8Q-Q3CEC7_ZBRxJ3Q"},{"label":"Certificate on Drive","url":"https://drive.google.com/file/d/12MUzHI3rhIbpCTJY-ODlew6hSAOvgiwn/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Black Belt Nexus Support Stage 2 certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">BADGE</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Black Belt Nexus Support Stage 2 (Oct 2025)</h3>
-          <span class="cert-card-clean__provider">Cisco · ID: 1759591142419200215 · Mindtickle verification</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate on Drive","url":"https://drive.google.com/file/d/1TRm7XtIFRHn_vuidYIK__ZX9hvOuUUxI/view?usp=drive_link"},{"label":"Verify Credential","url":"https://certification.kaspersky.com/api/PageOfCertificate/4affe206-c7a5-46bc-9d92-d37c68d59dca"}]'
-          tabindex="0" role="button" aria-label="Open Black Belt Nutanix Support Stage 2 certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">BADGE</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Black Belt Nutanix Support Stage 2 (Apr 2025)</h3>
-          <span class="cert-card-clean__provider">Cisco · ID: 1742816724842682083 · Verified Credential</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/13qUudB4qcc1zqsOi3IRdZwo8PpN-u5eK/view?usp=sharing"}]'
-          tabindex="0" role="button" data-featured="1" aria-label="Open RCNA Routing &amp; Switching certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">PROGRAM</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">RCNA Routing &amp; Switching</h3>
-          <span class="cert-card-clean__provider">Ruijie</span>
-          </div>
-
-        <div class="cert-card-clean" data-category="training" tabindex="0"
-          aria-label="CCNA Routing &amp; Switching (National Telecommunication Institute)">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--training">TRAINING</span>
-          </div>
-          <h3 class="cert-card-clean__title">CCNA Routing &amp; Switching</h3>
-          <span class="cert-card-clean__provider">National Telecommunication Institute (NTI)</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Verify credential","url":"https://verification.mindtickle.com/01-S0EJ8dDXTLOg6QEJ3wGMDg"}]'
-          tabindex="0" role="button" aria-label="Verify Black Belt Support Stage 1 credential">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">BADGE</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Black Belt Support Stage 1 (Jun 2026)</h3>
-          <span class="cert-card-clean__provider">Mindtickle verification</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1Yc8eNZ4aZCBd61iHwf8hDb4DKBzqa-AY/view?usp=sharing"}]'
-          tabindex="0" role="button" data-featured="1" aria-label="Open Certified Professional: Kaspersky Endpoint Security Cloud (040.16) certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">CERTIFIED</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Certified Professional: Kaspersky Endpoint Security Cloud (040.16)</h3>
-          <span class="cert-card-clean__provider">Kaspersky · Endpoint Security Cloud</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1g1K024Zq8ogsVw3EWJQ9XLH7pDshnxkX/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Black Belt Splunk 101 certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">BADGE</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Black Belt Splunk 101 (Sep 2026)</h3>
-          <span class="cert-card-clean__provider">Cisco · Splunk verification</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1q3H_YCJveJDsXrD3EGm3w5sclJfrkxZN/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open SOC Analyst Foundation certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">FOUNDATION</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">SOC Analyst Foundation</h3>
-          <span class="cert-card-clean__provider">SIEM XPERT</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1XDtfgNCP-kV3xGv7v02Rk-qcBfgqLhKE/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Blue Team Scholarship certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">SCHOLARSHIP</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Blue Team Scholarship</h3>
-          <span class="cert-card-clean__provider">CyberTalents</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs" data-featured="1"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1OAZGGe-uJesL7Z3RYi7WC4JeylzZLdAX/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Veeam Technical Specialist: Cybersecurity &amp; DR certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">SPECIALIST</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Veeam Technical Specialist: Cybersecurity &amp; DR 2026</h3>
-          <span class="cert-card-clean__provider">Veeam</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1srajW_L45EJjD8sZ_VobSauNIyC--gKJ/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Veeam Technical Specialist: Public Cloud certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">SPECIALIST</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Veeam Technical Specialist: Public Cloud 2026</h3>
-          <span class="cert-card-clean__provider">Veeam</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1ypiElK6-5Fkj4ZtmusBWqj3XXj4JQ_QH/view?usp=drive_link"}]'
-          tabindex="0" role="button"
-          aria-label="Open Veeam Technical Specialist: Kubernetes Data Protection certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">SPECIALIST</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Veeam Technical Specialist: Kubernetes Data Protection 2026</h3>
-          <span class="cert-card-clean__provider">Veeam</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1PSoYScC-jxMj7t3yfQy7BXFjGBh-sRq7/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Veeam Technical Specialist: SaaS Protection certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">SPECIALIST</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Veeam Technical Specialist: SaaS Protection 2026</h3>
-          <span class="cert-card-clean__provider">Veeam</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="fasttrack" tabindex="0"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1iEaCKJsy4R6mz3QLsaHioKnacQlvwk2d/view?usp=drive_link"}]'
-          aria-label="Open Deploying Security Strategies for the Modern Network 04 certificate (Fast Track)">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--fast">FAST TRACK</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              <polyline points="15 3 21 3 21 9" />
-              <line x1="10" y1="14" x2="21" y2="3" />
-            </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Deploying Security Strategies for the Modern Network 04</h3>
-          <span class="cert-card-clean__provider">Network Security · Modern Network Strategies Series</span>
-        </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="training"
-          data-links='[{"label":"Certificate 1","url":"https://drive.google.com/file/d/1L5qaQ-5jqh2WHwfdx1BRQFdgTmUx0pyt/view?usp=sharing"},{"label":"Certificate 2","url":"https://drive.google.com/file/d/1LFM7bOxht2R-7WVQeOsoydPG5IpV7FSb/view?usp=sharing"}]'
-          tabindex="0" role="button" aria-label="Open AWS Academy Cloud Foundations certificates">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--training">TRAINING</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">AWS Academy Cloud Foundations</h3>
-          <span class="cert-card-clean__provider">National Telecommunication Institute (NTI)</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="training"
-          data-links='[{"label":"Certificate of Attendance (RH124-9.0)","url":"https://drive.google.com/file/d/1QVTkQjwiuQtyfk7D3yP2wrJJm5zTYHYG/view?usp=sharing"}]'
-          tabindex="0" role="button" aria-label="Open Red Hat System Administration I 9.0 certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--training">TRAINING</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Red Hat System Administration I 9.0</h3>
-          <span class="cert-card-clean__provider">National Telecommunication Institute (NTI)</span>
-          </div>
-
-        <div class="cert-card-clean" data-category="training" tabindex="0" aria-label="MCSA Core (Netriders Academy)">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--training">TRAINING</span>
-          </div>
-          <h3 class="cert-card-clean__title">MCSA Core</h3>
-          <span class="cert-card-clean__provider">Netriders Academy</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="training"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/11nTpb6ZLxbLoDsn22s7zrZOvjgnRJ_vo/view?usp=drive_link"}]'
-          tabindex="0" role="button"
-          aria-label="Open Telecommunications and Network Infrastructure Training certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--training">TRAINING</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Telecommunications and Network Infrastructure Training</h3>
-          <span class="cert-card-clean__provider">Systel Telecom</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="training"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1NzhskWHd4Wzg7T-h1Fpe7dPVV4Xbvg_i/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Introduction to Cybersecurity Bootcamp certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--training">BOOTCAMP</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Introduction to Cybersecurity Bootcamp, Cohort 5</h3>
-          <span class="cert-card-clean__provider">CyberTalents</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="training"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1TZ4W4_Nx0efofgcNQplQ8invS4AfU8qg/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Computer Science Course (Cyber Security) certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--training">COURSE</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Computer Science Course (Cyber Security)</h3>
-          <span class="cert-card-clean__provider">iSchool</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="training"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1zjSyNqXSZ-0-2d-u2HGU3gzBU_FDR7B3/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Python and Django Learning Guide certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--training">COURSE</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Python and Django Learning Guide</h3>
-          <span class="cert-card-clean__provider">Udemy</span>
-          </div>
-
-        <div class="cert-card-clean" data-category="self" tabindex="0" aria-label="Palo Alto Firewall (Self-Study)">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--self">SELF-STUDY</span>
-          </div>
-          <h3 class="cert-card-clean__title">Palo Alto Firewall</h3>
-          <span class="cert-card-clean__provider">Self-study</span>
-          </div>
-
-        <div class="cert-card-clean" data-category="self" tabindex="0" aria-label="CompTIA Security+ (Self-Study)">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--self">SELF-STUDY</span>
-          </div>
-          <h3 class="cert-card-clean__title">CompTIA Security+</h3>
-          <span class="cert-card-clean__provider">Self-study</span>
-          </div>
-
-        <div class="cert-card-clean" data-category="self" tabindex="0"
-          aria-label="Windows Endpoint Investigation (Self-Study)">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--self">SELF-STUDY</span>
-          </div>
-          <h3 class="cert-card-clean__title">Windows Endpoint Investigation</h3>
-          <span class="cert-card-clean__provider">Self-study</span>
-          </div>
-
-        <div class="cert-card-clean" data-category="self" tabindex="0"
-          aria-label="SANS SEC450: Blue Team Fundamentals (Self-Study)">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--self">SELF-STUDY</span>
-          </div>
-          <h3 class="cert-card-clean__title">SANS SEC450: Blue Team Fundamentals</h3>
-          <span class="cert-card-clean__provider">Self-study</span>
-          </div>
-
-        <div class="cert-card-clean cert-card--clickable" data-category="certs"
-          data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1bYXSNl-WsSbDgFxuu3br72vQgtfU0uyh/view?usp=drive_link"}]'
-          tabindex="0" role="button" aria-label="Open Sales Specialist: Kaspersky Next Optimum (S47.2) certificate">
-          <div class="cert-card-clean__header">
-          <span class="cert-type-badge cert-type-badge--cert">PROGRAM</span>
-          <svg class="cert-card-ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          </div>
-          <h3 class="cert-card-clean__title">Sales Specialist: Kaspersky Next Optimum (S47.2)</h3>
-          <span class="cert-card-clean__provider">Kaspersky</span>
-          </div>
-      </div>
-
-      <!-- Featured-first: six flagship credentials above, full wall on demand -->
-      <div class="certs-showall">
-        <button type="button" id="certsShowAllBtn" class="certs-showall-btn" aria-expanded="false"
-          aria-controls="certsList">
-          <span class="certs-showall-btn__label">Show all 35 credentials</span>
-          <span class="certs-showall-btn__count" aria-hidden="true">+29</span>
+      <ul class="certs" id="certsList" role="list">
+        <li class="cert" data-category="certs" data-featured>
+          <p class="cert__type">CERTIFIED</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1EVPT_vLqbjV3Nx4u_JmcIQiecmXrWNZv/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1EVPT_vLqbjV3Nx4u_JmcIQiecmXrWNZv/view?usp=drive_link"}]'>Fortinet NSE 4</a></h3>
+          <p class="cert__by">Fortinet</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs" data-featured>
+          <p class="cert__type">BADGE</p>
+          <h3 class="cert__title"><a href="https://verification.mindtickle.com/01-D0ZgE6ukSRSWR4OYTNlUZg" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Verify credential","url":"https://verification.mindtickle.com/01-D0ZgE6ukSRSWR4OYTNlUZg"}]'>Black Belt ASA and Firewall Support Stage 3 (Jul 2025)</a></h3>
+          <p class="cert__by">Cisco · Mindtickle verification</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs" data-featured>
+          <p class="cert__type">PROGRAM</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1U3nc-dl__KVdkAw0PaqUIPF5vKrxSHwd/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1U3nc-dl__KVdkAw0PaqUIPF5vKrxSHwd/view?usp=drive_link"}]'>eLearnSecurity Certified Incident Responder (eCIR)</a></h3>
+          <p class="cert__by">Netriders Academy</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">EXAM TRACK</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/16mzr0Lk03SLLSQ0HiTNbxEDPSj6NuuA4/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/16mzr0Lk03SLLSQ0HiTNbxEDPSj6NuuA4/view?usp=drive_link"}]'>Cisco CyberOps</a></h3>
+          <p class="cert__by">National Telecommunication Institute (NTI)</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">BADGE</p>
+          <h3 class="cert__title"><a href="https://verification.mindtickle.com/01-bhe9EWWyTPCdkHAv1QysoQ" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Verify credential","url":"https://verification.mindtickle.com/01-bhe9EWWyTPCdkHAv1QysoQ"}]'>Black Belt Firewall Support Stage 2 (Jan 2026)</a></h3>
+          <p class="cert__by">Cisco · Mindtickle verification</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">PROGRAM</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1DiLk07fHYl5PI_iGY6O1MElSpWVvdUg-/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1DiLk07fHYl5PI_iGY6O1MElSpWVvdUg-/view?usp=drive_link"}]'>Fortinet NSE 3</a></h3>
+          <p class="cert__by">Fortinet</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">PROGRAM</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1Ui8skz5i6TUpEWZVqttZzLvNLgC4G55t/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1Ui8skz5i6TUpEWZVqttZzLvNLgC4G55t/view?usp=drive_link"}]'>Fortinet NSE 2</a></h3>
+          <p class="cert__by">Fortinet</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">PROGRAM</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1yKGISHdaqezAW8PbhkDEHyNET48Z5kYr/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1yKGISHdaqezAW8PbhkDEHyNET48Z5kYr/view?usp=drive_link"}]'>Fortinet NSE 1</a></h3>
+          <p class="cert__by">Fortinet</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="training">
+          <p class="cert__type">TRAINING</p>
+          <h3 class="cert__title">CCNP Security Core</h3>
+          <p class="cert__by">Netriders Academy</p>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">BADGE</p>
+          <h3 class="cert__title"><a href="https://verification.mindtickle.com/01-wLphz8Q-Q3CEC7_ZBRxJ3Q" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Verify Credential","url":"https://verification.mindtickle.com/01-wLphz8Q-Q3CEC7_ZBRxJ3Q"},{"label":"Certificate on Drive","url":"https://drive.google.com/file/d/12MUzHI3rhIbpCTJY-ODlew6hSAOvgiwn/view?usp=drive_link"}]'>Black Belt Nexus Support Stage 2 (Oct 2025)</a></h3>
+          <p class="cert__by">Cisco · ID: 1759591142419200215 · Mindtickle verification</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">BADGE</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1TRm7XtIFRHn_vuidYIK__ZX9hvOuUUxI/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate on Drive","url":"https://drive.google.com/file/d/1TRm7XtIFRHn_vuidYIK__ZX9hvOuUUxI/view?usp=drive_link"},{"label":"Verify Credential","url":"https://certification.kaspersky.com/api/PageOfCertificate/4affe206-c7a5-46bc-9d92-d37c68d59dca"}]'>Black Belt Nutanix Support Stage 2 (Apr 2025)</a></h3>
+          <p class="cert__by">Cisco · ID: 1742816724842682083 · Verified Credential</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs" data-featured>
+          <p class="cert__type">PROGRAM</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/13qUudB4qcc1zqsOi3IRdZwo8PpN-u5eK/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/13qUudB4qcc1zqsOi3IRdZwo8PpN-u5eK/view?usp=sharing"}]'>RCNA Routing &amp; Switching</a></h3>
+          <p class="cert__by">Ruijie</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="training">
+          <p class="cert__type">TRAINING</p>
+          <h3 class="cert__title">CCNA Routing &amp; Switching</h3>
+          <p class="cert__by">National Telecommunication Institute (NTI)</p>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">BADGE</p>
+          <h3 class="cert__title"><a href="https://verification.mindtickle.com/01-S0EJ8dDXTLOg6QEJ3wGMDg" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Verify credential","url":"https://verification.mindtickle.com/01-S0EJ8dDXTLOg6QEJ3wGMDg"}]'>Black Belt Support Stage 1 (Jun 2026)</a></h3>
+          <p class="cert__by">Mindtickle verification</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs" data-featured>
+          <p class="cert__type">CERTIFIED</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1Yc8eNZ4aZCBd61iHwf8hDb4DKBzqa-AY/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1Yc8eNZ4aZCBd61iHwf8hDb4DKBzqa-AY/view?usp=sharing"}]'>Certified Professional: Kaspersky Endpoint Security Cloud (040.16)</a></h3>
+          <p class="cert__by">Kaspersky · Endpoint Security Cloud</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">BADGE</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1g1K024Zq8ogsVw3EWJQ9XLH7pDshnxkX/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1g1K024Zq8ogsVw3EWJQ9XLH7pDshnxkX/view?usp=drive_link"}]'>Black Belt Splunk 101 (Sep 2026)</a></h3>
+          <p class="cert__by">Cisco · Splunk verification</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">FOUNDATION</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1q3H_YCJveJDsXrD3EGm3w5sclJfrkxZN/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1q3H_YCJveJDsXrD3EGm3w5sclJfrkxZN/view?usp=drive_link"}]'>SOC Analyst Foundation</a></h3>
+          <p class="cert__by">SIEM XPERT</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">SCHOLARSHIP</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1XDtfgNCP-kV3xGv7v02Rk-qcBfgqLhKE/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1XDtfgNCP-kV3xGv7v02Rk-qcBfgqLhKE/view?usp=drive_link"}]'>Blue Team Scholarship</a></h3>
+          <p class="cert__by">CyberTalents</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs" data-featured>
+          <p class="cert__type">SPECIALIST</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1OAZGGe-uJesL7Z3RYi7WC4JeylzZLdAX/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1OAZGGe-uJesL7Z3RYi7WC4JeylzZLdAX/view?usp=drive_link"}]'>Veeam Technical Specialist: Cybersecurity &amp; DR 2026</a></h3>
+          <p class="cert__by">Veeam</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">SPECIALIST</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1srajW_L45EJjD8sZ_VobSauNIyC--gKJ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1srajW_L45EJjD8sZ_VobSauNIyC--gKJ/view?usp=drive_link"}]'>Veeam Technical Specialist: Public Cloud 2026</a></h3>
+          <p class="cert__by">Veeam</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">SPECIALIST</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1ypiElK6-5Fkj4ZtmusBWqj3XXj4JQ_QH/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1ypiElK6-5Fkj4ZtmusBWqj3XXj4JQ_QH/view?usp=drive_link"}]'>Veeam Technical Specialist: Kubernetes Data Protection 2026</a></h3>
+          <p class="cert__by">Veeam</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">SPECIALIST</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1PSoYScC-jxMj7t3yfQy7BXFjGBh-sRq7/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1PSoYScC-jxMj7t3yfQy7BXFjGBh-sRq7/view?usp=drive_link"}]'>Veeam Technical Specialist: SaaS Protection 2026</a></h3>
+          <p class="cert__by">Veeam</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="fasttrack">
+          <p class="cert__type">FAST TRACK</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1iEaCKJsy4R6mz3QLsaHioKnacQlvwk2d/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1iEaCKJsy4R6mz3QLsaHioKnacQlvwk2d/view?usp=drive_link"}]'>Deploying Security Strategies for the Modern Network 04</a></h3>
+          <p class="cert__by">Network Security · Modern Network Strategies Series</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="training">
+          <p class="cert__type">TRAINING</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1L5qaQ-5jqh2WHwfdx1BRQFdgTmUx0pyt/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate 1","url":"https://drive.google.com/file/d/1L5qaQ-5jqh2WHwfdx1BRQFdgTmUx0pyt/view?usp=sharing"},{"label":"Certificate 2","url":"https://drive.google.com/file/d/1LFM7bOxht2R-7WVQeOsoydPG5IpV7FSb/view?usp=sharing"}]'>AWS Academy Cloud Foundations</a></h3>
+          <p class="cert__by">National Telecommunication Institute (NTI)</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="training">
+          <p class="cert__type">TRAINING</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1QVTkQjwiuQtyfk7D3yP2wrJJm5zTYHYG/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate of Attendance (RH124-9.0)","url":"https://drive.google.com/file/d/1QVTkQjwiuQtyfk7D3yP2wrJJm5zTYHYG/view?usp=sharing"}]'>Red Hat System Administration I 9.0</a></h3>
+          <p class="cert__by">National Telecommunication Institute (NTI)</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="training">
+          <p class="cert__type">TRAINING</p>
+          <h3 class="cert__title">MCSA Core</h3>
+          <p class="cert__by">Netriders Academy</p>
+        </li>
+        <li class="cert" data-category="training">
+          <p class="cert__type">TRAINING</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/11nTpb6ZLxbLoDsn22s7zrZOvjgnRJ_vo/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/11nTpb6ZLxbLoDsn22s7zrZOvjgnRJ_vo/view?usp=drive_link"}]'>Telecommunications and Network Infrastructure Training</a></h3>
+          <p class="cert__by">Systel Telecom</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="training">
+          <p class="cert__type">BOOTCAMP</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1NzhskWHd4Wzg7T-h1Fpe7dPVV4Xbvg_i/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1NzhskWHd4Wzg7T-h1Fpe7dPVV4Xbvg_i/view?usp=drive_link"}]'>Introduction to Cybersecurity Bootcamp, Cohort 5</a></h3>
+          <p class="cert__by">CyberTalents</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="training">
+          <p class="cert__type">COURSE</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1TZ4W4_Nx0efofgcNQplQ8invS4AfU8qg/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1TZ4W4_Nx0efofgcNQplQ8invS4AfU8qg/view?usp=drive_link"}]'>Computer Science Course (Cyber Security)</a></h3>
+          <p class="cert__by">iSchool</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="training">
+          <p class="cert__type">COURSE</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1zjSyNqXSZ-0-2d-u2HGU3gzBU_FDR7B3/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1zjSyNqXSZ-0-2d-u2HGU3gzBU_FDR7B3/view?usp=drive_link"}]'>Python and Django Learning Guide</a></h3>
+          <p class="cert__by">Udemy</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+        <li class="cert" data-category="self">
+          <p class="cert__type">SELF-STUDY</p>
+          <h3 class="cert__title">Palo Alto Firewall</h3>
+          <p class="cert__by">Self-study</p>
+        </li>
+        <li class="cert" data-category="self">
+          <p class="cert__type">SELF-STUDY</p>
+          <h3 class="cert__title">CompTIA Security+</h3>
+          <p class="cert__by">Self-study</p>
+        </li>
+        <li class="cert" data-category="self">
+          <p class="cert__type">SELF-STUDY</p>
+          <h3 class="cert__title">Windows Endpoint Investigation</h3>
+          <p class="cert__by">Self-study</p>
+        </li>
+        <li class="cert" data-category="self">
+          <p class="cert__type">SELF-STUDY</p>
+          <h3 class="cert__title">SANS SEC450: Blue Team Fundamentals</h3>
+          <p class="cert__by">Self-study</p>
+        </li>
+        <li class="cert" data-category="certs">
+          <p class="cert__type">PROGRAM</p>
+          <h3 class="cert__title"><a href="https://drive.google.com/file/d/1bYXSNl-WsSbDgFxuu3br72vQgtfU0uyh/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate","url":"https://drive.google.com/file/d/1bYXSNl-WsSbDgFxuu3br72vQgtfU0uyh/view?usp=drive_link"}]'>Sales Specialist: Kaspersky Next Optimum (S47.2)</a></h3>
+          <p class="cert__by">Kaspersky</p>
+          <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
+        </li>
+      </ul>
+      <div class="certs-more">
+        <button type="button" class="btn btn--ghost" id="certsMore" aria-expanded="false" aria-controls="certsList">
+          Show all 35 credentials
         </button>
       </div>
-
-      <!-- Credential & Vendor Badges Marquee (Edit.md T7 - Large format Drive link on click) -->
-      <div class="vendor-badges-marquee-wrapper" aria-label="Accredited Credential & Vendor Badges">
-        <h3 class="vendor-badges__heading">ACCREDITED VENDOR BADGES</h3>
-        <div class="vendor-badges-marquee" tabindex="0" role="region"
-          aria-label="Scrolling Credential & Vendor Badges Ticker">
-          <div class="vendor-badges-track">
-            <!-- Group 1: 7 accredited vendor badges (no internal duplicates) -->
-            <div class="vendor-badges-group">
-              <a href="https://drive.google.com/file/d/1Rurj0HOrh76pFDjid1PJ3ss6FotMofON/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item"
-                title="View CyberHoc credential badge">
-                <img src="Badges/CyberHoc.png" alt="CyberHoc Credential Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">CyberHoc</span>
-              </a>
-              <a href="https://drive.google.com/file/d/16mzr0Lk03SLLSQ0HiTNbxEDPSj6NuuA4/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item"
-                title="View Cisco CyberOps Associate credential badge">
-                <img src="Badges/CyberOps Associate.png" alt="Cisco CyberOps Associate Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">CyberOps Associate</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1L5qaQ-5jqh2WHwfdx1BRQFdgTmUx0pyt/view?usp=sharing"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item"
-                title="View AWS Academy Cloud Foundations credential badge">
-                <img src="Badges/Cloud Foundations.png" alt="AWS Academy Cloud Foundations Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Cloud Foundations</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1D65Jqi49tzuBZAu2Cb7mL3mBW9NyS81a/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item"
-                title="View Veeam Cybersecurity & DR Specialist credential badge">
-                <img src="Badges/Cybersecurity.png" alt="Veeam Cybersecurity & DR Specialist Badge"
-                  class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Cybersecurity &amp; DR</span>
-              </a>
-              <a href="https://drive.google.com/file/d/15a8e89wuFSUqgxmWyXtZh9xOvbxfV01z/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item"
-                title="View Veeam Kubernetes Data Protection credential badge">
-                <img src="Badges/Kubernetes.png" alt="Veeam Kubernetes Data Protection Badge" class="vendor-badge-img"
-                  loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Kubernetes</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1U7I8voJt_r-Q7okIT8EJ9zIGX-xqBbHp/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item"
-                title="View Veeam Public Cloud Specialist credential badge">
-                <img src="Badges/Public_Cloud.png" alt="Veeam Public Cloud Specialist Badge" class="vendor-badge-img"
-                  loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Public Cloud</span>
-              </a>
-              <a href="https://drive.google.com/file/d/18nwYSCDqenH54ny43I8qZPmsrh3wdU4u/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item"
-                title="View Veeam SaaS Protection Specialist credential badge">
-                <img src="Badges/SaaS.png" alt="Veeam SaaS Protection Specialist Badge" class="vendor-badge-img"
-                  loading="lazy" decoding="async">
-                <span class="vendor-badge-label">SaaS Protection</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1L16HsK-D80_vHp9RERmQwICVUfutBmHY/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item"
-                title="View Veeam VSP 2026 Cyber Resilience &amp; Recovery credential badge">
-                <img src="Badges/VSP_Cyber_Resilience_Recovery.png" alt="Veeam VSP 2026 Cyber Resilience &amp; Recovery Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Cyber Resilience &amp; Recovery</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1vkmdKu1GZh9MsYSzOOPEic78I2pHU_1s/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item"
-                title="View Veeam VSP 2026 Modern Apps &amp; Kubernetes credential badge">
-                <img src="Badges/VSP_Modern_Apps_Kubernetes.png" alt="Veeam VSP 2026 Modern Apps &amp; Kubernetes Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Modern Apps &amp; Kubernetes</span>
-              </a>
-              <a href="https://drive.google.com/file/d/11pHaN9QQmg-tArWTnPcYdP3rvVk3iiKC/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item"
-                title="View Veeam VSP 2026 On Prem &amp; Cloud credential badge">
-                <img src="Badges/VSP_On_Prem_Cloud.png" alt="Veeam VSP 2026 On Prem &amp; Cloud Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">On Prem &amp; Cloud</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1aBhxiUceAra1n6zcpWDuH3OkuOjrKzVb/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item"
-                title="View Veeam VSP 2026 Provider Delivery credential badge">
-                <img src="Badges/VSP_Provider_Delivery.png" alt="Veeam VSP 2026 Provider Delivery Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Provider Delivery</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1DvlR30N8a2Fbc1_NVXBykQCiQCcdauYN/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item"
-                title="View Veeam VSP 2026 SaaS Cloud Protection credential badge">
-                <img src="Badges/VSP_SaaS_Cloud_Protection.png" alt="Veeam VSP 2026 SaaS Cloud Protection Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">SaaS Cloud Protection</span>
-              </a>
-            </div>
-
-            <!-- Group 2: duplicate for seamless infinite loop -->
-            <div class="vendor-badges-group" aria-hidden="true">
-              <a href="https://drive.google.com/file/d/1Rurj0HOrh76pFDjid1PJ3ss6FotMofON/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item" tabindex="-1"
-                title="View CyberHoc credential badge">
-                <img src="Badges/CyberHoc.png" alt="CyberHoc Credential Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">CyberHoc</span>
-              </a>
-              <a href="https://drive.google.com/file/d/16mzr0Lk03SLLSQ0HiTNbxEDPSj6NuuA4/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item" tabindex="-1"
-                title="View Cisco CyberOps Associate credential badge">
-                <img src="Badges/CyberOps Associate.png" alt="Cisco CyberOps Associate Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">CyberOps Associate</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1L5qaQ-5jqh2WHwfdx1BRQFdgTmUx0pyt/view?usp=sharing"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item" tabindex="-1"
-                title="View AWS Academy Cloud Foundations credential badge">
-                <img src="Badges/Cloud Foundations.png" alt="AWS Academy Cloud Foundations Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Cloud Foundations</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1D65Jqi49tzuBZAu2Cb7mL3mBW9NyS81a/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item" tabindex="-1"
-                title="View Veeam Cybersecurity & DR Specialist credential badge">
-                <img src="Badges/Cybersecurity.png" alt="Veeam Cybersecurity & DR Specialist Badge"
-                  class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Cybersecurity &amp; DR</span>
-              </a>
-              <a href="https://drive.google.com/file/d/15a8e89wuFSUqgxmWyXtZh9xOvbxfV01z/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item" tabindex="-1"
-                title="View Veeam Kubernetes Data Protection credential badge">
-                <img src="Badges/Kubernetes.png" alt="Veeam Kubernetes Data Protection Badge" class="vendor-badge-img"
-                  loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Kubernetes</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1U7I8voJt_r-Q7okIT8EJ9zIGX-xqBbHp/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item" tabindex="-1"
-                title="View Veeam Public Cloud Specialist credential badge">
-                <img src="Badges/Public_Cloud.png" alt="Veeam Public Cloud Specialist Badge" class="vendor-badge-img"
-                  loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Public Cloud</span>
-              </a>
-              <a href="https://drive.google.com/file/d/18nwYSCDqenH54ny43I8qZPmsrh3wdU4u/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item" tabindex="-1"
-                title="View Veeam SaaS Protection Specialist credential badge">
-                <img src="Badges/SaaS.png" alt="Veeam SaaS Protection Specialist Badge" class="vendor-badge-img"
-                  loading="lazy" decoding="async">
-                <span class="vendor-badge-label">SaaS Protection</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1L16HsK-D80_vHp9RERmQwICVUfutBmHY/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item" tabindex="-1"
-                title="View Veeam VSP 2026 Cyber Resilience &amp; Recovery credential badge">
-                <img src="Badges/VSP_Cyber_Resilience_Recovery.png" alt="Veeam VSP 2026 Cyber Resilience &amp; Recovery Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Cyber Resilience &amp; Recovery</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1vkmdKu1GZh9MsYSzOOPEic78I2pHU_1s/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item" tabindex="-1"
-                title="View Veeam VSP 2026 Modern Apps &amp; Kubernetes credential badge">
-                <img src="Badges/VSP_Modern_Apps_Kubernetes.png" alt="Veeam VSP 2026 Modern Apps &amp; Kubernetes Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Modern Apps &amp; Kubernetes</span>
-              </a>
-              <a href="https://drive.google.com/file/d/11pHaN9QQmg-tArWTnPcYdP3rvVk3iiKC/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item" tabindex="-1"
-                title="View Veeam VSP 2026 On Prem &amp; Cloud credential badge">
-                <img src="Badges/VSP_On_Prem_Cloud.png" alt="Veeam VSP 2026 On Prem &amp; Cloud Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">On Prem &amp; Cloud</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1aBhxiUceAra1n6zcpWDuH3OkuOjrKzVb/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item" tabindex="-1"
-                title="View Veeam VSP 2026 Provider Delivery credential badge">
-                <img src="Badges/VSP_Provider_Delivery.png" alt="Veeam VSP 2026 Provider Delivery Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">Provider Delivery</span>
-              </a>
-              <a href="https://drive.google.com/file/d/1DvlR30N8a2Fbc1_NVXBykQCiQCcdauYN/view?usp=drive_link"
-                target="_blank" rel="noopener noreferrer" class="vendor-badge-item" tabindex="-1"
-                title="View Veeam VSP 2026 SaaS Cloud Protection credential badge">
-                <img src="Badges/VSP_SaaS_Cloud_Protection.png" alt="Veeam VSP 2026 SaaS Cloud Protection Badge" class="vendor-badge-img" loading="lazy" decoding="async">
-                <span class="vendor-badge-label">SaaS Cloud Protection</span>
-              </a>
-            </div>
-          </div>
-        </div>
+      <h3 class="subhead">Accredited vendor badges</h3>
+      <div class="marquee marquee--badges" data-marquee>
+        <ul class="marquee__group" role="list">
+          <li><a class="vendor" href="https://drive.google.com/file/d/1Rurj0HOrh76pFDjid1PJ3ss6FotMofON/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><img src="Badges/CyberHoc.png" alt="" width="577" height="600" loading="lazy" decoding="async"><span>CyberHoc</span></a></li>
+          <li><a class="vendor" href="https://drive.google.com/file/d/16mzr0Lk03SLLSQ0HiTNbxEDPSj6NuuA4/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><img src="Badges/CyberOps%20Associate.png" alt="" width="600" height="600" loading="lazy" decoding="async"><span>CyberOps Associate</span></a></li>
+          <li><a class="vendor" href="https://drive.google.com/file/d/1L5qaQ-5jqh2WHwfdx1BRQFdgTmUx0pyt/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><img src="Badges/Cloud%20Foundations.png" alt="" width="601" height="601" loading="lazy" decoding="async"><span>Cloud Foundations</span></a></li>
+          <li><a class="vendor" href="https://drive.google.com/file/d/1D65Jqi49tzuBZAu2Cb7mL3mBW9NyS81a/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><img src="Badges/Cybersecurity.png" alt="" width="617" height="375" loading="lazy" decoding="async"><span>Cybersecurity &amp; DR</span></a></li>
+          <li><a class="vendor" href="https://drive.google.com/file/d/15a8e89wuFSUqgxmWyXtZh9xOvbxfV01z/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><img src="Badges/Kubernetes.png" alt="" width="617" height="375" loading="lazy" decoding="async"><span>Kubernetes</span></a></li>
+          <li><a class="vendor" href="https://drive.google.com/file/d/1U7I8voJt_r-Q7okIT8EJ9zIGX-xqBbHp/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><img src="Badges/Public_Cloud.png" alt="" width="617" height="375" loading="lazy" decoding="async"><span>Public Cloud</span></a></li>
+          <li><a class="vendor" href="https://drive.google.com/file/d/18nwYSCDqenH54ny43I8qZPmsrh3wdU4u/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><img src="Badges/SaaS.png" alt="" width="617" height="375" loading="lazy" decoding="async"><span>SaaS Protection</span></a></li>
+          <li><a class="vendor" href="https://drive.google.com/file/d/1L16HsK-D80_vHp9RERmQwICVUfutBmHY/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><img src="Badges/VSP_Cyber_Resilience_Recovery.png" alt="" width="617" height="375" loading="lazy" decoding="async"><span>Cyber Resilience &amp; Recovery</span></a></li>
+          <li><a class="vendor" href="https://drive.google.com/file/d/1vkmdKu1GZh9MsYSzOOPEic78I2pHU_1s/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><img src="Badges/VSP_Modern_Apps_Kubernetes.png" alt="" width="617" height="375" loading="lazy" decoding="async"><span>Modern Apps &amp; Kubernetes</span></a></li>
+          <li><a class="vendor" href="https://drive.google.com/file/d/11pHaN9QQmg-tArWTnPcYdP3rvVk3iiKC/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><img src="Badges/VSP_On_Prem_Cloud.png" alt="" width="617" height="375" loading="lazy" decoding="async"><span>On Prem &amp; Cloud</span></a></li>
+          <li><a class="vendor" href="https://drive.google.com/file/d/1aBhxiUceAra1n6zcpWDuH3OkuOjrKzVb/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><img src="Badges/VSP_Provider_Delivery.png" alt="" width="617" height="375" loading="lazy" decoding="async"><span>Provider Delivery</span></a></li>
+          <li><a class="vendor" href="https://drive.google.com/file/d/1DvlR30N8a2Fbc1_NVXBykQCiQCcdauYN/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><img src="Badges/VSP_SaaS_Cloud_Protection.png" alt="" width="617" height="375" loading="lazy" decoding="async"><span>SaaS Cloud Protection</span></a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ========== CONTACT SECTION (#contact) ========== -->
-    <section class="contact container fade-in" id="contact" aria-label="Contact">
-      <span class="section-code-label">LET'S CONNECT</span>
-      <h2 class="section-heading">Contact</h2>
-      <h3 class="about__headline">Let's talk.</h3>
-
-      <div class="contact__inner">
+    <section class="section contact container" id="contact" aria-labelledby="contact-title">
+      <h2 class="section__title" id="contact-title">Contact</h2>
+      <div class="contact__grid">
+        <div>
+        <p class="contact__headline">Let's talk.</p>
         <p class="contact__intro">
           For professional engineering opportunities, network infrastructure design, and defensive security
           collaboration.
         </p>
-
         <p class="contact__open-to">
           <strong>Open to:</strong> network &amp; security engineering roles · infrastructure projects.
           Typical response time: under 24 hours.
         </p>
-
-        <!-- Tactile Physical Knob Buttons (Edit.md T3 matching reference image) -->
-        <div class="knob-row" role="region" aria-label="Direct Contact Knobs">
+        </div>
+        <div class="knob-row">
           <a class="knob knob--green" href="mailto:moqurtam@gmail.com" aria-label="Email: moqurtam@gmail.com">
             <span class="knob__label">EMAIL</span>
             <span class="knob__dial">
-              <span class="knob__ring" aria-hidden="true"></span>
-              <span class="knob__cap">
+              <span class="knob__ring" aria-hidden="true"></span><span class="knob__cap">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -1931,13 +928,11 @@
               </span>
             </span>
           </a>
-
           <a class="knob" href="https://github.com/Mohamed-Qurtam" target="_blank" rel="noopener noreferrer"
             aria-label="GitHub: Mohamed-Qurtam">
             <span class="knob__label">GITHUB</span>
             <span class="knob__dial">
-              <span class="knob__ring" aria-hidden="true"></span>
-              <span class="knob__cap">
+              <span class="knob__ring" aria-hidden="true"></span><span class="knob__cap">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path
@@ -1946,13 +941,11 @@
               </span>
             </span>
           </a>
-
           <a class="knob knob--steel" href="https://www.linkedin.com/in/mohamed-qurtam-128296215/" target="_blank"
             rel="noopener noreferrer" aria-label="LinkedIn: Mohamed Qurtam">
             <span class="knob__label">LINKEDIN</span>
             <span class="knob__dial">
-              <span class="knob__ring" aria-hidden="true"></span>
-              <span class="knob__cap">
+              <span class="knob__ring" aria-hidden="true"></span><span class="knob__cap">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -1962,14 +955,11 @@
               </span>
             </span>
           </a>
-
-          <!-- Phone: a real tel: link, so a tap on mobile opens the dialer -->
           <a class="knob knob--ink" href="tel:+201015220163"
             aria-label="Call Mohamed Qurtam on +20 101 522 0163">
             <span class="knob__label">PHONE</span>
             <span class="knob__dial">
-              <span class="knob__ring" aria-hidden="true"></span>
-              <span class="knob__cap">
+              <span class="knob__ring" aria-hidden="true"></span><span class="knob__cap">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path
@@ -1978,12 +968,10 @@
               </span>
             </span>
           </a>
-
           <a class="knob knob--green" href="https://wa.me/201015220163" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: +20 101 522 0163">
             <span class="knob__label">WHATSAPP</span>
             <span class="knob__dial">
-              <span class="knob__ring" aria-hidden="true"></span>
-              <span class="knob__cap">
+              <span class="knob__ring" aria-hidden="true"></span><span class="knob__cap">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a11.645 11.645 0 01-5.952-1.607 11.648 11.648 0 01-3.588-3.588 11.645 11.645 0 01-1.607-5.952c0-.002 0-.004 0-.006 0-3.098 1.207-6.011 3.399-8.203a11.6 11.6 0 018.243-3.397c3.1 0 6.013 1.208 8.207 3.4a11.55 11.55 0 013.396 8.204c-.002 3.098-1.208 6.01-3.4 8.203a11.6 11.6 0 01-8.243 3.397m10.153-18.485A13.935 13.935 0 0012 0C5.373 0 0 5.373 0 12c0 2.626.913 5.043 2.438 6.945L.489 24l5.212-1.362A13.9 13.9 0 0012 24c6.627 0 12-5.373 12-12 0-3.168-1.235-6.148-3.465-8.385z"/></svg>
               </span>
             </span>
@@ -1993,8 +981,7 @@
     </section>
   </main>
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer" role="contentinfo">
+  <footer class="footer">
     <div class="container">
       <div class="footer__inner">
         <p class="footer__contact">
@@ -2002,8 +989,7 @@
             <a href="https://wa.me/201015220163" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </span>
           <span class="contact__item">
-            <a href="Mohamed-Qurtam_Network security engineer.pdf" target="_blank"
-              rel="noopener noreferrer">Download CV</a>
+            <a href="Mohamed-Qurtam_Network%20security%20engineer.pdf" download>Download CV</a>
           </span>
         </p>
         <p class="footer__copy">&copy; 2026 Mohamed Qurtam · Network &amp; Security Engineer</p>
@@ -2011,5 +997,4 @@
     </div>
   </footer>
 </body>
-
 </html>

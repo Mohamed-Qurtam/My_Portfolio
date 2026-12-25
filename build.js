@@ -31,7 +31,7 @@ for (const field of requiredCandidateFields) {
 // 2. Synchronize Title & Meta description
 indexHtml = indexHtml.replace(
   /<title>[^<]*<\/title>/,
-  `<title>${siteData.meta.title}</title>`
+  () => `<title>${siteData.meta.title.replace(/&/g, '&amp;')}</title>`
 );
 
 console.log(`✓ Synchronized meta title: "${siteData.meta.title}"`);

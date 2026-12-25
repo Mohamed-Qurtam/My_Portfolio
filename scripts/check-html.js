@@ -35,5 +35,40 @@ for (const file of files) {
   console.log(`${file}: ${blanks.length} target=_blank links checked`);
 }
 
+// Local files and in-page anchors must exist, and both languages must stay in step.
+const counts = {};
+for (const file of files) {
+  const html = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const problems = ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `duplicate id "${id}"`);
+
+  for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    if (/^(?:[a-z]+:|\/\/)/i.test(url)) continue;
+    if (url.startsWith('#')) {
+      if (!ids.includes(url.slice(1))) problems.push(`broken anchor ${url}`);
+      continue;
+    }
+    const local = decodeURIComponent(url.split(/[?#]/)[0]).replace(/^\//, '');
+    if (local && !fs.existsSync(local) && !fs.existsSync(`${local}.html`)) problems.push(`missing file ${url}`);
+  }
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(json); } catch (error) { problems.push(`invalid JSON-LD: ${error.message}`); }
+  }
+  problems.forEach((p) => console.error(`Error in ${file}: ${p}`));
+  if (problems.length) failed = true;
+
+  counts[file] = {
+    credentials: (html.match(/<li class="cert"/g) || []).length,
+    badges: (html.match(/class="vendor"/g) || []).length,
+    projects: (html.match(/<article class="repo-card"/g) || []).length,
+    jobs: (html.match(/<li class="timeline-item"/g) || []).length
+  };
+}
+if (JSON.stringify(counts['index.html']) !== JSON.stringify(counts['ar.html'])) {
+  console.error('Error: English and Arabic pages differ:', counts['index.html'], counts['ar.html']);
+  failed = true;
+}
+console.log('Entries per language:', counts['index.html']);
+
 if (failed) process.exit(1);
 console.log('Static security and HTML link verification passed!');

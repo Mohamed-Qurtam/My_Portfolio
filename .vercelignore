@@ -14,3 +14,7 @@ _internal
 _internal/**
 scratch
 scratch/**
+OPEN-DECISIONS.md
+lighthouserc.json
+scripts
+scripts/**

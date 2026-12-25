@@ -4,7 +4,7 @@
   "description": "Personal portfolio of Mohamed Qurtam — Network & Security Engineer",
   "private": true,
   "scripts": {
-    "test": "node scratch/validate.js"
+    "test": "node scripts/check-html.js"
   },
   "repository": {
     "type": "git",

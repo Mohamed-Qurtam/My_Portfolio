@@ -3,7 +3,7 @@
     "collect": {
       "url": [
         "https://qurtamportfolio.vercel.app/",
-        "https://qurtamportfolio.vercel.app/ar.html"
+        "https://qurtamportfolio.vercel.app/ar"
       ],
       "numberOfRuns": 3,
       "settings": {
