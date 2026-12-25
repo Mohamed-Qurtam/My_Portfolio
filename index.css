@@ -386,6 +386,12 @@ html[data-theme="light"] .nav__theme-btn {
   overflow: hidden;
 }
 
+/* Full-bleed background; the content keeps the container's measure via padding */
+.hero.container {
+  width: 100%;
+  padding-inline: max(var(--gutter), (100% - var(--container-max)) / 2);
+}
+
 .hero__cyber-canvas {
   position: absolute;
   top: 0;
@@ -428,10 +434,10 @@ html[data-theme="light"] .nav__theme-btn {
   border-radius: var(--radius-sm);
   width: fit-content;
   max-width: 100%;
-  flex-wrap: wrap;
 }
 
 .hero__status-dot {
+  flex-shrink: 0;
   width: 7px;
   height: 7px;
   background: var(--accent);
@@ -629,6 +635,23 @@ html[data-theme="light"] .nav__theme-btn {
 .btn-secondary:hover {
   border-color: var(--text-secondary);
   background: var(--bg-secondary);
+}
+
+.hero__text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.hero__text-link:hover {
+  color: var(--accent);
 }
 
 .hero__socials {
@@ -2787,15 +2810,19 @@ html[data-theme="light"] .contact {
 
 @media (max-width: 480px) {
   .hero__actions {
-    flex-direction: column;
-    align-items: flex-start;
     width: 100%;
   }
 
+  /* Two buttons share a row and wrap only when the labels do not fit */
   .hero__actions .btn-primary,
   .hero__actions .btn-secondary {
-    width: 100%;
+    flex: 1 1 auto;
     justify-content: center;
+    padding-inline: 12px;
+  }
+
+  .hero__text-link {
+    padding-inline: 0;
   }
 
   .stats-grid {
@@ -4957,89 +4984,6 @@ html[data-theme="light"] .hanging-frame-card {
   50% { transform: translateY(-7px) rotate(0.7deg); }
 }
 
-/* --- Giant watermark behind the hero --- */
-.hero-watermark {
-  position: absolute;
-  top: 50%;
-  right: 6%;
-  transform: translateY(-50%);
-  z-index: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  pointer-events: none;
-  animation: qt-watermark-drift 14s ease-in-out infinite alternate;
-  max-width: 44vw;
-}
-
-.hero-watermark__name {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(2.6rem, 6.5vw, 5.8rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: rgba(240, 237, 232, 0.055);
-  white-space: nowrap;
-}
-
-html[data-theme="light"] .hero-watermark__name {
-  color: rgba(28, 43, 61, 0.06);
-}
-
-.hero-watermark__role {
-  font-family: var(--font-mono);
-  font-size: clamp(0.7rem, 1.2vw, 1rem);
-  letter-spacing: 0.42em;
-  color: rgba(77, 187, 138, 0.075);
-  white-space: nowrap;
-}
-
-html[data-theme="light"] .hero-watermark__role {
-  color: rgba(12, 125, 85, 0.08);
-}
-
-.hero-watermark__line {
-  width: min(320px, 30vw);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(77, 187, 138, 0.14), transparent);
-  background-size: 200% 100%;
-  animation: qt-watermark-shimmer 5s ease-in-out infinite;
-}
-
-.hero-watermark__caption {
-  font-family: var(--font-mono);
-  font-style: italic;
-  font-size: 0.85rem;
-  color: rgba(146, 157, 169, 0.14);
-}
-
-html[data-theme="light"] .hero-watermark__caption {
-  color: rgba(90, 107, 127, 0.16);
-}
-
-[dir="rtl"] .hero-watermark__role {
-  letter-spacing: 0;
-  word-spacing: 0.35em;
-  font-family: var(--font-body);
-  font-size: clamp(1rem, 2vw, 1.6rem);
-}
-
-[dir="rtl"] .hero-watermark {
-  right: auto;
-  left: 6%;
-}
-
-@keyframes qt-watermark-drift {
-  from { transform: translateY(-50%) translateX(-8px); }
-  to { transform: translateY(-50%) translateX(8px); }
-}
-
-@keyframes qt-watermark-shimmer {
-  from { background-position: 120% 0; }
-  to { background-position: -120% 0; }
-}
-
 /* --- Ambient corner glows (whole page, both themes) --- */
 body::before,
 body::after {
@@ -5079,7 +5023,6 @@ html[data-theme="light"] body::after { opacity: 0.12; }
 
 /* --- Responsive guards --- */
 @media (max-width: 900px) {
-  .hero-watermark { display: none; }
   body::before, body::after { opacity: 0.07; }
   html[data-theme="light"] body::before,
   html[data-theme="light"] body::after { opacity: 0.09; }
@@ -5087,8 +5030,6 @@ html[data-theme="light"] body::after { opacity: 0.12; }
 
 @media (prefers-reduced-motion: reduce) {
   .hanging-frame-container,
-  .hero-watermark,
-  .hero-watermark__line,
   body::before,
   body::after {
     animation: none !important;
