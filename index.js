@@ -707,6 +707,36 @@
   /* ------------------------------------------------------------------ *
    * Hero: entrance sequence, aurora + network canvas, photo, name sheen
    * ------------------------------------------------------------------ */
+  // Soft-edged mask over the hero text column, so particles never run behind the copy.
+  // Rendered once per layout change, then stamped onto the canvas each frame.
+  function heroTextMask(hero) {
+    const content = hero.querySelector('.hero__content');
+    const mask = document.createElement('canvas');
+    const mctx = mask.getContext('2d');
+    if (!content || !mctx) return () => {};
+    const BLUR = 24, OFF = 10000;
+    let dirty = true;
+    const markDirty = () => { dirty = true; };
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(markDirty);
+      ro.observe(hero); ro.observe(content);
+    } else window.addEventListener('resize', markDirty);
+
+    return function erase(ctx, w, h) {
+      if (dirty) {
+        dirty = false;
+        const hr = hero.getBoundingClientRect(), r = content.getBoundingClientRect();
+        mask.width = Math.max(1, Math.round(w)); mask.height = Math.max(1, Math.round(h));
+        // Only the shadow lands on the canvas: a blurred rect without ctx.filter (no Safari support)
+        mctx.shadowColor = '#000'; mctx.shadowBlur = BLUR; mctx.shadowOffsetX = OFF;
+        mctx.fillRect(r.left - hr.left - BLUR / 2 - OFF, r.top - hr.top - BLUR / 2, r.width + BLUR, r.height + BLUR);
+      }
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.drawImage(mask, 0, 0, w, h);
+      ctx.globalCompositeOperation = 'source-over';
+    };
+  }
+
   function startNetwork(container, hero) {
     if (reduceMotion || !CONFIG.motion.network) return;
     const cv = document.createElement('canvas');
@@ -717,6 +747,7 @@
     if (!ctx) return;
     const mouse = { x: -9999, y: -9999 };
     let w = 0, h = 0, nodes = [], visible = true;
+    const eraseText = heroTextMask(hero);
 
     function size() {
       const r = hero.getBoundingClientRect();
@@ -754,6 +785,7 @@
         ctx.fillStyle = 'rgba(63,184,131,.6)';
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
       }
+      eraseText(ctx, w, h);
     }
 
     size();
@@ -2024,6 +2056,7 @@
     let animId = null;
     let isVisible = true;
     let mouse = { x: -9999, y: -9999, active: false };
+    const eraseText = heroTextMask(hero);
 
     function resize() {
       const rect = hero.getBoundingClientRect();
@@ -2124,6 +2157,7 @@
         }
       }
 
+      eraseText(ctx, width, height);
       animId = requestAnimationFrame(draw);
     }
 

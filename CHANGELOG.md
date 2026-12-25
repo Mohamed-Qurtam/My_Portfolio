@@ -4,6 +4,14 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [2.3.3] - 2026-12-25
+
+### Hero Tightened (English and Arabic)
+- **Shorter intro:** two sentences; the degree and availability already appear on the photo card, in Education and in the badge.
+- **One clear action:** `Download CV` is the filled button and comes first, `Get in touch` is second, and `View Projects` is a text link. On phones the two buttons share a row where the labels fit.
+- **Cleaner background:** the name watermark is gone, the glow and grid run the full page width instead of stopping at the content edge, and particles are masked out behind the text.
+- **Badge:** the status dot stays beside its text on narrow screens.
+
 ## [2.3.2] - 2026-12-23
 
 ### Two Red Checks on Every Commit, Explained and Fixed

@@ -100,7 +100,7 @@
 
   <!-- Fonts: self-hosted WOFF2 for zero external requests, strict CSP font-src 'self', and faster loading -->
   <!-- theme.js: sync pre-paint theme restore (tiny); index.js runs deferred -->
-  <script src="theme.js?v=2.7.5"></script>
+  <script src="theme.js?v=2.7.6"></script>
 
   <link rel="stylesheet" href="fonts/fonts.css">
 
@@ -113,10 +113,10 @@
   <link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar">
   <link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/">
 
-  <link rel="stylesheet" href="index.css?v=2.7.5">
+  <link rel="stylesheet" href="index.css?v=2.7.6">
 
   <!-- Core script: loaded without defer so saved theme applies before first paint -->
-  <script src="index.js?v=2.7.5" defer></script>
+  <script src="index.js?v=2.7.6" defer></script>
 </head>
 
 <body>
@@ -185,12 +185,6 @@
       <canvas id="hero-cyber-canvas" class="hero__cyber-canvas" aria-hidden="true"></canvas>
 
       <div class="hero__grid">
-          <div class="hero-watermark" aria-hidden="true">
-            <span class="hero-watermark__name">Mohamed Qurtam</span>
-            <span class="hero-watermark__role">NETWORK &amp; SECURITY ENGINEER</span>
-            <span class="hero-watermark__line"></span>
-            <span class="hero-watermark__caption">Monitoring &middot; Hardening &middot; Responding</span>
-          </div>
         <div class="hero__content">
           <div class="hero__status-badge"
             aria-label="Availability: open to SOC analyst and network security roles, Egypt or remote">
@@ -209,17 +203,14 @@
           </p>
 
           <p class="hero__intro">
-            Network and security engineer at <strong>Co-brand Solution</strong>: Palo Alto and FortiGate firewall
-            policy, network segmentation and Splunk monitoring for enterprise clients. Certified in Cisco CyberOps,
-            Kaspersky Endpoint Security Cloud and Veeam Cybersecurity &amp; DR. B.Sc. in Communication and Electronics
-            Engineering, Benha University (Excellent with Honors, 2024). Based in Egypt and open to SOC analyst and
-            network security roles, on-site or remote.
+            At <strong>Co-brand Solution</strong> I manage Palo Alto and FortiGate firewall policy, segmentation and
+            Splunk monitoring for enterprise clients. Certified in Cisco CyberOps, Kaspersky and Veeam.
           </p>
 
 
           <div class="hero__actions">
             
-            <a href="Mohamed-Qurtam_Network security engineer.pdf" class="btn-secondary" id="hero-cv-btn" target="_blank"
+            <a href="Mohamed-Qurtam_Network security engineer.pdf" class="btn-primary" id="hero-cv-btn" target="_blank"
               rel="noopener noreferrer" aria-label="Download Mohamed Qurtam's CV (PDF)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -230,10 +221,10 @@
               </svg>
               Download CV
             </a>
-            <a href="#projects" class="btn-secondary" id="hero-projects-btn">View Projects</a>
-            <a href="#contact" class="btn-primary" id="hero-contact-btn">
+            <a href="#contact" class="btn-secondary" id="hero-contact-btn">
               Get in touch
             </a>
+            <a href="#projects" class="hero__text-link" id="hero-projects-btn">View Projects</a>
           </div>
 
           <div class="hero__socials">
