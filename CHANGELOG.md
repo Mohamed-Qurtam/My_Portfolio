@@ -4,6 +4,22 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [3.0.1] - 2026-12-26
+
+### Credential Titles Match Their Certificates (English and Arabic)
+- **Retitled by what each certificate says:** the eCIR card is now "eCIR Prep course (52 hours)" (Netriders Academy certificate of completion); "Cisco CyberOps" is now "Cisco Cybersecurity summer training (120 hours)" by NTI and ITIDA, the title on that certificate. Both moved from Certificates to Training.
+- **Course names say "course":** CCNP Security Core, CCNA Routing & Switching and MCSA Core; Security+ reads "(exam prep)" and SANS SEC450 "(course material)". The vendor badge reads "CyberOps Associate course", and the skills tag is "Routing & Switching".
+- **RCNA is a certification:** its certificate reads "RCNA Certification", so its label goes from PROGRAM to CERTIFIED.
+- **New counts:** 19 certificates, 11 training, 4 self-study, 1 fast track (35 in total) on the stat, the lead line and the filters. Black Belt Splunk 101 replaces the eCIR card in the six shown first.
+- **English legend:** the English page now explains Certified, Program / training, Self-study and Fast track, as the Arabic page already did.
+
+### Smaller Fixes
+- The Firepower icon in the hero strip draws again (`<pathd=` typo).
+- Favicon is a real file, `/favicon.svg`, which search engines can use.
+- Vendor badges are 150 px tall WebP files: 235 KB down to 68 KB. The PNG originals stay.
+- Shorter English meta description (156 characters); `og:locale` for Arabic is `ar_EG`.
+- `_headers` (a Netlify file Vercel ignores) is no longer deployed; `security.txt` drops the Policy and Acknowledgments lines that pointed at the home page.
+
 ## [3.0.0] - 2026-12-25
 
 ### Full Audit and Rebuild of the Front End (English and Arabic)
