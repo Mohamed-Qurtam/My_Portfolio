@@ -10,17 +10,27 @@
     },
     {
       "source": "/images/og-card.jpg",
-      "destination": "/images/og-card-v3.jpg",
+      "destination": "/images/og-card-v4.jpg",
       "permanent": true
     },
     {
       "source": "/images/og-card-v2.jpg",
-      "destination": "/images/og-card-v3.jpg",
+      "destination": "/images/og-card-v4.jpg",
       "permanent": true
     },
     {
       "source": "/images/og-card-ar.jpg",
-      "destination": "/images/og-card-ar-v2.jpg",
+      "destination": "/images/og-card-ar-v3.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/og-card-v3.jpg",
+      "destination": "/images/og-card-v4.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/og-card-ar-v2.jpg",
+      "destination": "/images/og-card-ar-v3.jpg",
       "permanent": true
     }
   ],

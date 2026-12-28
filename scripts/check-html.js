@@ -116,6 +116,19 @@ if (!fs.readFileSync('index.html', 'utf8').includes(`data-count="${checks}"`)) {
   console.error(`Error: the audit tool has ${checks} checks, and index.html says something else`);
   failed = true;
 }
+// The canvas in the hero has its own copy of the colours (setupPerimeter); it must match index.css.
+const css = fs.readFileSync('index.css', 'utf8');
+const js = fs.readFileSync('index.js', 'utf8');
+const TOKENS = { port: 'control-line', ok: 'accent', okInk: 'on-accent', deny: 'deny', denyFill: 'deny-fill', denyInk: 'on-deny', text: 'text', bg: 'bg' };
+for (const [theme, block] of [['dark', css.split(':root {')[1]], ['light', css.split("[data-theme='light'] {")[1]]]) {
+  const paint = js.match(new RegExp(`${theme}: \\{ (port:[^}]+)\\}`))[1];
+  for (const [name, token] of Object.entries(TOKENS)) {
+    const wanted = block.match(new RegExp(`--${token}: (#[0-9a-f]+);`))[1].replace(/^#(.)(.)(.)$/, '#$1$1$2$2$3$3');
+    if (paint.includes(`${name}: '${wanted}'`)) continue;
+    console.error(`Error: ${theme} "${name}" in PAINT (index.js) is not --${token} (${wanted}) in index.css`);
+    failed = true;
+  }
+}
 console.log('Entries per language:', counts['index.html']);
 
 if (failed) process.exit(1);

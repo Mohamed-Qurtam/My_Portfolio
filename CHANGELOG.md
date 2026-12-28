@@ -4,6 +4,25 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.3.0] - 2026-12-28
+
+### Fixed
+- **Test packets were black on black.** The script read the colours of the ring and the packets from the stylesheet once, at the start. When the stylesheet was not ready at that moment, the ring, the packets and their words were all drawn in black, and stayed so. The colours are now part of the script, and `npm test` checks that they match the stylesheet.
+- On a phone, a packet beside the ring was cut off by the edge of the screen.
+- "NSE 4" broke over two lines in the first paragraph of the Arabic page.
+
+### Red Means Blocked
+- "Deny", "Blocked" and "Critical" are a clear red, before an orange. A stopped packet is white on red, stays in view longer, and a red arc shows where the ring stopped it.
+- The answer under the photo is a filled tag, green or red. In the firewall demo the firewall and the result turn red as well.
+
+### Type and Colour
+- New typefaces: Mona Sans, in a wide cut for headlines, Alexandria for Arabic and Martian Mono for addresses and code. Three files, 103 KB together, before five with 141 KB.
+- A deeper background, a brighter green and more contrast in both themes. Contact is a deep green band at the end of the page.
+- Section titles stand beside their explanation on wide screens. The technologies under the first screen are larger. Buttons are round like the rest of the controls.
+- New share images in the new type.
+
+---
+
 ## [5.2.1] - 2026-12-28
 
 - **Contact:** removed the "I usually reply within 24 hours" line, and the email address with its copy button beside the form. The Email button below the form stays.

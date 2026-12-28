@@ -23,8 +23,8 @@ const PAGES = [
 ];
 
 const WORDS = {
-  en: { name: 'Mohamed Qurtam', site: 'Mohamed Qurtam — Portfolio', locale: 'en_US', image: 'og-card-v3.jpg', skip: 'Skip to content', home: 'MQurtam, home page', menu: 'Pages', projects: 'Projects', notes: 'Notes', cv: 'CV', other: 'العربية', otherShort: 'ع', theme: 'Toggle light and dark theme', back: 'All projects', backHome: 'Home', contact: 'Get in touch', foot: '&copy; 2026 Mohamed Qurtam · Network &amp; Security Engineer', chart: 'Log events every 30 minutes on 20 December 2026. The six attacks are marked D1 to D6.', events: 'events' },
-  ar: { name: 'محمد قرطام', site: 'محمد قرطام — Portfolio', locale: 'ar_EG', image: 'og-card-ar-v2.jpg', skip: 'تخطَّ إلى المحتوى', home: 'MQurtam، الصفحة الرئيسية', menu: 'الصفحات', projects: 'المشاريع', notes: 'ملاحظات تقنية', cv: 'السيرة', other: 'English', otherShort: 'EN', theme: 'تبديل الوضع الفاتح والداكن', back: 'كل المشاريع', backHome: 'الرئيسية', contact: 'تواصل معي', foot: '&copy; ٢٠٢٦ محمد قرطام · مهندس شبكات وأمن سيبراني', chart: 'عدد أحداث السجل كل ٣٠ دقيقة يوم ٢٠ ديسمبر ٢٠٢٦. الهجمات الستة مُعلّمة من D1 إلى D6.', events: 'حدثًا' }
+  en: { name: 'Mohamed Qurtam', site: 'Mohamed Qurtam — Portfolio', locale: 'en_US', image: 'og-card-v4.jpg', skip: 'Skip to content', home: 'MQurtam, home page', menu: 'Pages', projects: 'Projects', notes: 'Notes', cv: 'CV', other: 'العربية', otherShort: 'ع', theme: 'Toggle light and dark theme', back: 'All projects', backHome: 'Home', contact: 'Get in touch', foot: '&copy; 2026 Mohamed Qurtam · Network &amp; Security Engineer', chart: 'Log events every 30 minutes on 20 December 2026. The six attacks are marked D1 to D6.', events: 'events' },
+  ar: { name: 'محمد قرطام', site: 'محمد قرطام — Portfolio', locale: 'ar_EG', image: 'og-card-ar-v3.jpg', skip: 'تخطَّ إلى المحتوى', home: 'MQurtam، الصفحة الرئيسية', menu: 'الصفحات', projects: 'المشاريع', notes: 'ملاحظات تقنية', cv: 'السيرة', other: 'English', otherShort: 'EN', theme: 'تبديل الوضع الفاتح والداكن', back: 'كل المشاريع', backHome: 'الرئيسية', contact: 'تواصل معي', foot: '&copy; ٢٠٢٦ محمد قرطام · مهندس شبكات وأمن سيبراني', chart: 'عدد أحداث السجل كل ٣٠ دقيقة يوم ٢٠ ديسمبر ٢٠٢٦. الهجمات الستة مُعلّمة من D1 إلى D6.', events: 'حدثًا' }
 };
 
 const NEXT = { en: 'Next project', ar: 'المشروع التالي' };
@@ -105,7 +105,7 @@ function render({ slug, nav, only }, lang) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="/theme.js?v=${VERSION}"></script>
-  <link rel="preload" href="/fonts/${lang === 'ar' ? 'ar-arabic-400' : 'space-grotesk'}.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/${lang === 'ar' ? 'alexandria-arabic' : 'qurtam-sans'}.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/index.css?v=${VERSION}">${lang === 'ar' ? `\n  <link rel="stylesheet" href="/fonts/arabic.css?v=${VERSION}">` : ''}
   <script src="/index.js?v=${VERSION}" defer></script>
   <title>${html(meta.title)} — ${t.name}</title>

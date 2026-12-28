@@ -14,7 +14,7 @@
     meta.content = content;
     document.head.appendChild(meta);
   }
-  tell('theme-color', theme === 'light' ? '#f5f9f7' : '#091512');
+  tell('theme-color', theme === 'light' ? '#f6faf8' : '#06110e');
   // "only light" keeps the browser from darkening the light theme (Adaptive Dark Mode in Safari).
   tell('color-scheme', theme === 'light' ? 'only light' : 'dark');
 

@@ -102,7 +102,7 @@
       const light = root.dataset.theme === 'light';
       button.title = light ? TEXT.toDark : TEXT.toLight;
       button.setAttribute('aria-label', button.title);
-      if (color) color.content = light ? '#f5f9f7' : '#091512';
+      if (color) color.content = light ? '#f6faf8' : '#06110e';
       if (scheme) scheme.content = light ? 'only light' : 'dark';
     }
     function flip() {
@@ -228,16 +228,19 @@
     guard.append(spoken);
 
     const TRAFFIC = [['ssl', 1], ['ms-rdp', 0], ['dns', 1], ['telnet', 0], ['smb', 0], ['sip', 1], ['bittorrent', 0]];
-    const PORTS = 120, TURN = Math.PI * 2;
+    const PORTS = 120, TURN = Math.PI * 2, OUT = 1.1; // OUT: seconds a stopped packet stays in view
     let width = 0, height = 0, cx = 0, cy = 0, ring = 0, inner = 0, tick = 8, side = 1, stacked = false;
-    let colors = {}, packets = [], waves = [], sent = 0, frame = 0, last = 0, age = 0, wait = 700, visible = false;
+    // The paint stands here and not only in the CSS: a browser may run this file before the
+    // stylesheet is ready, then the CSS gives empty colours and the canvas draws in black.
+    // `npm test` compares these values with the tokens in index.css.
+    const PAINT = {
+      dark: { port: '#587469', ok: '#3fd89a', okInk: '#03150d', deny: '#ff5257', denyFill: '#dc1f31', denyInk: '#ffffff', text: '#f1f8f4', bg: '#06110e' },
+      light: { port: '#748c83', ok: '#00704a', okInk: '#ffffff', deny: '#c8102e', denyFill: '#c8102e', denyInk: '#ffffff', text: '#0b211a', bg: '#f6faf8' }
+    };
+    let packets = [], waves = [], sent = 0, frame = 0, last = 0, age = 0, wait = 700, visible = false;
     const pointer = { x: -999, y: -999, tx: 0, ty: 0, px: 0, py: 0 };
 
-    function readColors() {
-      const css = getComputedStyle(root);
-      const get = (name) => css.getPropertyValue(name).trim();
-      colors = { port: get('--control-line'), ok: get('--accent'), deny: get('--deny'), text: get('--text'), bg: get('--bg'), onOk: get('--on-accent'), onDeny: get('--on-deny'), font: `600 12px ${get('--mono')}` };
-    }
+    const paint = () => PAINT[root.dataset.theme] || PAINT.dark;
     function measure() {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       const box = canvas.getBoundingClientRect(), g = guard.getBoundingClientRect();
@@ -284,6 +287,7 @@
     }
 
     function drawPorts() {
+      const colors = paint();
       const open = still ? 1 : Math.min(age / 1100, 1); // the ring closes around the photo once, on load
       ctx.lineCap = 'round';
       for (let i = 0; i < PORTS; i++) {
@@ -299,21 +303,36 @@
         const near = Math.max(0, 1 - Math.hypot(cx + cos * ring - pointer.x, cy + sin * ring - pointer.y) / 110);
         const long = tick * (i % 10 ? 0.55 : 1) + tick * Math.max(heat * 1.7, near * 1.1);
         ctx.strokeStyle = heat > 0.06 ? (ok ? colors.ok : colors.deny) : near > 0.25 ? colors.ok : colors.port;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = heat > 0.06 && !ok ? 3 : 2;
         ctx.beginPath();
         ctx.moveTo(cx + cos * (ring - long / 2), cy + sin * (ring - long / 2));
         ctx.lineTo(cx + cos * (ring + long / 2), cy + sin * (ring + long / 2));
         ctx.stroke();
       }
     }
+    /** The wall that stops a packet: a red arc on the ring where it hit. */
+    function drawWall(p) {
+      const fade = Math.max(1 - p.life / OUT, 0);
+      ctx.globalAlpha = fade;
+      ctx.strokeStyle = paint().deny;
+      ctx.lineWidth = 2 + 3 * fade;
+      ctx.beginPath();
+      ctx.arc(cx, cy, ring + tick * 1.4, p.angle - 0.24 - 0.12 * (1 - fade), p.angle + 0.24 + 0.12 * (1 - fade));
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
     function drawPacket(p) {
-      const x = cx + Math.cos(p.angle) * p.at, y = cy + Math.sin(p.angle) * p.at;
-      const [fill, ink] = p.state === 'in' ? [colors.text, colors.bg] : p.allowed ? [colors.ok, colors.onOk] : [colors.deny, colors.onDeny];
-      ctx.globalAlpha = p.state === 'in' ? Math.min(p.life / 0.25, 1) : p.state === 'out' ? Math.max(1 - p.life / 0.6, 0) : 1;
-      ctx.font = colors.font;
-      const w = ctx.measureText(p.app).width + 14;
+      const colors = paint();
+      if (p.state === 'out') drawWall(p);
+      const [fill, ink] = p.state === 'in' ? [colors.text, colors.bg] : p.allowed ? [colors.ok, colors.okInk] : [colors.denyFill, colors.denyInk];
+      ctx.globalAlpha = p.state === 'in' ? Math.min(p.life / 0.25, 1) : p.state === 'out' ? Math.min((OUT - p.life) / 0.35, 1) : 1;
+      ctx.font = "600 12px 'Martian Mono', monospace";
+      const w = ctx.measureText(p.app).width + 20;
+      // Beside the ring of a phone there is less room than a packet is wide: it stays inside the screen.
+      const x = Math.max(w / 2 + 4, Math.min(width - w / 2 - 4, cx + Math.cos(p.angle) * p.at));
+      const y = Math.max(17, cy + Math.sin(p.angle) * p.at);
       ctx.fillStyle = fill;
-      ctx.beginPath(); ctx[ctx.roundRect ? 'roundRect' : 'rect'](x - w / 2, y - 11, w, 22, 6); ctx.fill(); // Safari 15 has no roundRect
+      ctx.beginPath(); ctx[ctx.roundRect ? 'roundRect' : 'rect'](x - w / 2, y - 13, w, 26, 7); ctx.fill(); // Safari 15 has no roundRect
       ctx.fillStyle = ink;
       ctx.fillText(p.app, x, y + 0.5);
       ctx.globalAlpha = 1;
@@ -337,7 +356,7 @@
         } else if (p.state === 'through') p.at -= dt * 190;
         else p.at += dt * 70 * Math.max(1 - p.life, 0); // thrown back, and gone
         // An allowed packet ends behind the disc, which stands in front of the canvas.
-        return p.state === 'out' ? p.life < 0.6 : p.at > inner - 40;
+        return p.state === 'out' ? p.life < OUT : p.at > inner - 40;
       });
       waves = waves.filter((w) => (w.t += dt * 0.95) < 1);
       // The photo and its disc stand at different depths and follow the mouse a little.
@@ -357,11 +376,11 @@
       frame = requestAnimationFrame(step);
     }
 
-    readColors();
+    document.fonts.load("600 12px 'Martian Mono'").then(draw, () => {});
     const sizes = new ResizeObserver(measure);
     [canvas, guard].forEach((node) => sizes.observe(node));
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(canvas);
-    new MutationObserver(() => { readColors(); draw(); }).observe(root, { attributeFilter: ['data-theme'] });
+    new MutationObserver(draw).observe(root, { attributeFilter: ['data-theme'] });
     document.addEventListener('visibilitychange', refresh);
     $('#guardSend').addEventListener('click', () => ask());
     hero.addEventListener('click', (e) => {
