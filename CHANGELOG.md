@@ -4,6 +4,12 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.0.1] - 2026-12-28
+
+- **FortiGate to Splunk detections:** the six searches were run in Splunk Enterprise 10.9.0. They raised the same six alerts as the Python tests on the sample log, and none on three normal days. The project page and the lab README say so.
+
+---
+
 ## [5.0.0] - 2026-12-28
 
 ### Two Labs, Tested

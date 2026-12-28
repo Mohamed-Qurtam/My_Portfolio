@@ -49,7 +49,8 @@ The sample is 1,244 events for 20 December 2026. The normal traffic contains loo
 
 - `python3 -m unittest discover -s tests` runs 13 tests. Each attack raises only its own alert, 20 different normal days raise none, and the limits hold one event below and at the threshold.
 - `detections.py` repeats the logic of the searches in Python and reads its limits from the same `macros.conf`.
-- **The searches themselves have not been run in Splunk yet.** The tests check that their macros and fields exist, not that Splunk returns the same rows.
+- **The searches were run in Splunk Enterprise 10.9.0** on 28 December 2026, as saved reports over all time. They returned the same six alerts as `detections.py` on the sample log, and none on three normal days (3,351 events). This was done by hand: CI runs only the Python tests.
+- They have not been run on logs from a real network.
 
 ## Limits
 

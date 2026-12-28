@@ -58,6 +58,7 @@ description: Splunk searches for a port scan, a DMZ probe, a guessed admin passw
           <li>Twenty different normal days raise none. They include look-alikes: a night backup larger than the upload limit, time sync as regular as a beacon, and an admin who mistypes a password.</li>
           <li>For the scan and the password search, one event below the limit stays quiet and the limit itself raises the alert.</li>
         </ul>
+        <p>The searches also ran in Splunk Enterprise 10.9. They raised the same six alerts on the sample log, and none on three normal days.</p>
         <p>The same logic runs in Python, which reads its limits from the file Splunk uses, so the tests run without Splunk.</p>
       </div>
     </section>
@@ -65,7 +66,7 @@ description: Splunk searches for a port scan, a DMZ probe, a guessed admin passw
       <h2>Limits</h2>
       <div>
         <ul>
-          <li><strong>The searches have not been run in Splunk yet.</strong> The tests check the logic in Python.</li>
+          <li><strong>The logs are invented.</strong> The searches have not run on a real network’s logs.</li>
           <li>A patient attacker stays under every limit. The numbers have to be tuned to each network’s normal traffic.</li>
           <li>D1 and D2 need the firewall to log traffic dropped by the implicit deny.</li>
         </ul>
