@@ -4,6 +4,12 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.3.1] - 2026-12-28
+
+- **Test packets:** 18 kinds fly at the ring, before 7. New: NTP, HTTP, SMTP, IPsec and ping are let through; SSH, FTP, SNMP, MySQL, VNC and TFTP are stopped.
+
+---
+
 ## [5.3.0] - 2026-12-28
 
 ### Fixed

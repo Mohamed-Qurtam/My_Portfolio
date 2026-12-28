@@ -1,6 +1,6 @@
 # Design system
 
-Applies to version 5.3.0 of every page. Every token lives at the top of `index.css`.
+Applies to version 5.3.1 of every page. Every token lives at the top of `index.css`.
 
 **Idea:** verify, don't trust. A claim on the page links to the certificate, job or project behind it.
 
