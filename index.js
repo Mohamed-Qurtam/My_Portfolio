@@ -11,47 +11,53 @@
   const isArabic = root.lang === 'ar';
 
   const TEXT = isArabic ? {
-    light: 'فاتح', dark: 'داكن', toLight: 'التبديل إلى الوضع الفاتح', toDark: 'التبديل إلى الوضع الداكن',
+    toLight: 'التبديل إلى الوضع الفاتح', toDark: 'التبديل إلى الوضع الداكن',
     openMenu: 'فتح القائمة', closeMenu: 'إغلاق القائمة', top: 'العودة للأعلى',
     pause: 'إيقاف الحركة', play: 'تشغيل الحركة', featured: 'عرض الست المميزة فقط',
     close: 'إغلاق', open: 'فتح في تبويب جديد', copy: 'نسخ الرابط', copied: 'تم نسخ الرابط',
     copyFailed: 'تعذّر النسخ. افتح الرابط وانسخه من شريط العنوان.',
     loading: 'جارٍ تحميل المستند. إن لم يظهر، افتحه في تبويب جديد.',
     external: 'تُعرض هذه الشهادة على موقع الجهة المانحة. افتحها في تبويب جديد للتحقق منها.',
+    count: (n) => `${n.toLocaleString('ar-EG')} من ${(35).toLocaleString('ar-EG')}`,
+    none: (q) => `لا يوجد اعتماد يطابق «${q}». `, clear: 'امسح البحث',
     links: { 'Verify Credential': 'التحقق من الشهادة', 'Certificate on Drive': 'الشهادة على Drive', 'Certificate 1': 'الشهادة ١', 'Certificate 2': 'الشهادة ٢' }
   } : {
-    light: 'Light', dark: 'Dark', toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
+    toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
     openMenu: 'Open menu', closeMenu: 'Close menu', top: 'Back to top',
     pause: 'Pause motion', play: 'Play motion', featured: 'Show featured six only',
     close: 'Close', open: 'Open in new tab', copy: 'Copy link', copied: 'Link copied',
     copyFailed: 'Could not copy. Open the link and copy it from the address bar.',
     loading: 'Loading the document. If it does not appear, open it in a new tab.',
     external: 'This credential is shown on the issuer’s own site. Open it in a new tab to verify it.',
+    count: (n) => `${n} of 35`, none: (q) => `No credential matches “${q}”. `, clear: 'Clear the search',
     links: {}
   };
 
-  const ZONES = isArabic ? {
-    wan: ['محيط الشبكة الواسعة / الإنترنت', 'وصلة IP عامة تنتهي عند الواجهة الخارجية غير الموثوقة لجدار Palo Alto.'],
-    firewall: ['جدار Palo Alto من الجيل التالي', 'أجهزة توجيه افتراضية، ومعالجة بمرور واحد (SP3)، وتتبّع ديناميكي لحالة الجلسات.'],
-    trust: ['منطقة Trust (الشبكة الداخلية)', 'شبكة الشركة المحمية بجهاز توجيه افتراضي مخصص (Trust-VR)، وفحص عميق عبر App-ID وUser-ID، وتجزئة تمنع الحركة الجانبية.'],
-    dmz: ['منطقة DMZ (الخدمات العامة)', 'شبكة معزولة تستضيف الخدمات العامة، بقواعد NAT ثنائية الاتجاه وعزل يمنع العبور إلى منطقة Trust.'],
-    untrust: ['منطقة Untrust (الشبكة الخارجية)', 'حركة الإنترنت الواردة، بترشيح صارم وتمرير عبر Threat Prevention ‏(IPS ومكافحة التجسس).'],
-    policies: ['طبقة السياسات الأمنية', 'NAT للمصدر والوجهة، وقواعد App-ID، وحجز النطاق عبر QoS، وحدود الحماية من DoS.'],
-    nat: ['ترجمة عناوين الشبكة (NAT)', 'NAT للمصدر للخروج إلى الإنترنت، وNAT للوجهة لخدمات DMZ العامة.'],
-    appid: ['قواعد App-ID', 'التعرّف على التطبيقات بغض النظر عن المنفذ أو تشفير SSL، للتحكم الدقيق في كل تطبيق.'],
-    qos: ['سياسات جودة الخدمة (QoS)', 'حجز زمن استجابة ونطاق مضمونين لقنوات VoIP والإدارة المهمة.'],
-    dos: ['الحماية من DoS', 'صدّ إغراق SYN وUDP وICMP بتحديد ديناميكي للمعدل وفق حدود معيّنة.']
+  /** Connections for the firewall demo. `rule` is the rule that decides; 0 means DoS protection drops it first. */
+  const CASES = {
+    web: { from: 'untrust', to: 'dmz', app: 'ssl', rule: 1, session: '198.51.100.24 → 203.0.113.10:443  ssl' },
+    scan: { from: 'untrust', to: 'dmz', app: 'ms-rdp', rule: 6, session: '198.51.100.77 → 203.0.113.10:3389  ms-rdp' },
+    lateral: { from: 'dmz', to: 'trust', app: 'smb', rule: 2, session: '10.0.20.10 → 10.0.10.25:445  smb' },
+    torrent: { from: 'trust', to: 'untrust', app: 'bittorrent', rule: 4, session: '10.0.10.31 → 198.51.100.9:443  bittorrent' },
+    call: { from: 'trust', to: 'untrust', app: 'sip', rule: 3, session: '10.0.10.40 → 198.51.100.60:5060  sip' },
+    flood: { from: 'untrust', to: 'dmz', app: 'syn', rule: 0, session: '198.51.100.0/24 → 203.0.113.10:443  syn flood' }
+  };
+  const VERDICT = isArabic ? {
+    allowed: 'مسموح', denied: 'محظور',
+    web: 'القاعدة ١ تسمح به. يحوّل NAT العنوان العام إلى خادم الويب داخل منطقة DMZ، ولا يظهر أي شيء آخر للإنترنت.',
+    scan: 'لا توجد قاعدة تسمح به، فتمنعه القاعدة الأخيرة. كل ما لم يُسمح به صراحةً ممنوع.',
+    lateral: 'القاعدة ٢ توقفه. خوادم DMZ لا تستطيع بدء اتصال بشبكة المكتب، فيبقى الاختراق محصورًا في خادم واحد.',
+    torrent: 'القاعدة ٤ توقفه. المنفذ يوحي بأنه تصفح ويب، لكن App-ID يتعرّف على التطبيق نفسه ويكتشف BitTorrent.',
+    call: 'القاعدة ٣ تسمح به، ويحجز QoS نطاقًا مضمونًا للصوت فتبقى المكالمة واضحة حتى مع ازدحام الخط.',
+    flood: 'الحماية من DoS تُسقطه قبل فحص القواعد أصلًا. ما يتجاوز الحد المسموح من حزم SYN يُهمل، ويبقى الموقع متاحًا للزوار.'
   } : {
-    wan: ['WAN / Internet perimeter', 'Public IP uplink that terminates on the untrusted external interface of the Palo Alto firewall.'],
-    firewall: ['Palo Alto next-generation firewall', 'Virtual routers, Single-Pass Architecture (SP3) and dynamic session state tracking.'],
-    trust: ['Trust zone (internal network)', 'Protected corporate LAN with a dedicated virtual router (Trust-VR), App-ID and User-ID inspection, and lateral segmentation.'],
-    dmz: ['DMZ zone (public-facing services)', 'Isolated network for public services, with bidirectional NAT rules and isolation that prevents DMZ-to-Trust traversal.'],
-    untrust: ['Untrust zone (external network)', 'Inbound internet traffic, strictly filtered and routed through Threat Prevention (IPS and Anti-Spyware).'],
-    policies: ['Security policies layer', 'Source and destination NAT, App-ID rules, QoS bandwidth reservation and DoS threshold protection.'],
-    nat: ['Network address translation (NAT)', 'Source NAT for outbound internet access and destination NAT for public DMZ services.'],
-    appid: ['App-ID rules', 'Identifies applications regardless of port or SSL encryption, for granular application control.'],
-    qos: ['Quality of service (QoS)', 'Guaranteed latency and bandwidth for mission-critical VoIP and administrative channels.'],
-    dos: ['DoS protection profiles', 'SYN, UDP and ICMP flood mitigation with dynamic, threshold-based rate limiting.']
+    allowed: 'Allowed', denied: 'Blocked',
+    web: 'Rule 1 allows it. NAT sends the public address to the web server in the DMZ, and nothing else is exposed to the internet.',
+    scan: 'No rule allows it, so the last rule blocks it. Anything not explicitly allowed is denied.',
+    lateral: 'Rule 2 stops it. Servers in the DMZ can’t start connections to the office network, so one hacked server stays one hacked server.',
+    torrent: 'Rule 4 stops it. The port says web, but App-ID identifies the application itself and sees BitTorrent.',
+    call: 'Rule 3 allows it, and QoS reserves bandwidth for voice, so the call stays clear when the line is busy.',
+    flood: 'DoS protection drops it before any rule is checked. SYN packets over the threshold are discarded, and the site stays up for real visitors.'
   };
 
   const store = {
@@ -79,14 +85,13 @@
   /* ---------- Theme ---------- */
   function setupTheme() {
     const button = $('#navThemeToggle');
-    const label = $('#navThemeLabel');
     const meta = $('meta[name="theme-color"]');
 
     function sync() {
       const light = root.dataset.theme === 'light';
-      label.textContent = light ? TEXT.dark : TEXT.light;
-      button.setAttribute('aria-label', light ? TEXT.toDark : TEXT.toLight);
-      if (meta) meta.content = light ? '#f7f9fc' : '#0e1012';
+      button.title = light ? TEXT.toDark : TEXT.toLight;
+      button.setAttribute('aria-label', button.title);
+      if (meta) meta.content = light ? '#f5f9f7' : '#091512';
     }
     function flip() {
       root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -132,6 +137,7 @@
     document.body.append(toTop);
 
     let queued = false;
+    let last = scrollY;
     function update() {
       queued = false;
       const line = innerHeight * 0.4;
@@ -140,7 +146,11 @@
       links.forEach((a, id) => {
         if (current && current.id === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
-      toTop.classList.toggle('is-on', scrollY > innerHeight);
+      // Only while heading back up (or at the very end), so it never covers what is being read.
+      if (Math.abs(scrollY - last) > 6 || atEnd) {
+        toTop.classList.toggle('is-on', scrollY > innerHeight && (scrollY < last || atEnd));
+        last = scrollY;
+      }
     }
     addEventListener('scroll', () => {
       if (!queued) { queued = true; requestAnimationFrame(update); }
@@ -150,23 +160,54 @@
 
   /* ---------- Hero ---------- */
   function setupBadge() {
-    const badge = $('#heroBadge');
-    const card = $('.badge__card', badge);
     if (still) return;
-
-    const replay = (node) => { node.style.animation = 'none'; void node.offsetWidth; node.style.animation = ''; };
-    badge.addEventListener('click', () => replay(badge));
-    const role = $('#heroRole');
-    role.addEventListener('click', () => replay(role.firstElementChild));
-
-    if (!mouse) return;
-    badge.addEventListener('pointermove', (e) => {
-      const r = badge.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `rotateY(${(x * 12).toFixed(1)}deg) rotateX(${(-y * 9).toFixed(1)}deg)`;
+    const role = $('#heroRole').firstElementChild;
+    role.parentElement.addEventListener('click', () => {
+      role.style.animation = 'none'; void role.offsetWidth; role.style.animation = '';
     });
-    badge.addEventListener('pointerleave', () => { card.style.transform = ''; });
+
+    // The badge is a pendulum hanging from its cord: drag it and let go, or tap it for a nudge.
+    const badge = $('#heroBadge');
+    badge.classList.add('can-swing');
+    let angle = 0, speed = 0, frame = 0, held = null, before = 0;
+    const length = () => badge.offsetHeight / 2 + parseFloat(getComputedStyle(badge).transformOrigin.split(' ')[1]) * -1;
+    function show() { badge.style.rotate = `${angle.toFixed(2)}deg`; }
+    function swing(now) {
+      // Fixed 60 Hz steps, so it swings the same on a 120 Hz screen.
+      for (before = Math.max(before, now - 100); before + 16 < now; before += 16) {
+        speed = (speed - angle * 0.018) * 0.955;
+        angle += speed;
+      }
+      if (Math.abs(angle) < 0.03 && Math.abs(speed) < 0.03) { angle = speed = 0; badge.style.rotate = ''; return; }
+      show();
+      frame = requestAnimationFrame(swing);
+    }
+    badge.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      cancelAnimationFrame(frame);
+      badge.style.animation = 'none';
+      held = { x: e.clientX, from: angle, reach: length(), moved: false };
+      badge.setPointerCapture(e.pointerId);
+      badge.classList.add('is-held');
+    });
+    badge.addEventListener('pointermove', (e) => {
+      if (!held) return;
+      const next = Math.max(-28, Math.min(28, held.from - Math.atan2(e.clientX - held.x, held.reach) * 180 / Math.PI));
+      if (Math.abs(e.clientX - held.x) > 4) held.moved = true;
+      speed = Math.max(-2, Math.min(2, next - angle));
+      angle = next;
+      show();
+    });
+    function release() {
+      if (!held) return;
+      if (!held.moved) speed = 1;
+      held = null;
+      before = performance.now();
+      badge.classList.remove('is-held');
+      frame = requestAnimationFrame(swing);
+    }
+    badge.addEventListener('pointerup', release);
+    badge.addEventListener('pointercancel', release);
   }
 
   /** Slow node-and-link network behind the badge. Returns a function that re-checks whether to run. */
@@ -298,7 +339,7 @@
   /* ---------- Scroll effects ---------- */
   function setupReveal() {
     if (still) return;
-    const items = $$('.section__title, .timeline-item, .skill-card, .repo-card, .feature, .edu, .what__item, .glance, .knob')
+    const items = $$('.glance, .feature, .knob')
       .filter((node) => node.getBoundingClientRect().top > innerHeight);
     const observer = new IntersectionObserver((entries) => {
       entries.filter((e) => e.isIntersecting || e.boundingClientRect.top < 0).forEach(({ target }) => {
@@ -335,79 +376,176 @@
     }, { threshold: 0.4 }).observe(list);
   }
 
-  function setupSpotlight() {
-    if (!mouse || still) return;
-    $('.skills-grid').addEventListener('pointermove', (e) => {
-      const card = e.target.closest('.skill-card');
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  }
+  /* ---------- Firewall demo ---------- */
+  function setupFirewall() {
+    const sim = $('#firewallDemo');
+    const net = $('.net', sim);
+    const verdict = $('#simVerdict');
+    const [result, why, session] = verdict.children;
+    const list = $('.rules', sim);
+    const rules = [...list.children];
+    const stages = $$('[data-stage]', net);
+    const buttons = $$('.sim__case', sim);
+    const node = (name) => $(`[data-node="${name}"]`, net);
+    let run = 0; // a newer run cancels the older one
 
-  /* ---------- Project diagram ---------- */
-  function setupTopology() {
-    const [title, body] = $('#zoneConsole').children;
-    const zones = $$('.zone');
-    function select(zone) {
-      if (zone.getAttribute('aria-pressed') === 'true') return;
-      zones.forEach((z) => z.setAttribute('aria-pressed', String(z === zone)));
-      [title.textContent, body.textContent] = ZONES[zone.dataset.zone];
+    function reset() {
+      net.classList.remove('is-denied');
+      $$('.is-source, .is-reached, .is-ok, .is-stop, .is-now, .is-hit', sim).forEach((n) => n.classList.remove('is-source', 'is-reached', 'is-ok', 'is-stop', 'is-now', 'is-hit'));
+      list.classList.remove('is-checking');
+      $$('.net__packet', net).forEach((n) => n.remove());
     }
-    select($('.zone--firewall')); // start with the heart of the design, not an empty box
-    zones.forEach((zone) => {
-      zone.addEventListener('click', () => select(zone));
-      if (mouse) zone.addEventListener('pointerenter', () => select(zone));
-      zone.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(zone); }
-      });
-    });
+    function finish(name) {
+      const c = CASES[name];
+      const allowed = c.rule > 0 && rules[c.rule - 1].classList.contains('rule--allow');
+      node(c.from).classList.add('is-source');
+      const last = c.rule ? (allowed ? 'qos' : 'rules') : 'dos';
+      const end = stages.findIndex((s) => s.dataset.stage === last);
+      stages.forEach((s, i) => { s.classList.toggle('is-ok', i < end || (i === end && allowed)); s.classList.toggle('is-stop', i === end && !allowed); });
+      rules.forEach((r, i) => { r.classList.remove('is-now'); r.classList.toggle('is-hit', i === c.rule - 1); });
+      list.classList.remove('is-checking');
+      net.classList.toggle('is-denied', !allowed);
+      if (allowed) node(c.to).classList.add('is-reached');
+      verdict.classList.remove('is-waiting');
+      verdict.classList.toggle('is-denied', !allowed);
+      result.textContent = allowed ? VERDICT.allowed : VERDICT.denied;
+      why.textContent = VERDICT[name];
+      session.textContent = c.session;
+    }
+
+    async function play(name) {
+      const id = ++run;
+      const c = CASES[name];
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.case === name)));
+      reset();
+      if (still || root.classList.contains('motion-off')) { finish(name); return; }
+
+      const box = net.getBoundingClientRect();
+      const fw = $('.net__fw', net).getBoundingClientRect();
+      const center = (n) => { const r = n.getBoundingClientRect(); return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, top: r.top - box.top, bottom: r.bottom - box.top }; };
+      const from = center(node(c.from)), to = center(node(c.to));
+      const ports = stages.map((s) => ({ x: center(s).x, y: s.getBoundingClientRect().top - box.top + 9 }));
+      const gate = (p) => ({ x: p.x, y: p.y < fw.top - box.top ? fw.top - box.top : fw.bottom - box.top });
+      const place = (p) => `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -50%)`;
+      const wait = (ms) => new Promise((done) => { setTimeout(done, ms); });
+      const alive = () => id === run;
+      const packet = el('span', { class: 'net__packet', 'aria-hidden': 'true' }, c.app);
+      let at = from;
+      async function move(points, ms, dot = packet) {
+        const anim = dot.animate([at, ...points].map((p) => ({ transform: place(p) })), { duration: ms, easing: 'cubic-bezier(.45, 0, .3, 1)', fill: 'forwards' });
+        at = points.at(-1);
+        await anim.finished.catch(() => {});
+      }
+
+      verdict.classList.add('is-waiting');
+      list.classList.add('is-checking');
+      node(c.from).classList.add('is-source');
+      packet.style.transform = place(from);
+      net.append(packet);
+      if (!c.rule) { // a flood is many packets at once
+        for (let i = 1; i < 6; i++) {
+          const extra = packet.cloneNode(true);
+          net.append(extra);
+          extra.animate([from, gate(from), ports[0]].map((p) => ({ transform: place(p) })), { duration: 650, delay: i * 110, easing: 'ease-in', fill: 'both' })
+            .finished.then(() => extra.remove(), () => {});
+        }
+      }
+      await move([gate(from), ports[0]], 800);
+      for (let i = 0; i < stages.length; i++) {
+        if (!alive()) return;
+        if (i) { await move([ports[i]], 260); if (!alive()) return; }
+        const stage = stages[i].dataset.stage;
+        if (stage === 'dos' && !c.rule) await wait(500);
+        if (stage === 'rules') {
+          for (let r = 0; r < c.rule; r++) {
+            rules.forEach((rule, k) => rule.classList.toggle('is-now', k === r));
+            await wait(230);
+            if (!alive()) return;
+          }
+        }
+        const stop = (stage === 'dos' && !c.rule) || (stage === 'rules' && rules[c.rule - 1].classList.contains('rule--deny'));
+        if (stop) {
+          packet.classList.add('is-stop');
+          stages[i].classList.add('is-stop');
+          await wait(420);
+          break;
+        }
+        stages[i].classList.add('is-ok');
+        if (stage === 'rules') packet.classList.add('is-ok');
+      }
+      if (!alive()) return;
+      if (!packet.classList.contains('is-stop')) await move([gate(to), to], 700);
+      if (!alive()) return;
+      finish(name);
+      const fade = packet.animate({ opacity: [1, 0] }, { duration: 250, fill: 'forwards' });
+      fade.finished.then(() => packet.remove(), () => {});
+    }
+
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      verdict.setAttribute('aria-live', 'polite'); // announce results the visitor asked for, not the first automatic one
+      play(b.dataset.case);
+    }));
+    if (still) { play('web'); return; }
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (!run) play('web');
+    }, { threshold: 0.35 }).observe($('.sim__stage', sim));
   }
 
-  /** Glowing packets that travel along the diagram's connections. */
-  function setupPackets() {
-    if (still) return;
-    const flow = $('.flow');
-    $$('path', flow).forEach((path, i) => {
-      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      dot.setAttribute('class', 'packet');
-      dot.setAttribute('r', '4');
-      dot.style.offsetPath = `path("${path.getAttribute('d')}")`;
-      dot.style.animationDelay = `${i * 0.45}s`;
-      flow.append(dot);
-    });
-  }
-
-  /* ---------- Certificates: filters and "show all" ---------- */
+  /* ---------- Certificates: search, filters and "show all" ---------- */
   function setupCertificates() {
     const list = $('#certsList');
     const more = $('#certsMore');
+    const search = $('#certSearch');
+    const count = $('#certCount');
     const buttons = $$('#certFilters button');
+    const cards = $$('.cert', list).map((node) => ({ node, text: node.textContent.toLowerCase() }));
     const showAll = more.textContent.trim();
+    const emptyText = document.createTextNode('');
+    const clear = el('button', { type: 'button' }, TEXT.clear);
+    const empty = el('p', { class: 'certs-empty', hidden: '' }, emptyText, clear);
     let filter = 'all';
     let expanded = false;
+    list.after(empty);
 
     function render() {
-      const short = filter === 'all' && !expanded;
-      const before = new Set($$('.cert', list).filter((c) => c.offsetParent));
-      list.classList.toggle('is-short', short);
-      $$('.cert', list).forEach((card) => {
-        card.hidden = filter !== 'all' && card.dataset.category !== filter;
-        card.classList.toggle('is-new', !card.hidden && !before.has(card) && !(short && !('featured' in card.dataset)));
+      const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const browsing = filter === 'all' && !words.length;
+      let shown = 0;
+      cards.forEach(({ node, text }) => {
+        const match = (filter === 'all' || node.dataset.category === filter) && words.every((w) => text.includes(w));
+        node.hidden = !match;
+        if (match) shown++;
       });
+      list.classList.toggle('is-short', browsing && !expanded);
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
-      more.parentElement.hidden = filter !== 'all';
+      count.textContent = browsing ? '' : TEXT.count(shown);
+      empty.hidden = shown > 0;
+      emptyText.textContent = TEXT.none(search.value.trim());
+      more.parentElement.hidden = !browsing;
       more.setAttribute('aria-expanded', String(expanded));
       more.textContent = expanded ? TEXT.featured : showAll;
     }
     buttons.forEach((b) => b.addEventListener('click', () => { filter = b.dataset.filter; render(); }));
+    search.addEventListener('input', render);
+    clear.addEventListener('click', () => { search.value = ''; filter = 'all'; render(); search.focus(); });
     more.addEventListener('click', () => {
       expanded = !expanded;
       render();
       if (!expanded) $('#certFilters').scrollIntoView({ block: 'center' });
     });
-    list.classList.add('is-short');
+    // "Backed by" links in Skills open the list already searched.
+    $$('a[data-find]').forEach((a) => a.addEventListener('click', () => {
+      search.value = a.dataset.find;
+      filter = 'all';
+      render();
+      requestAnimationFrame(() => {
+        $('#certFinder').scrollIntoView();
+        count.focus({ preventScroll: true });
+      });
+    }));
+    render();
   }
 
   /* ---------- Credential dialog (native <dialog>: focus is trapped and restored) ---------- */
@@ -483,10 +621,10 @@
   /* ---------- Start: one failing feature must not stop the others ---------- */
   let refreshNetwork = () => {};
   [
-    setupTheme, setupMenu, setupCertificates, setupCredentials, setupTopology, setupPackets,
+    setupTheme, setupMenu, setupCertificates, setupCredentials, setupFirewall,
     () => { refreshNetwork = setupNetwork(); },
     setupMarquees, () => setupMotionToggle(refreshNetwork),
-    setupBadge, setupReveal, setupCounters, setupSpotlight, setupScrollSpy
+    setupBadge, setupReveal, setupCounters, setupScrollSpy
   ].forEach((setup) => {
     try { setup(); } catch (error) { console.error('[portfolio]', error); }
   });

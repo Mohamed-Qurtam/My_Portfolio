@@ -4,6 +4,28 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [4.0.0] - 2026-12-28
+
+### Verify, Don't Trust: Claims Link to Their Proof (English and Arabic)
+- **Firewall demo:** the graduation project's diagram is now interactive. Pick one of six connections (a website visit, a remote desktop attempt, a hacked server, a torrent on port 443, a phone call, a flood) and a packet crosses the network, the rules light up from the top, and the page says which one decided and why. It runs from the keyboard, replaces the hover text and three bullet points, and is labelled as an illustration.
+- **Skills:** five boxed cards became one list. Each area has "Backed by" links that open the matching certificates, already filtered, or the project itself.
+- **Stats:** each number in "At a glance" links to the job, degree or certificates behind it.
+- **Certificates:** a search box next to the filters, a result count, and a message with a way back when nothing matches. The long legend is now "What do the labels mean?".
+
+### Easier to Read and Move Around
+- **Order:** Projects come right after Experience. Education is part of Experience, so the menu has six links; `#education` still works.
+- **CV button** in the top bar on every screen size.
+- **ID badge:** a bright photo backdrop (the dark suit was lost on the dark card), a real lanyard, the name on the card, and you can drag it and let it swing.
+- **Lists instead of boxes** for code projects, certificates and education; the current job is the largest entry.
+- **Colour:** neutral black and blue-grey became ink green in both themes, with one red used only for "Deny" and "Blocked".
+- **Back to top** appears when scrolling up, so it no longer covers text.
+- **Arabic:** contact labels are translated.
+- **404 page** says what happened in plain words.
+- **Removed:** the "Networks. Security." line in About, the glow and grid behind the hero, and small capital labels on cards.
+
+### Checks
+- `npm test` fails if a "Backed by" number differs from what the search finds, or if the demo differs between languages.
+
 ## [3.1.0] - 2026-12-28
 
 ### Employer Name

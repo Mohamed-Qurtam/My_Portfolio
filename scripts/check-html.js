@@ -54,6 +54,14 @@ for (const file of files) {
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(json); } catch (error) { problems.push(`invalid JSON-LD: ${error.message}`); }
   }
+  // "Backed by" links in Skills show how many credentials they find; the number must be true.
+  const credentials = [...html.matchAll(/<li class="cert"[\s\S]*?<\/li>/g)].map(([li]) => li.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').toLowerCase());
+  for (const [, term, shown] of html.matchAll(/data-find="([^"]+)">[^<]*<span>([^<]+)<\/span>/g)) {
+    const words = term.toLowerCase().split(/\s+/);
+    const found = credentials.filter((text) => words.every((w) => text.includes(w))).length;
+    const stated = Number(shown.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+    if (found !== stated) problems.push(`"${term}" says ${stated} credentials but finds ${found}`);
+  }
   problems.forEach((p) => console.error(`Error in ${file}: ${p}`));
   if (problems.length) failed = true;
 
@@ -61,6 +69,8 @@ for (const file of files) {
     credentials: (html.match(/<li class="cert"/g) || []).length,
     badges: (html.match(/class="vendor"/g) || []).length,
     projects: (html.match(/<article class="repo-card"/g) || []).length,
+    proofs: (html.match(/data-find="/g) || []).length,
+    demo: (html.match(/data-case="/g) || []).length,
     jobs: (html.match(/<li class="timeline-item"/g) || []).length
   };
 }

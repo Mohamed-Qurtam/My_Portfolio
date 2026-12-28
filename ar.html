@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="theme.js?v=3.1.0"></script>
+  <script src="theme.js?v=4.0.0"></script>
   <link rel="preload" href="fonts/ar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ar-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="index.css?v=3.1.0">
-  <link rel="stylesheet" href="fonts/arabic.css?v=3.1.0">
-  <script src="index.js?v=3.1.0" defer></script>
+  <link rel="stylesheet" href="index.css?v=4.0.0">
+  <link rel="stylesheet" href="fonts/arabic.css?v=4.0.0">
+  <script src="index.js?v=4.0.0" defer></script>
   <title>محمد قرطام — مهندس شبكات وأمن سيبراني</title>
   <meta name="description"
     content="محمد قرطام — مهندس شبكات وأمن سيبراني في مصر: سياسات جدران Palo Alto وFortiGate، وتجزئة الشبكات، ومراقبة Splunk. متاح لوظائف محلل SOC وأمن الشبكات، حضوريًا أو عن بُعد.">
@@ -105,15 +105,15 @@
         <ul class="nav__links" role="list">
         <li><a href="#about" class="nav__link">نبذة عني</a></li>
         <li><a href="#experience" class="nav__link">الخبرات</a></li>
-        <li><a href="#skills" class="nav__link">المهارات</a></li>
-        <li><a href="#education" class="nav__link">التعليم</a></li>
         <li><a href="#projects" class="nav__link">المشاريع</a></li>
+        <li><a href="#skills" class="nav__link">المهارات</a></li>
         <li><a href="#certifications" class="nav__link">الشهادات</a></li>
         <li><a href="#contact" class="nav__link">تواصل معي</a></li>
       </ul>
       </nav>
       <div class="nav__actions">
-        <a href="/" class="nav__lang-btn" lang="en" hreflang="en">English</a>
+        <a href="Mohamed-Qurtam_Network%20security%20engineer.pdf" class="nav__cv" download aria-label="تحميل السيرة الذاتية (PDF)">السيرة</a>
+        <a href="/" class="nav__lang-btn" lang="en" hreflang="en" aria-label="English"><span class="nav__lang-full">English</span><span class="nav__lang-short" aria-hidden="true">EN</span></a>
         <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="تبديل الوضع الفاتح والداكن">
           <svg class="nav__theme-icon nav__theme-icon--sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -131,7 +131,6 @@
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
-          <span class="nav__theme-label" id="navThemeLabel">فاتح</span>
         </button>
         <button class="nav__toggle" id="navToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">
           <span class="nav__toggle-bar"></span>
@@ -151,7 +150,7 @@
         <div class="hero__content">
           <p class="hero__status">
             <span class="hero__status-dot" aria-hidden="true"></span>
-            <span class="hero__status-text">متاح لوظائف SOC وأمن الشبكات&nbsp;· مصر&nbsp;/&nbsp;عن&nbsp;بُعد</span>
+            <span class="hero__status-text">متاح لوظائف SOC وأمن الشبكات، في مصر أو عن بُعد</span>
           </p>
           <h1 class="hero__name" id="hero-name">محمد قرطام</h1>
           <p class="hero__role" id="heroRole"><span>مهندس شبكات وأمن سيبراني</span></p>
@@ -170,7 +169,7 @@
             <a href="#contact" class="btn btn--ghost">
               تواصل معي
             </a>
-            <a href="#projects" class="hero__text-link">استعرض المشاريع</a>
+            <a href="#featured-project" class="hero__text-link">جرّب محاكاة الجدار الناري</a>
           </div>
           <div class="hero__socials">
             <a href="mailto:moqurtam@gmail.com" class="hero__social-link">
@@ -178,7 +177,7 @@
                 <path
                   d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
               </svg>
-              Email
+              البريد
             </a>
             <a href="https://www.linkedin.com/in/mohamed-qurtam-128296215/" class="hero__social-link"
               target="_blank" rel="noopener noreferrer">
@@ -214,7 +213,7 @@
                     alt="صورة محمد قرطام — مهندس شبكات وأمن سيبراني" width="280" height="350">
                 </picture>
               </div>
-              <p class="badge__foot">جامعة بنها · دفعة ٢٠٢٤</p>
+              <p class="badge__foot"><strong>محمد قرطام</strong><span>جامعة بنها · دفعة ٢٠٢٤</span></p>
             </div>
           </div>
         </div>
@@ -246,7 +245,6 @@
       <h2 class="section__title" id="about-title">نبذة عني</h2>
       <div class="about__grid">
         <div class="about__text">
-          <p class="about__headline">الشبكات. الأمن.</p>
           <p class="about__lead">
             <strong>مهندس شبكات وأمن سيبراني</strong>، حاصل على بكالوريوس هندسة الاتصالات والإلكترونيات بامتياز مع مرتبة الشرف. أعمل على إعداد وتشغيل الموجّهات والمبدّلات، وإدارة الجدران النارية، ومراقبة أنظمة SIEM لحظيًا ضمن بيئة مركز عمليات أمنية. أستفيد من فهمي لتوبولوجيا الشبكة في تحليل السجلات والفرز المبدئي للحوادث وتسريع الاستجابة لها، ولدي سجل مثبت في تصميم بنى تحتية مرنة، وتقليص مساحة الهجوم، وبناء آليات استباقية لاكتشاف التهديدات.
           </p>
@@ -258,10 +256,10 @@
         <div class="glance">
           <h3 class="glance__title">نظرة سريعة</h3>
           <dl class="glance__list">
-            <div><dt>شهادة <small>(+١٦ تدريب ودراسة ذاتية)</small></dt><dd data-count="19">19</dd></div>
-            <div><dt>وحدة تدريبية في الأمن السيبراني</dt><dd data-count="20">20+</dd></div>
-            <div><dt>جلسة تقنية مُدارة</dt><dd data-count="200">200+</dd></div>
-            <div><dt>بكالوريوس هندسة، امتياز مع مرتبة الشرف</dt><dd data-count="2024">2024</dd></div>
+            <div><dt><a href="#certifications">شهادة <small>(+١٦ تدريب ودراسة ذاتية)</small></a></dt><dd data-count="19">19</dd></div>
+            <div><dt><a href="#job-armstrong">وحدة تدريبية في الأمن السيبراني</a></dt><dd data-count="20">20+</dd></div>
+            <div><dt><a href="#job-almentor">جلسة تقنية مُدارة</a></dt><dd data-count="200">200+</dd></div>
+            <div><dt><a href="#education">بكالوريوس هندسة، امتياز مع مرتبة الشرف</a></dt><dd data-count="2024">2024</dd></div>
           </dl>
         </div>
       </div>
@@ -288,7 +286,7 @@
     <section class="section experience container" id="experience" aria-labelledby="experience-title">
       <h2 class="section__title" id="experience-title">الخبرات</h2>
       <ol class="timeline" role="list">
-        <li class="timeline-item">
+        <li class="timeline-item" id="job-cis">
           <p class="timeline-item__date">سبتمبر ٢٠٢٦ — حتى الآن</p>
           <div class="timeline-item__content">
             <h3 class="timeline-item__role">مهندس شبكات وأمن سيبراني</h3>
@@ -306,7 +304,7 @@
             </ul>
           </div>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" id="job-ischool">
           <p class="timeline-item__date">يوليو ٢٠٢٦ — أغسطس ٢٠٢٦</p>
           <div class="timeline-item__content">
             <h3 class="timeline-item__role">مدرّس برمجة (DEMI)</h3>
@@ -336,7 +334,7 @@
             </ul>
           </div>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" id="job-armstrong">
           <p class="timeline-item__date">يوليو ٢٠٢٤ — سبتمبر ٢٠٢٤</p>
           <div class="timeline-item__content">
             <h3 class="timeline-item__role">صانع محتوى — مسار الأمن السيبراني</h3>
@@ -350,7 +348,7 @@
             </ul>
           </div>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" id="job-almentor">
           <p class="timeline-item__date">ديسمبر ٢٠٢٣ — أبريل ٢٠٢٥</p>
           <div class="timeline-item__content">
             <h3 class="timeline-item__role">منسّق جلسات</h3>
@@ -365,183 +363,81 @@
           </div>
         </li>
       </ol>
-    </section>
-
-    <section class="section skills container" id="skills" aria-labelledby="skills-title">
-      <h2 class="section__title" id="skills-title">المهارات</h2>
-      <p class="section__lead">كفاءات تغطي جدران المؤسسات النارية، وعمليات SOC الدفاعية، وأمن السحابة، والبرمجة النصية.</p>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-card__header">
-            <span class="skill-card__eyebrow">SECURE</span>
-            <div class="skill-card__icon-tile" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            </div>
+      <div class="education" id="education">
+        <h3 class="subhead">التعليم</h3>
+        <article class="edu">
+          <div>
+            <h4 class="edu__degree"><a class="edu__link" id="eduLink" href="https://drive.google.com/file/d/1-AZlTNMwmeJ9LeW6W23xMRvUwEHdLBbf/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">بكالوريوس هندسة الاتصالات والإلكترونيات</a></h4>
+            <p class="edu__uni">جامعة بنها · كلية الهندسة بشبرا · يونيو ٢٠٢٤</p>
+            <p class="edu__desc">أساس هندسي في الاتصالات والإلكترونيات وحل المشكلات التقنية.</p>
           </div>
-          <h3 class="skill-card__title">هندسة الشبكات والجدران النارية</h3>
-          <p class="skill-card__desc">تصميم شبكات مقسّمة وفق سياسات واضحة وحمايتها بجدران نارية حديثة.</p>
-          <ul class="tags" role="list">
-            <li>Palo Alto</li>
-            <li>Firepower</li>
-            <li>FortiGate</li>
-            <li>IDS/IPS</li>
-            <li>Firewall Policies</li>
-            <li>Network Segmentation</li>
-            <li>Traffic Analysis</li>
-            <li>Routing &amp; Switching</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card__header">
-            <span class="skill-card__eyebrow">DEFEND</span>
-            <div class="skill-card__icon-tile" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" />
-                <path d="M4 6h.01" />
-                <path d="M2.29 9.62A10 10 0 1 0 21.31 8.35" />
-                <path d="M16.24 7.76A6 6 0 1 0 8.23 16.67" />
-                <path d="M12 18h.01" />
-                <path d="M17.99 11.66A6 6 0 0 1 15.77 16.24" />
-                <circle cx="12" cy="12" r="2" />
-                <path d="m13.41 10.59 5.66-5.66" />
-              </svg>
-            </div>
-          </div>
-          <h3 class="skill-card__title">الفريق الدفاعي ومركز العمليات الأمنية</h3>
-          <p class="skill-card__desc">كشف التهديدات وتحليلها واحتواؤها بخطوات ثابتة ومؤشرات واضحة.</p>
-          <ul class="tags" role="list">
-            <li>Incident Response</li>
-            <li>Threat Detection</li>
-            <li>Log Analysis</li>
-            <li>Security Monitoring</li>
-            <li>SOC Metrics</li>
-            <li>Playbooks</li>
-            <li>Malware Analysis</li>
-            <li>Digital Forensics</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card__header">
-            <span class="skill-card__eyebrow">INSPECT</span>
-            <div class="skill-card__icon-tile" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="4 17 10 11 4 5" />
-                <line x1="12" y1="19" x2="20" y2="19" />
-              </svg>
-            </div>
-          </div>
-          <h3 class="skill-card__title">أدوات الشبكات والأمن</h3>
-          <p class="skill-card__desc">أدوات عملية للمراقبة وحماية الأجهزة وتحليل الحزم والاختبار.</p>
-          <ul class="tags" role="list">
-            <li>Splunk (SIEM)</li>
-            <li>Kaspersky EDR</li>
-            <li>Wireshark</li>
-            <li>Nmap</li>
-            <li>Metasploit</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card__header">
-            <span class="skill-card__eyebrow">INFRASTRUCTURE</span>
-            <div class="skill-card__icon-tile" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
-              </svg>
-            </div>
-          </div>
-          <h3 class="skill-card__title">الأنظمة والسحابة</h3>
-          <p class="skill-card__desc">تشغيل أنظمة لينكس وويندوز وتأمين أحمال العمل على AWS.</p>
-          <ul class="tags" role="list">
-            <li>Linux</li>
-            <li>Windows</li>
-            <li>AWS المعمارية</li>
-            <li>AWS Core Services</li>
-            <li>Veeam</li>
-            <li>Cloud Security Basics</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <div class="skill-card__header">
-            <span class="skill-card__eyebrow">BUILD</span>
-            <div class="skill-card__icon-tile" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </div>
-          </div>
-          <h3 class="skill-card__title">البرمجة</h3>
-          <p class="skill-card__desc">برمجة وبناء أدوات صغيرة وأتمتة وواجهات ويب.</p>
-          <ul class="tags" role="list">
-            <li>Python</li>
-            <li>Bash</li>
-            <li>C/C++</li>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>Backend Concepts</li>
-          </ul>
-        </div>
+          <p class="edu__honors">امتياز مع مرتبة الشرف</p>
+          <svg class="edu__ext" width="20" height="20" aria-hidden="true"><use href="#i-ext" /></svg>
+        </article>
       </div>
-    </section>
-
-    <section class="section education container" id="education" aria-labelledby="education-title">
-      <h2 class="section__title" id="education-title">التعليم</h2>
-      <article class="edu">
-        <div>
-          <h3 class="edu__degree"><a class="edu__link" id="eduLink" href="https://drive.google.com/file/d/1-AZlTNMwmeJ9LeW6W23xMRvUwEHdLBbf/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">بكالوريوس هندسة الاتصالات والإلكترونيات</a></h3>
-          <p class="edu__uni">جامعة بنها · كلية الهندسة بشبرا · يونيو ٢٠٢٤</p>
-          <p class="edu__desc">أساس هندسي في الاتصالات والإلكترونيات وحل المشكلات التقنية.</p>
-        </div>
-        <p class="edu__honors">امتياز مع مرتبة الشرف</p>
-        <svg class="edu__ext" width="20" height="20" aria-hidden="true"><use href="#i-ext" /></svg>
-      </article>
     </section>
 
     <section class="section projects container" id="projects" aria-labelledby="projects-title">
       <h2 class="section__title" id="projects-title">المشاريع</h2>
       <article class="feature" id="featured-project">
-        <div class="feature__grid">
-          <div class="topology" dir="ltr">
-            <svg viewBox="0 0 440 400" role="group" aria-label="مخطط الشبكة: تمرّ الشبكة الخارجية عبر جدار Palo Alto الناري إلى ثلاث مناطق أمنية مجزّأة">
-              <g class="flow" aria-hidden="true"><path d="M220 50V84" /><path d="M220 144C220 170 76 160 76 192" /><path d="M220 144V192" /><path d="M220 144C220 170 364 160 364 192" /><path d="M220 248V276" /></g>
-              <g class="zone zone--wan" data-zone="wan" role="button" tabindex="0" aria-pressed="false" aria-label="WAN / الإنترنت"><rect x="145" y="10" width="150" height="40" rx="6" /><text x="220" y="35" class="zone__name">WAN / INTERNET</text></g>
-              <g class="zone zone--firewall" data-zone="firewall" role="button" tabindex="0" aria-pressed="false" aria-label="جدار Palo Alto الناري"><rect x="110" y="84" width="220" height="60" rx="6" /><text x="220" y="111" class="zone__name">PALO ALTO NGFW</text><text x="220" y="129" class="zone__sub">Virtual Routers · Policies</text></g>
-              <g class="zone zone--trust" data-zone="trust" role="button" tabindex="0" aria-pressed="false" aria-label="منطقة Trust"><rect x="10" y="192" width="132" height="56" rx="6" /><text x="76" y="217" class="zone__name">TRUST ZONE</text><text x="76" y="235" class="zone__sub">Internal LAN</text></g>
-              <g class="zone zone--dmz" data-zone="dmz" role="button" tabindex="0" aria-pressed="false" aria-label="منطقة DMZ"><rect x="154" y="192" width="132" height="56" rx="6" /><text x="220" y="217" class="zone__name">DMZ ZONE</text><text x="220" y="235" class="zone__sub">Public-Facing</text></g>
-              <g class="zone zone--untrust" data-zone="untrust" role="button" tabindex="0" aria-pressed="false" aria-label="منطقة Untrust"><rect x="298" y="192" width="132" height="56" rx="6" /><text x="364" y="217" class="zone__name">UNTRUST ZONE</text><text x="364" y="235" class="zone__sub">External Traffic</text></g>
-              <g class="zone zone--policies" data-zone="policies" role="button" tabindex="0" aria-pressed="false" aria-label="طبقة السياسات الأمنية"><rect x="10" y="276" width="420" height="36" rx="6" /><text x="220" y="299" class="zone__name">SECURITY POLICIES LAYER</text></g>
-              <g class="zone zone--policy" data-zone="nat" role="button" tabindex="0" aria-pressed="false" aria-label="NAT"><rect x="10" y="328" width="70" height="40" rx="6" /><text x="45" y="353" class="zone__name">NAT</text></g>
-              <g class="zone zone--policy" data-zone="appid" role="button" tabindex="0" aria-pressed="false" aria-label="قواعد App-ID"><rect x="90" y="328" width="118" height="40" rx="6" /><text x="149" y="353" class="zone__name">App-ID Rules</text></g>
-              <g class="zone zone--policy" data-zone="qos" role="button" tabindex="0" aria-pressed="false" aria-label="QoS"><rect x="218" y="328" width="66" height="40" rx="6" /><text x="251" y="353" class="zone__name">QoS</text></g>
-              <g class="zone zone--policy" data-zone="dos" role="button" tabindex="0" aria-pressed="false" aria-label="الحماية من DoS"><rect x="294" y="328" width="136" height="40" rx="6" /><text x="362" y="353" class="zone__name">DoS Protection</text></g>
-            </svg>
-            <p class="topology__console" id="zoneConsole" aria-live="polite"><strong></strong><span>اختر منطقة أو سياسة لمعرفة دورها.</span></p>
-            <p class="topology__note">رسم توضيحي وفق نطاق مشروع التخرج.</p>
+        <div class="feature__head">
+          <div>
+            <h3 class="feature__title">معمارية أمن الشبكات</h3>
+            <p class="feature__sub">مشروع التخرج، يونيو ٢٠٢٤</p>
           </div>
-          <div class="feature__details">
-            <h3 class="feature__title">معمارية أمن الشبكات (مشروع التخرج)</h3>
-            <p class="feature__lead">
-              شبكة آمنة مبنية على جدران Palo Alto النارية، مصممة للتوسع والأداء والحماية متعددة الطبقات.
-            </p>
-            <ul class="bullets" role="list">
-              <li><strong>التجزئة القائمة على المناطق:</strong> الموجّهات الافتراضية والمناطق الأمنية المتعددة تشكّل معمارية الشبكة.</li>
-              <li><strong>سياسات واعية بالتطبيقات:</strong> سياسات NAT وقواعد الأمن القائمة على التطبيقات تتحكم في حركة مرور الشبكة.</li>
-              <li><strong>الأداء والحماية:</strong> سياسات جودة الخدمة والحماية من هجمات إلقاء العبء تدعم شبكة آمنة قابلة للتوسع.</li>
-            </ul>
+          <div>
+            <p class="feature__lead">شبكة آمنة مبنية على جدران Palo Alto النارية، مصممة للتوسع والأداء والحماية متعددة الطبقات.</p>
             <a class="btn btn--ghost" href="https://drive.google.com/file/d/16xB6Mx-rEupEh8hRWhIrd3jw6Q8Gj5_u/view?usp=drive_link" target="_blank" rel="noopener noreferrer">اقرأ كتاب المشروع<svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg></a>
           </div>
         </div>
+        <div class="sim" id="firewallDemo">
+          <div class="sim__controls">
+            <h4 class="sim__title">جرّب الجدار الناري</h4>
+            <p class="sim__hint">اختر اتصالًا وشاهد قرار الجدار الناري.</p>
+            <div class="sim__list" role="group" aria-label="اتصالات للتجربة">
+              <button type="button" class="sim__case" data-case="web" aria-pressed="false">زائر يفتح الموقع</button>
+              <button type="button" class="sim__case" data-case="scan" aria-pressed="false">متطفّل يجرّب سطح المكتب البعيد</button>
+              <button type="button" class="sim__case" data-case="lateral" aria-pressed="false">خادم مخترَق يحاول الوصول إلى أجهزة المكتب</button>
+              <button type="button" class="sim__case" data-case="torrent" aria-pressed="false">تورنت يتخفّى على المنفذ ٤٤٣</button>
+              <button type="button" class="sim__case" data-case="call" aria-pressed="false">هاتف المكتب يجري مكالمة</button>
+              <button type="button" class="sim__case" data-case="flood" aria-pressed="false">مهاجم يُغرق الموقع بالطلبات</button>
+            </div>
+          </div>
+          <div class="sim__stage">
+            <div class="net" role="group" aria-label="مخطط الشبكة: الإنترنت والخوادم العامة وشبكة المكتب، وكلها متصلة عبر جدار Palo Alto الناري">
+              <div class="net__node net__node--untrust" data-node="untrust"><strong>الإنترنت</strong><span>منطقة Untrust</span></div>
+              <div class="net__fw">
+                <strong>جدار Palo Alto الناري</strong>
+                <ol class="net__stages" role="list">
+                <li data-stage="dos">الحماية من DoS</li>
+                <li data-stage="nat">NAT</li>
+                <li data-stage="rules">قواعد App-ID</li>
+                <li data-stage="qos">QoS</li>
+                </ol>
+              </div>
+              <div class="net__node net__node--dmz" data-node="dmz"><strong>الخوادم العامة</strong><span>منطقة DMZ</span></div>
+              <div class="net__node net__node--trust" data-node="trust"><strong>شبكة المكتب</strong><span>منطقة Trust</span></div>
+            </div>
+            <div class="sim__verdict" id="simVerdict">
+              <p class="sim__result"></p>
+              <p class="sim__why">اختر اتصالًا لترى القاعدة التي تحسم أمره، ولماذا.</p>
+              <p class="sim__session" dir="ltr"></p>
+            </div>
+          </div>
+          <div class="sim__rules">
+            <h4 class="sim__title">القواعد، من الأعلى إلى الأسفل</h4>
+            <ol class="rules">
+              <li class="rule rule--allow"><strong>الموقع العام</strong><span>من Untrust إلى DMZ: ‏ssl وweb-&#8288;browsing</span><em>سماح</em></li>
+              <li class="rule rule--deny"><strong>عزل DMZ</strong><span>من DMZ إلى Trust: أي تطبيق</span><em>منع</em></li>
+              <li class="rule rule--allow"><strong>المكالمات</strong><span>من Trust إلى Untrust: ‏sip وrtp</span><em>سماح</em></li>
+              <li class="rule rule--deny"><strong>منع مشاركة الملفات</strong><span>من Trust إلى Untrust: ‏bittorrent</span><em>منع</em></li>
+              <li class="rule rule--allow"><strong>تصفح الموظفين</strong><span>من Trust إلى Untrust: ‏ssl وweb-&#8288;browsing وdns</span><em>سماح</em></li>
+              <li class="rule rule--deny"><strong>كل ما عدا ذلك</strong><span>من أي منطقة إلى أي منطقة</span><em>منع</em></li>
+            </ol>
+          </div>
+          <p class="sim__note">رسم توضيحي لتصميم المشروع. العناوين وأسماء القواعد أمثلة.</p>
+        </div>
         <div class="case-study">
-          <h4 class="case-study__title">دراسة حالة — معمارية أمن التخرج</h4>
           <dl class="case-study__grid">
                 <div>
                   <dt>المشكلة</dt>
@@ -562,9 +458,9 @@
               </dl>
         </div>
       </article>
-      <h3 class="subhead">كود ومشاريع</h3>
+      <h3 class="subhead" id="code-labs">كود ومشاريع</h3>
       <div class="repo-grid">
-        <article class="repo-card">
+        <article class="repo-card" id="nmap-automation">
           <div class="repo-card__head">
             <h4 class="repo-card__title">أتمتة فحص Nmap</h4>
             <span class="repo-card__lang">Bash + Python</span>
@@ -574,10 +470,10 @@
             IP وسجل تشغيل لكل نطاق.</p>
           <ul class="tags" role="list"><li>Nmap</li><li>Bash</li><li>Python</li><li>تعداد الخدمات</li></ul>
           <div class="repo-card__links">
-            <div class="repo-card__links"><a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/Nmap" target="_blank"
-              rel="noopener noreferrer" aria-label="فتح مستودع سكربت الفحص على جيت هب">سكربت الفحص<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a></div>
-            <div class="repo-card__links"><a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/Nmap-input-file" target="_blank"
-              rel="noopener noreferrer" aria-label="فتح مستودع تحويل ملف الإدخال على جيت هب">تحويل ملف الإدخال<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a></div>
+            <a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/Nmap" target="_blank"
+              rel="noopener noreferrer" aria-label="فتح مستودع سكربت الفحص على جيت هب">سكربت الفحص<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a>
+            <a class="repo-card__link" href="https://github.com/Mohamed-Qurtam/Nmap-input-file" target="_blank"
+              rel="noopener noreferrer" aria-label="فتح مستودع تحويل ملف الإدخال على جيت هب">تحويل ملف الإدخال<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a>
           </div>
         </article>
         <article class="repo-card">
@@ -635,20 +531,160 @@
         <a class="repo-note" href="https://github.com/Mohamed-Qurtam/Cybersecurity-Terms-Summary" target="_blank"
           rel="noopener noreferrer"><span>ملخص مصطلحات الأمن السيبراني</span><span class="repo-note__meta">PDF · ٢٠٢٣</span></a>
       </div>
-</section>
+    </section>
+
+    <section class="section skills container" id="skills" aria-labelledby="skills-title">
+      <h2 class="section__title" id="skills-title">المهارات</h2>
+      <p class="section__lead">كل مجال مرتبط بالشهادات أو المشروع الذي يثبته، لتتحقق بنفسك.</p>
+      <div class="skills-list">
+        <article class="skill">
+          <div class="skill__head">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+            <h3 class="skill__title">هندسة الشبكات والجدران النارية</h3>
+            <p class="skill__desc">تصميم شبكات مقسّمة وفق سياسات واضحة وحمايتها بجدران نارية حديثة.</p>
+          </div>
+          <ul class="tags" role="list">
+            <li>Palo Alto</li>
+            <li>Firepower</li>
+            <li>FortiGate</li>
+            <li>IDS/IPS</li>
+            <li>Firewall Policies</li>
+            <li>Network Segmentation</li>
+            <li>Traffic Analysis</li>
+            <li>Routing &amp; Switching</li>
+          </ul>
+          <div class="skill__proof">
+            <h4>الإثبات</h4>
+            <ul role="list">
+              <li><a href="#certifications" data-find="Fortinet">Fortinet <span>٤</span></a></li>
+              <li><a href="#certifications" data-find="Firewall">الجدران النارية <span>٣</span></a></li>
+              <li><a href="#certifications" data-find="Routing">Routing &amp; Switching <span>٢</span></a></li>
+              <li><a href="#featured-project">مشروع التخرج</a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="skill">
+          <div class="skill__head">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" /><path d="M4 6h.01" /><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35" /><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67" /><path d="M12 18h.01" /><path d="M17.99 11.66A6 6 0 0 1 15.77 16.24" /><circle cx="12" cy="12" r="2" /><path d="m13.41 10.59 5.66-5.66" /></svg>
+            <h3 class="skill__title">الفريق الدفاعي ومركز العمليات الأمنية</h3>
+            <p class="skill__desc">كشف التهديدات وتحليلها واحتواؤها بخطوات ثابتة ومؤشرات واضحة.</p>
+          </div>
+          <ul class="tags" role="list">
+            <li>Incident Response</li>
+            <li>Threat Detection</li>
+            <li>Log Analysis</li>
+            <li>Security Monitoring</li>
+            <li>SOC Metrics</li>
+            <li>Playbooks</li>
+            <li>Malware Analysis</li>
+            <li>Digital Forensics</li>
+          </ul>
+          <div class="skill__proof">
+            <h4>الإثبات</h4>
+            <ul role="list">
+              <li><a href="#certifications" data-find="SOC Analyst">SOC Analyst Foundation <span>١</span></a></li>
+              <li><a href="#certifications" data-find="Blue Team">Blue Team <span>٢</span></a></li>
+              <li><a href="#certifications" data-find="eCIR">eCIR <span>١</span></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="skill">
+          <div class="skill__head">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></svg>
+            <h3 class="skill__title">أدوات الشبكات والأمن</h3>
+            <p class="skill__desc">أدوات عملية للمراقبة وحماية الأجهزة وتحليل الحزم والاختبار.</p>
+          </div>
+          <ul class="tags" role="list">
+            <li>Splunk (SIEM)</li>
+            <li>Kaspersky EDR</li>
+            <li>Wireshark</li>
+            <li>Nmap</li>
+            <li>Metasploit</li>
+          </ul>
+          <div class="skill__proof">
+            <h4>الإثبات</h4>
+            <ul role="list">
+              <li><a href="#certifications" data-find="Splunk">Splunk <span>١</span></a></li>
+              <li><a href="#certifications" data-find="Kaspersky">Kaspersky <span>٢</span></a></li>
+              <li><a href="#nmap-automation">أتمتة Nmap</a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="skill">
+          <div class="skill__head">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></svg>
+            <h3 class="skill__title">الأنظمة والسحابة</h3>
+            <p class="skill__desc">تشغيل أنظمة لينكس وويندوز وتأمين أحمال العمل على AWS.</p>
+          </div>
+          <ul class="tags" role="list">
+            <li>Linux</li>
+            <li>Windows</li>
+            <li>AWS المعمارية</li>
+            <li>AWS Core Services</li>
+            <li>Veeam</li>
+            <li>Cloud Security Basics</li>
+          </ul>
+          <div class="skill__proof">
+            <h4>الإثبات</h4>
+            <ul role="list">
+              <li><a href="#certifications" data-find="Veeam">Veeam <span>٤</span></a></li>
+              <li><a href="#certifications" data-find="AWS">AWS <span>١</span></a></li>
+              <li><a href="#certifications" data-find="Red Hat">Red Hat <span>١</span></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="skill">
+          <div class="skill__head">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+            <h3 class="skill__title">البرمجة</h3>
+            <p class="skill__desc">برمجة وبناء أدوات صغيرة وأتمتة وواجهات ويب.</p>
+          </div>
+          <ul class="tags" role="list">
+            <li>Python</li>
+            <li>Bash</li>
+            <li>C/C++</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Backend Concepts</li>
+          </ul>
+          <div class="skill__proof">
+            <h4>الإثبات</h4>
+            <ul role="list">
+              <li><a href="#certifications" data-find="Python">Python <span>١</span></a></li>
+              <li><a href="#code-labs">كود ومشاريع</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <section class="section certifications container" id="certifications" aria-labelledby="certifications-title">
       <h2 class="section__title" id="certifications-title">الشهادات والتدريب</h2>
       <p class="section__lead">١٩ شهادة، إضافة إلى ١١ برنامج تدريب متخصص، و٤ مسارات دراسة ذاتية، ووحدة واحدة في المسار السريع — ٣٥ اعتمادًا في الإجمالي.</p>
-      <p class="cert-legend"><strong>شهادة موثّقة:</strong> اجتزت اختبار الاعتماد الرسمي وتحمل رابط تحقق —
-      <strong>برنامج/تدريب:</strong> دورة مكتملة بدون اختبار اعتماد —
-      <strong>دراسة ذاتية:</strong> تعلّم موجّه أنفذه بنفسي — <strong>المسار السريع:</strong> إتمام مسار ضمن سلسلة اعتماد.</p>
+      <details class="legend">
+        <summary>ما معنى التصنيفات؟</summary>
+        <dl>
+          <div><dt>شهادة معتمدة</dt><dd>اجتزت اختبار الاعتماد الرسمي وتحمل رابط تحقق.</dd></div>
+          <div><dt>برنامج أو تدريب</dt><dd>دورة مكتملة بدون اختبار اعتماد.</dd></div>
+          <div><dt>دراسة ذاتية</dt><dd>تعلّم موجّه أنفذه بنفسي.</dd></div>
+          <div><dt>المسار السريع</dt><dd>إتمام مسار ضمن سلسلة اعتماد.</dd></div>
+        </dl>
+      </details>
+      <div class="finder" id="certFinder">
+        <label class="finder__label" for="certSearch">ابحث عن اعتماد</label>
+        <div class="finder__field">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+          <input type="search" id="certSearch" placeholder="جرّب Fortinet أو Splunk أو AWS" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="certsList">
+        </div>
+        <p class="finder__count" id="certCount" role="status" tabindex="-1"></p>
+      </div>
       <div class="filters" id="certFilters" role="group" aria-label="تصفية الاعتمادات حسب الفئة">
-        <button type="button" class="filters__btn" data-filter="all" aria-pressed="true">جميع الاعتمادات (٣٥)</button>
-        <button type="button" class="filters__btn" data-filter="certs" aria-pressed="false">الشهادات والبرامج (١٩)</button>
-        <button type="button" class="filters__btn" data-filter="training" aria-pressed="false">تدريب متخصص (١١)</button>
-        <button type="button" class="filters__btn" data-filter="self" aria-pressed="false">مسارات دراسة ذاتية (٤)</button>
-        <button type="button" class="filters__btn" data-filter="fasttrack" aria-pressed="false">المسار السريع (١)</button>
+        <button type="button" class="filters__btn" data-filter="all" aria-pressed="true">الكل <span>٣٥</span></button>
+        <button type="button" class="filters__btn" data-filter="certs" aria-pressed="false">الشهادات والبرامج <span>١٩</span></button>
+        <button type="button" class="filters__btn" data-filter="training" aria-pressed="false">التدريب <span>١١</span></button>
+        <button type="button" class="filters__btn" data-filter="self" aria-pressed="false">دراسة ذاتية <span>٤</span></button>
+        <button type="button" class="filters__btn" data-filter="fasttrack" aria-pressed="false">المسار السريع <span>١</span></button>
       </div>
       <ul class="certs" id="certsList" role="list">
         <li class="cert" data-category="certs" data-featured>
@@ -894,7 +930,7 @@
         </div>
         <div class="knob-row">
           <a class="knob knob--green" href="mailto:moqurtam@gmail.com" aria-label="البريد الإلكتروني: moqurtam@gmail.com">
-            <span class="knob__label">EMAIL</span>
+            <span class="knob__label">البريد</span>
             <span class="knob__dial">
               <span class="knob__ring" aria-hidden="true"></span><span class="knob__cap">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -907,7 +943,7 @@
           </a>
           <a class="knob" href="https://github.com/Mohamed-Qurtam" target="_blank" rel="noopener noreferrer"
             aria-label="جيت هب: Mohamed-Qurtam">
-            <span class="knob__label">GITHUB</span>
+            <span class="knob__label">GitHub</span>
             <span class="knob__dial">
               <span class="knob__ring" aria-hidden="true"></span><span class="knob__cap">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -920,7 +956,7 @@
           </a>
           <a class="knob knob--steel" href="https://www.linkedin.com/in/mohamed-qurtam-128296215/" target="_blank"
             rel="noopener noreferrer" aria-label="لينكدإن: محمد قرطام">
-            <span class="knob__label">LINKEDIN</span>
+            <span class="knob__label">LinkedIn</span>
             <span class="knob__dial">
               <span class="knob__ring" aria-hidden="true"></span><span class="knob__cap">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -934,7 +970,7 @@
           </a>
           <a class="knob knob--ink" href="tel:+201015220163"
             aria-label="اتصل بمحمد قرطام على ‎+20 101 522 0163">
-            <span class="knob__label">PHONE</span>
+            <span class="knob__label">الهاتف</span>
             <span class="knob__dial">
               <span class="knob__ring" aria-hidden="true"></span><span class="knob__cap">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -946,7 +982,7 @@
             </span>
           </a>
           <a class="knob knob--green" href="https://wa.me/201015220163" target="_blank" rel="noopener noreferrer" aria-label="واتساب: ‎+20 101 522 0163">
-            <span class="knob__label">WHATSAPP</span>
+            <span class="knob__label">واتساب</span>
             <span class="knob__dial">
               <span class="knob__ring" aria-hidden="true"></span><span class="knob__cap">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a11.645 11.645 0 01-5.952-1.607 11.648 11.648 0 01-3.588-3.588 11.645 11.645 0 01-1.607-5.952c0-.002 0-.004 0-.006 0-3.098 1.207-6.011 3.399-8.203a11.6 11.6 0 018.243-3.397c3.1 0 6.013 1.208 8.207 3.4a11.55 11.55 0 013.396 8.204c-.002 3.098-1.208 6.01-3.4 8.203a11.6 11.6 0 01-8.243 3.397m10.153-18.485A13.935 13.935 0 0012 0C5.373 0 0 5.373 0 12c0 2.626.913 5.043 2.438 6.945L.489 24l5.212-1.362A13.9 13.9 0 0012 24c6.627 0 12-5.373 12-12 0-3.168-1.235-6.148-3.465-8.385z"/></svg>

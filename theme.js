@@ -7,6 +7,6 @@
   root.classList.add('js');
   var meta = document.createElement('meta');
   meta.name = 'theme-color';
-  meta.content = theme === 'light' ? '#f7f9fc' : '#0e1012';
+  meta.content = theme === 'light' ? '#f5f9f7' : '#091512';
   document.head.appendChild(meta);
 })();
