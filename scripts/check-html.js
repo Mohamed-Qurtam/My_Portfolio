@@ -66,6 +66,9 @@ for (const file of files) {
     if (!fs.existsSync(target)) problems.push(`missing file ${url}`);
     else if (url.includes('#') && !fs.readFileSync(target, 'utf8').includes(` id="${url.split('#')[1]}"`)) problems.push(`broken anchor ${url}`);
   }
+  for (const [, set] of html.matchAll(/\ssrcset="([^"]+)"/g)) {
+    for (const url of set.split(',').map((part) => part.trim().split(/\s+/)[0])) if (!fs.existsSync(url.replace(/^\//, ''))) problems.push(`missing file ${url}`);
+  }
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(json); } catch (error) { problems.push(`invalid JSON-LD: ${error.message}`); }
   }

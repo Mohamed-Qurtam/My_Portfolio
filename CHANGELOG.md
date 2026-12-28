@@ -4,6 +4,33 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.2.0] - 2026-12-28
+
+### The Photo
+- The photo is the centre of the first screen: cut out, in a green disc, with the head standing out above it. The face is two to three times larger on phones and half as large again on computers, and the belt is out of the picture.
+- It uses the sharper original (918 x 1148) from the history of this repository instead of the 560 px copy.
+- A ring of ports stands around it. Packets fly in, and the ring lets them through or stops them in red. A click or a tap in the hero sends one from that place, and "Send a test packet" does the same from the keyboard.
+- This replaces the hanging ID badge, which repeated the name and the job title, and the drifting dots behind it.
+- **Phones:** the portrait, the name on one line and the main buttons are on the first screen.
+
+### More to Try
+- **Log chart:** point at a bar to read it, or press D1 to D6 to see which attack it is. On the home page and on the project page.
+- **Contact:** the email address stands on the page, with a button that copies it.
+- **About:** the time in Egypt right now.
+
+### Fixed
+- "Egypt (UTC+2)" was wrong from April to October, when Egypt is at UTC+3.
+- With the menu open on a phone, the keyboard could still reach the "Back to top" button behind it.
+- The "Back to top" button covered the last line of the page.
+- "Critical" in the audit example was green, the colour of "Allow".
+- **Print:** the GitHub and phone icons were white on white, and no contact detail was printed. Headings stood alone at the end of a sheet.
+- Changing the mode in one tab now changes the other open tabs.
+- The number of credentials after a search was written into the script; it is counted now.
+- The 404 page has a line in Arabic.
+- `npm test` also checks the images in `srcset`.
+
+---
+
 ## [5.1.0] - 2026-12-28
 
 ### Moving Strips
