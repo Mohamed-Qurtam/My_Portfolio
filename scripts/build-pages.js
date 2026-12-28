@@ -38,6 +38,8 @@ function chart(lang, wide) {
   const counts = Array(48).fill(0);
   for (const [, time] of read('labs/fortigate-splunk-detections/samples/fortigate.log').matchAll(/ time=(\d\d:\d\d)/g)) counts[slot(time)]++;
   const width = 320, floor = 122, top = 30, step = width / 48, max = Math.max(...counts);
+  // The names of the attacks come from the table on the project page.
+  const finds = Object.fromEntries([...read(`content/pages/fortigate-splunk-detections.${lang}.html`).matchAll(/<td role="cell">(D\d)<\/td><td role="cell">([^<]+)</g)].map((m) => [m[1], m[2]]));
   const marked = new Map();
   for (const [name, time] of Object.entries(ALERTS)) marked.set(slot(time), [...(marked.get(slot(time)) || []), name]);
   const y = (n) => floor - Math.max(1.5, n / max * (floor - top));
@@ -45,7 +47,7 @@ function chart(lang, wide) {
   const bars = counts.map((n, i) => {
     const time = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`;
     const names = marked.get(i);
-    return `<rect${names ? ' class="is-alert"' : ''} x="${f(i * step + 1)}" y="${f(y(n))}" width="${f(step - 2)}" height="${f(floor - y(n))}" rx="1"><title>${digits(time, lang)}: ${digits(n, lang)} ${WORDS[lang].events}${names ? ` (${names.join(', ')})` : ''}</title></rect>`;
+    return `<rect${names ? ' class="is-alert"' : ''} x="${f(i * step + 1)}" y="${f(y(n))}" width="${f(step - 2)}" height="${f(floor - y(n))}" rx="1"><title>${digits(time, lang)}: ${digits(n, lang)} ${WORDS[lang].events}${names ? `. ${names.map((name) => `${name}: ${finds[name]}`).join('. ')}` : ''}</title></rect>`;
   });
   // Two alerts in one bar, or in neighbouring bars, are stacked over the tallest bar the text covers.
   const above = (i) => y(Math.max(...counts.slice(Math.max(0, i - 1), i + 2))) - 4;

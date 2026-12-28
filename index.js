@@ -18,11 +18,14 @@
     copyFailed: 'تعذّر النسخ. افتح الرابط وانسخه من شريط العنوان.',
     loading: 'جارٍ تحميل المستند. إن لم يظهر، افتحه في تبويب جديد.',
     external: 'تُعرض هذه الشهادة على موقع الجهة المانحة. افتحها في تبويب جديد للتحقق منها.',
-    count: (n) => `${n.toLocaleString('ar-EG')} من ${(35).toLocaleString('ar-EG')}`,
+    count: (n, all) => `${n.toLocaleString('ar-EG')} من ${all.toLocaleString('ar-EG')}`,
     none: (q) => `لا يوجد اعتماد يطابق «${q}». `, clear: 'امسح البحث',
     links: { 'Verify Credential': 'التحقق من الشهادة', 'Certificate on Drive': 'الشهادة على Drive', 'Certificate 1': 'الشهادة ١', 'Certificate 2': 'الشهادة ٢', 'Check at Fortinet': 'التحقق لدى Fortinet', 'Check at Credly': 'التحقق على Credly' },
     number: 'افتح صفحة التحقق لدى Fortinet، واكتب رقم التحقق المطبوع على الشهادة.',
     from: (name) => `رسالة من ${name}`,
+    time: (now) => `، الساعة الآن ${now}`,
+    chart: 'أشر إلى عمود لقراءته، أو اختر هجومًا.', attacks: 'الهجمات في السجل',
+    addressCopied: 'تم النسخ', addressFailed: 'تعذّر النسخ',
     noApp: 'إن لم يُفتح تطبيق البريد، أرسل رسالتك إلى moqurtam@gmail.com.'
   } : {
     toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
@@ -32,10 +35,13 @@
     copyFailed: 'Could not copy. Open the link and copy it from the address bar.',
     loading: 'Loading the document. If it does not appear, open it in a new tab.',
     external: 'This credential is shown on the issuer’s own site. Open it in a new tab to verify it.',
-    count: (n) => `${n} of 35`, none: (q) => `No credential matches “${q}”. `, clear: 'Clear the search',
+    count: (n, all) => `${n} of ${all}`, none: (q) => `No credential matches “${q}”. `, clear: 'Clear the search',
     links: {},
     number: 'Open Fortinet’s verification page and enter the validation number printed on the certificate.',
     from: (name) => `Message from ${name}`,
+    time: (now) => `, ${now} right now`,
+    chart: 'Point at a bar to read it, or pick an attack.', attacks: 'Attacks in the log',
+    addressCopied: 'Copied', addressFailed: 'Could not copy',
     noApp: 'If your email app did not open, send your message to moqurtam@gmail.com.'
   };
 
@@ -116,6 +122,10 @@
       const saved = store.get('qt-theme');
       if (e.persisted && saved && saved !== root.dataset.theme) { root.dataset.theme = saved; sync(); }
     });
+    // Another tab of the site changed it.
+    addEventListener('storage', (e) => {
+      if (e.key === 'qt-theme' && e.newValue) { root.dataset.theme = e.newValue === 'light' ? 'light' : 'dark'; sync(); }
+    });
     sync();
   }
 
@@ -123,14 +133,14 @@
   function setupMenu() {
     const toggle = $('#navToggle');
     const menu = $('#navLinks');
-    const outside = $$('main, footer');
 
     function setOpen(open) {
       menu.classList.toggle('is-open', open);
       root.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? TEXT.closeMenu : TEXT.openMenu);
-      outside.forEach((node) => { node.inert = open; });
+      // Everything under the menu, the "Back to top" button too, which is added later.
+      $$('main, footer, .to-top').forEach((node) => { node.inert = open; });
     }
     const isOpen = () => menu.classList.contains('is-open');
 
@@ -203,138 +213,193 @@
     });
   }
 
-  /* ---------- Hero ---------- */
-  function setupBadge() {
+  /* ---------- Hero: the portrait inside its perimeter ----------
+     A ring of ports stands around the photo. Packets fly in from outside: the ring lets some
+     through to the disc and stops the others in red. A click or a tap in the hero sends one
+     from that place; the button does the same for the keyboard. */
+  function setupPerimeter() {
+    const hero = $('#hero');
+    const canvas = $('#heroCanvas');
+    const guard = $('#heroGuard');
+    const log = $('#guardLog');
+    const disc = $('.guard__disc', guard);
+    const photo = $('.guard__photo', guard);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) { $('.guard__panel', guard).hidden = true; return; }
+    const spoken = el('span', { class: 'sr-only', role: 'status' });
+    guard.append(spoken);
+
+    const TRAFFIC = [['ssl', 1], ['ms-rdp', 0], ['dns', 1], ['telnet', 0], ['smb', 0], ['sip', 1], ['bittorrent', 0]];
+    const PORTS = 120, TURN = Math.PI * 2;
+    let width = 0, height = 0, cx = 0, cy = 0, ring = 0, inner = 0, tick = 8, side = 1, stacked = false;
+    let colors = {}, packets = [], waves = [], sent = 0, frame = 0, last = 0, age = 0, wait = 700, visible = false;
+    const pointer = { x: -999, y: -999, tx: 0, ty: 0, px: 0, py: 0 };
+
+    function readColors() {
+      const css = getComputedStyle(root);
+      const get = (name) => css.getPropertyValue(name).trim();
+      colors = { port: get('--control-line'), ok: get('--accent'), deny: get('--deny'), text: get('--text'), bg: get('--bg'), onOk: get('--on-accent'), onDeny: get('--on-deny'), font: `600 12px ${get('--mono')}` };
+    }
+    function measure() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const box = canvas.getBoundingClientRect(), g = guard.getBoundingClientRect();
+      width = box.width; height = box.height;
+      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = g.left - box.left + g.width / 2; cy = g.top - box.top + g.height / 2;
+      tick = Math.max(6, g.width * 0.018);
+      ring = g.width / 2 - tick; inner = g.width * 0.37;
+      side = cx > width / 2 ? 1 : -1;
+      stacked = Math.abs(cx - width / 2) < 20;
+      draw();
+    }
+
+    function send(x, y) {
+      let angle, start;
+      if (x === undefined) {
+        // From the free side of the photo, never across the text and not through the panel under it.
+        do angle = Math.random() * TURN; while ((!stacked && Math.cos(angle) * side < -0.3) || Math.sin(angle) > 0.75);
+        start = ring + (stacked ? 110 : 200);
+      } else {
+        angle = Math.atan2(y - cy, x - cx);
+        start = Math.max(Math.hypot(x - cx, y - cy), ring + 60); // a click inside the ring still comes from outside
+      }
+      const [app, allowed] = TRAFFIC[sent++ % TRAFFIC.length];
+      packets.push({ app, allowed: !!allowed, angle, at: start, state: 'in', life: 0, asked: false });
+      if (packets.length > 12) packets.shift();
+      return packets.at(-1);
+    }
+    function decide(p) {
+      waves.push({ port: ((p.angle / TURN) * PORTS + PORTS) % PORTS, t: 0, ok: p.allowed });
+      const word = el('strong', p.allowed ? {} : { class: 'is-deny' }, p.allowed ? VERDICT.allowed : VERDICT.denied);
+      log.replaceChildren(word, ' ', el('bdi', {}, p.app));
+      if (p.asked) spoken.textContent = `${word.textContent}: ${p.app}`;
+    }
+    function ask(x, y) {
+      const p = send(x, y);
+      p.asked = true;
+      wait = 2600;
+      if (!still) return;
+      waves = []; packets = []; // reduced motion: the answer at once, nothing travels
+      decide(p);
+      draw();
+    }
+
+    function drawPorts() {
+      const open = still ? 1 : Math.min(age / 1100, 1); // the ring closes around the photo once, on load
+      ctx.lineCap = 'round';
+      for (let i = 0; i < PORTS; i++) {
+        const turn = (i + PORTS / 4) % PORTS; // starts at the top
+        if (turn / PORTS > open) continue;
+        let heat = 0, ok = true;
+        for (const w of waves) {
+          const apart = Math.min(Math.abs(i - w.port), PORTS - Math.abs(i - w.port));
+          const h = Math.exp(-((apart - w.t * 16) ** 2) / 7) * (1 - w.t);
+          if (h > heat) { heat = h; ok = w.ok; }
+        }
+        const angle = i / PORTS * TURN, cos = Math.cos(angle), sin = Math.sin(angle);
+        const near = Math.max(0, 1 - Math.hypot(cx + cos * ring - pointer.x, cy + sin * ring - pointer.y) / 110);
+        const long = tick * (i % 10 ? 0.55 : 1) + tick * Math.max(heat * 1.7, near * 1.1);
+        ctx.strokeStyle = heat > 0.06 ? (ok ? colors.ok : colors.deny) : near > 0.25 ? colors.ok : colors.port;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + cos * (ring - long / 2), cy + sin * (ring - long / 2));
+        ctx.lineTo(cx + cos * (ring + long / 2), cy + sin * (ring + long / 2));
+        ctx.stroke();
+      }
+    }
+    function drawPacket(p) {
+      const x = cx + Math.cos(p.angle) * p.at, y = cy + Math.sin(p.angle) * p.at;
+      const [fill, ink] = p.state === 'in' ? [colors.text, colors.bg] : p.allowed ? [colors.ok, colors.onOk] : [colors.deny, colors.onDeny];
+      ctx.globalAlpha = p.state === 'in' ? Math.min(p.life / 0.25, 1) : p.state === 'out' ? Math.max(1 - p.life / 0.6, 0) : 1;
+      ctx.font = colors.font;
+      const w = ctx.measureText(p.app).width + 14;
+      ctx.fillStyle = fill;
+      ctx.beginPath(); ctx[ctx.roundRect ? 'roundRect' : 'rect'](x - w / 2, y - 11, w, 22, 6); ctx.fill(); // Safari 15 has no roundRect
+      ctx.fillStyle = ink;
+      ctx.fillText(p.app, x, y + 0.5);
+      ctx.globalAlpha = 1;
+    }
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'ltr';
+      drawPorts();
+      packets.forEach(drawPacket);
+    }
+
+    function step(now) {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now; age += dt * 1000; wait -= dt * 1000;
+      if (wait < 0) { if (packets.length < 3) send(); wait = sent < 3 ? 1000 : 2100; }
+      packets = packets.filter((p) => {
+        p.life += dt;
+        if (p.state === 'in') {
+          p.at -= dt * (150 + Math.max(p.at - ring, 0) * 0.9);
+          if (p.at <= ring + 6) { p.state = p.allowed ? 'through' : 'out'; p.life = 0; decide(p); }
+        } else if (p.state === 'through') p.at -= dt * 190;
+        else p.at += dt * 70 * Math.max(1 - p.life, 0); // thrown back, and gone
+        // An allowed packet ends behind the disc, which stands in front of the canvas.
+        return p.state === 'out' ? p.life < 0.6 : p.at > inner - 40;
+      });
+      waves = waves.filter((w) => (w.t += dt * 0.95) < 1);
+      // The photo and its disc stand at different depths and follow the mouse a little.
+      const { tx, ty, px, py } = pointer;
+      if (Math.abs(tx - px) + Math.abs(ty - py) > 0.002) {
+        pointer.px += (tx - px) * 0.08; pointer.py += (ty - py) * 0.08;
+        photo.style.translate = `${(pointer.px * 9).toFixed(2)}px ${(pointer.py * 6).toFixed(2)}px`;
+        disc.style.translate = `${(pointer.px * -5).toFixed(2)}px ${(pointer.py * -5).toFixed(2)}px`;
+      }
+      draw();
+      frame = requestAnimationFrame(step);
+    }
+    function refresh() {
+      cancelAnimationFrame(frame);
+      if (still || !visible || document.hidden) return;
+      last = performance.now();
+      frame = requestAnimationFrame(step);
+    }
+
+    readColors();
+    const sizes = new ResizeObserver(measure);
+    [canvas, guard].forEach((node) => sizes.observe(node));
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(canvas);
+    new MutationObserver(() => { readColors(); draw(); }).observe(root, { attributeFilter: ['data-theme'] });
+    document.addEventListener('visibilitychange', refresh);
+    $('#guardSend').addEventListener('click', () => ask());
+    hero.addEventListener('click', (e) => {
+      if (e.target.closest('a, button, #heroRole') || String(getSelection())) return;
+      const box = canvas.getBoundingClientRect();
+      ask(e.clientX - box.left, e.clientY - box.top);
+    });
+    if (!mouse) return;
+    hero.addEventListener('pointermove', (e) => {
+      const box = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - box.left; pointer.y = e.clientY - box.top;
+      if (still) return;
+      pointer.tx = Math.max(-1, Math.min(1, (pointer.x - cx) / (width / 2)));
+      pointer.ty = Math.max(-1, Math.min(1, (pointer.y - cy) / (height / 2)));
+    });
+    hero.addEventListener('pointerleave', () => { pointer.x = pointer.y = -999; pointer.tx = pointer.ty = 0; });
+  }
+
+  /** The job title types itself again when it is pressed. */
+  function setupRole() {
     if (still) return;
     const role = $('#heroRole').firstElementChild;
     role.parentElement.addEventListener('click', () => {
       role.style.animation = 'none'; void role.offsetWidth; role.style.animation = '';
     });
-
-    // The badge is a pendulum hanging from its cord: drag it and let go, or tap it for a nudge.
-    const badge = $('#heroBadge');
-    badge.classList.add('can-swing');
-    let angle = 0, speed = 0, frame = 0, held = null, before = 0;
-    const length = () => badge.offsetHeight / 2 + parseFloat(getComputedStyle(badge).transformOrigin.split(' ')[1]) * -1;
-    function show() { badge.style.rotate = `${angle.toFixed(2)}deg`; }
-    function swing(now) {
-      // Fixed 60 Hz steps, so it swings the same on a 120 Hz screen.
-      for (before = Math.max(before, now - 100); before + 16 < now; before += 16) {
-        speed = (speed - angle * 0.018) * 0.955;
-        angle += speed;
-      }
-      if (Math.abs(angle) < 0.03 && Math.abs(speed) < 0.03) { angle = speed = 0; badge.style.rotate = ''; return; }
-      show();
-      frame = requestAnimationFrame(swing);
-    }
-    badge.addEventListener('pointerdown', (e) => {
-      if (e.button) return;
-      cancelAnimationFrame(frame);
-      badge.style.animation = 'none';
-      held = { x: e.clientX, from: angle, reach: length(), moved: false };
-      badge.setPointerCapture(e.pointerId);
-      badge.classList.add('is-held');
-    });
-    badge.addEventListener('pointermove', (e) => {
-      if (!held) return;
-      const next = Math.max(-28, Math.min(28, held.from - Math.atan2(e.clientX - held.x, held.reach) * 180 / Math.PI));
-      if (Math.abs(e.clientX - held.x) > 4) held.moved = true;
-      speed = Math.max(-2, Math.min(2, next - angle));
-      angle = next;
-      show();
-    });
-    function release() {
-      if (!held) return;
-      if (!held.moved) speed = 1;
-      held = null;
-      before = performance.now();
-      badge.classList.remove('is-held');
-      frame = requestAnimationFrame(swing);
-    }
-    badge.addEventListener('pointerup', release);
-    badge.addEventListener('pointercancel', release);
   }
 
-  /** Slow node-and-link network behind the badge. */
-  function setupNetwork() {
-    const canvas = $('#heroCanvas');
-    const ctx = canvas.getContext('2d');
-    if (!ctx || still) return;
-    const LINK = 130;
-    let width = 0, height = 0, nodes = [], frame = 0, visible = true, color = '', packets = [];
-    const pointer = { x: -999, y: -999 };
-
-    function resize() {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      width = canvas.clientWidth; height = canvas.clientHeight;
-      canvas.width = width * dpr; canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(70, Math.round((width * height) / 18000));
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * width, y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35
-      }));
-      packets = [];
-      draw();
-    }
-    function readColor() { color = getComputedStyle(root).getPropertyValue('--accent').trim(); }
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-      ctx.strokeStyle = ctx.fillStyle = color;
-      nodes.forEach((a, i) => {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const d = Math.hypot(a.x - nodes[j].x, a.y - nodes[j].y);
-          if (d > LINK) continue;
-          ctx.globalAlpha = (1 - d / LINK) * 0.4;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
-        }
-        const reach = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-        if (reach < 190) {
-          ctx.globalAlpha = (1 - reach / 190) * 0.8;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
-        }
-        ctx.globalAlpha = 0.65;
-        ctx.beginPath(); ctx.arc(a.x, a.y, 1.8, 0, Math.PI * 2); ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-      packets.forEach(({ from, to, t }) => {
-        ctx.beginPath(); ctx.arc(from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t, 2.6, 0, Math.PI * 2); ctx.fill();
-      });
-    }
-    function tick() {
-      nodes.forEach((n) => {
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > width) n.vx *= -1;
-        if (n.y < 0 || n.y > height) n.vy *= -1;
-      });
-      // Now and then a packet leaves a node for one of its linked neighbours.
-      packets = packets.filter((p) => (p.t += 0.018) < 1);
-      if (nodes.length && packets.length < 5 && Math.random() < 0.04) {
-        const from = nodes[Math.floor(Math.random() * nodes.length)];
-        const to = nodes.find((n) => n !== from && Math.hypot(n.x - from.x, n.y - from.y) < LINK);
-        if (to) packets.push({ from, to, t: 0 });
-      }
-      draw();
-      frame = requestAnimationFrame(tick);
-    }
-    function refresh() {
-      cancelAnimationFrame(frame);
-      if (visible && !document.hidden) frame = requestAnimationFrame(tick);
-    }
-
-    readColor();
-    new ResizeObserver(resize).observe(canvas);
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(canvas);
-    new MutationObserver(() => { readColor(); draw(); }).observe(root, { attributeFilter: ['data-theme'] });
-    document.addEventListener('visibilitychange', refresh);
-    if (mouse) {
-      const hero = $('#hero');
-      hero.addEventListener('pointermove', (e) => {
-        const r = canvas.getBoundingClientRect();
-        pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
-      });
-      hero.addEventListener('pointerleave', () => { pointer.x = pointer.y = -999; });
-    }
+  /** Time in Egypt. Not a fixed UTC offset: Egypt is at UTC+2 in winter and UTC+3 in summer. */
+  function setupLocalTime() {
+    const now = el('span');
+    $('#localTime').append(now);
+    const clock = new Intl.DateTimeFormat(isArabic ? 'ar-EG' : 'en', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' });
+    (function show() {
+      now.textContent = TEXT.time(clock.format(new Date()));
+      setTimeout(show, 60000 - Date.now() % 60000 + 50);
+    })();
   }
 
   /* ---------- Moving strips ---------- */
@@ -631,6 +696,49 @@
     }, { threshold: 0.35 }).observe($('.sim__stage', sim));
   }
 
+  /* ---------- Log chart: point at a bar, or press an attack, to read it ---------- */
+  function setupCharts() {
+    $$('svg.chart').forEach((chart) => {
+      const bars = $$('rect', chart).map((node) => {
+        const title = $('title', node);
+        const text = title.textContent;
+        title.remove(); // the line under the chart says it, so no second box over the bar
+        return { node, text, x: node.x.baseVal.value + node.width.baseVal.value / 2 };
+      });
+      const names = [...new Set($$('.chart__alert', chart).map((node) => node.textContent))].sort();
+      const read = el('p', { class: 'chart__read' }, TEXT.chart);
+      const picks = el('div', { class: 'chart__picks', role: 'group', 'aria-label': TEXT.attacks });
+      const buttons = names.map((name) => el('button', { type: 'button', class: 'chart__pick', 'aria-pressed': 'false' }, name));
+      picks.append(...buttons);
+      chart.after(el('div', { class: 'chart__tools' }, read, picks));
+      chart.classList.add('chart--live');
+
+      let chosen = null; // { bar, name } of the pressed button; the mouse only looks
+      function show(bar, name) {
+        chart.classList.toggle('is-picking', !!bar);
+        bars.forEach((b) => b.node.classList.toggle('is-picked', b === bar));
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === name)));
+        read.textContent = bar ? bar.text : TEXT.chart;
+      }
+      const rest = () => (chosen ? show(chosen.bar, chosen.name) : show(null));
+      function look(e) {
+        read.setAttribute('aria-live', 'off');
+        const box = chart.getBoundingClientRect();
+        const x = (e.clientX - box.left) / box.width * chart.viewBox.baseVal.width;
+        show(bars.reduce((best, b) => (Math.abs(b.x - x) < Math.abs(best.x - x) ? b : best)), null);
+      }
+      chart.addEventListener('pointermove', look);
+      chart.addEventListener('pointerdown', (e) => { chosen = null; look(e); });
+      chart.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') rest(); });
+      buttons.forEach((button) => button.addEventListener('click', () => {
+        const name = button.textContent;
+        read.setAttribute('aria-live', 'polite');
+        chosen = chosen && chosen.name === name ? null : { name, bar: bars.find((b) => b.text.includes(`${name}: `)) };
+        rest();
+      }));
+    });
+  }
+
   /* ---------- Certificates: search, filters and "show all" ---------- */
   function setupCertificates() {
     const list = $('#certsList');
@@ -658,7 +766,7 @@
       });
       list.classList.toggle('is-short', browsing && !expanded);
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
-      count.textContent = browsing ? '' : TEXT.count(shown);
+      count.textContent = browsing ? '' : TEXT.count(shown, cards.length);
       empty.hidden = shown > 0;
       emptyText.textContent = TEXT.none(search.value.trim());
       more.parentElement.hidden = !browsing;
@@ -781,6 +889,20 @@
     });
   }
 
+  function setupCopyAddress() {
+    const button = $('#copyAddress');
+    const label = button.textContent;
+    let timer = 0;
+    button.hidden = false;
+    button.setAttribute('aria-live', 'polite');
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText('moqurtam@gmail.com'); button.textContent = TEXT.addressCopied; }
+      catch { button.textContent = TEXT.addressFailed; }
+      clearTimeout(timer);
+      timer = setTimeout(() => { button.textContent = label; }, 2500);
+    });
+  }
+
   /* ---------- Visitor counter: Vercel Web Analytics, no cookies ----------
      Vercel serves this file once Analytics is enabled for the project and the site is deployed again. */
   function setupVisitorCounter() {
@@ -788,10 +910,10 @@
   }
 
   /* ---------- Start: one failing feature must not stop the others ---------- */
-  const everywhere = [setupTheme, setupVisitorCounter];
+  const everywhere = [setupTheme, setupVisitorCounter, setupCharts];
   const homeOnly = [
-    setupMenu, setupContactForm, setupCertificates, setupCredentials, setupFirewall,
-    setupNetwork, setupStrips, setupBadge, setupReveal, setupCounters, setupScrollSpy, setupProgress
+    setupMenu, setupContactForm, setupCopyAddress, setupCertificates, setupCredentials, setupFirewall,
+    setupPerimeter, setupRole, setupLocalTime, setupStrips, setupReveal, setupCounters, setupScrollSpy, setupProgress
   ];
   [...everywhere, ...($('#hero') ? homeOnly : [])].forEach((setup) => {
     try { setup(); } catch (error) { console.error('[portfolio]', error); }

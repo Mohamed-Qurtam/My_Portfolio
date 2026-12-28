@@ -1,6 +1,6 @@
 # Design system
 
-Applies to version 5.1.0 of every page. Every token lives at the top of `index.css`.
+Applies to version 5.2.0 of every page. Every token lives at the top of `index.css`.
 
 **Idea:** verify, don't trust. A claim on the page links to the certificate, job or project behind it.
 
@@ -16,7 +16,7 @@ Applies to version 5.1.0 of every page. Every token lives at the top of `index.c
 | `--text-2` | `#b3c7bf` | `#40574f` | Body copy |
 | `--text-3` | `#8ea69d` | `#556b63` | Captions, dates |
 | `--accent` | `#52c492` | `#0a7049` | Links, primary button, "Allow" |
-| `--deny` | `#ff8f7a` | `#b3321c` | Only "Deny" and "Blocked" in the demo |
+| `--deny` | `#ff8f7a` | `#b3321c` | "Deny" and "Blocked" in the demo and the hero, "Critical" in the audit result |
 | `--line` | `#234039` | `#cbdad3` | Dividers |
 | `--control-line` | `#55706a` | `#78908a` | Button and field outlines |
 
@@ -42,7 +42,7 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 ## Layout
 
 - The root size is 16px up to a 1500px window, then grows (about 20px at 2560px). Use `rem`, not `px`, for anything that should grow with it.
-- Breakpoints are in `em`, so a larger text size in the browser moves to the narrower layout in time: 67.5em (firewall demo and skills), 60em (menu button; the same number is in `setupMenu`), 56.25em (single-column features), 45em (phone hero), 30em, 22.45em, 19.95em, and landscape under 500px tall. At a normal text size, 1em is 16px.
+- Breakpoints are in `em`, so a larger text size in the browser moves to the narrower layout in time: 67.5em (firewall demo and skills), 60em (menu button; the same number is in `setupMenu`), 56.25em (single-column features), 45em (phone hero, the portrait above the name), 30em, 22.45em, 19.95em, and landscape under 500px tall. At a normal text size, 1em is 16px.
 - A part that can stand in a narrow or a wide place (`.lab__figure`, `.figure`) asks for its own width with `@container`, not for the width of the screen.
 
 ## Components
@@ -50,16 +50,17 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 | Component | Class | Notes |
 |---|---|---|
 | Buttons | `.btn--primary`, `.btn--ghost` | 48px tall. One filled button per group. |
-| ID badge | `.badge` | Swings on load; drag it or tap it to swing it again. |
+| Portrait | `.guard` | The photo in a green disc, inside a ring of ports. `.guard` holds the shapes, `setupPerimeter` draws the ring and the packets on `#heroCanvas` behind them. The ring lets some packets through and stops the others. A click in the hero sends one from that place, "Send a test packet" does it from the keyboard. The figure is cut by the disc below and free above it, so the head stands out. |
+| Portrait files | `images/portrait-*` | 720 x 860 and 480 x 573, cut out, belt left out. The head starts 20px under the top edge; `.guard__figure` depends on these proportions. |
 | Firewall demo | `.sim` | Connections are in `CASES` (`index.js`), texts in `VERDICT`, rules in the HTML. `rule` is the rule that decides; 0 means DoS protection. |
 | Lab | `.lab` | Two projects side by side, each with a picture made from its own data: the log chart and the audit result. |
-| Log chart | `.chart` | Drawn by `scripts/build-pages.js` from `labs/fortigate-splunk-detections/samples/fortigate.log`. Never edit it in the HTML. |
+| Log chart | `.chart` | Drawn by `scripts/build-pages.js` from `labs/fortigate-splunk-detections/samples/fortigate.log`. Never edit it in the HTML. `setupCharts` adds the line that reads a bar out and the buttons D1 to D6. The names of the attacks come from the table on the project page. |
 | Topology | `.topo` | Boxes and lines in CSS, so it mirrors in Arabic and never needs scaling down. |
 | Page part | `.part` | A heading beside its text on project pages, the notes and the CV. The heading stays in view while a long part scrolls. |
 | Progress | `.nav__progress`, `.to-top`, `.timeline::after` | The line under the bar and the ring of the "Back to top" button show how much of the page is read. The lines beside the jobs grow down to 60% of the height of the screen. All three are set by `setupProgress`. Do not use CSS scroll timelines for them: Safari on the iPhone left the line under the bar near its start. |
 | Next project | `.next` | The last thing on a project page. Added by `scripts/build-pages.js`, in the order of `PAGES`. |
 | Footer links | `.footer__links` | The same places on every page. On a phone this is the way from one project page to the others. |
-| Contact form | `.ask` | Hidden until JS runs. It opens the visitor's own email app or WhatsApp and does not keep the message. Fields with only spaces count as empty. After "Open in email" a line gives the address, in case no app opened. |
+| Contact form | `.ask` | Hidden until JS runs. It opens the visitor's own email app or WhatsApp and does not keep the message. Fields with only spaces count as empty. After "Open in email" a line gives the address, in case no app opened. The address also stands beside the form, with a button that copies it. |
 | Lists | `.skill`, `.repo-card`, `.cert` | Rows with a line between them, not boxes. |
 | Proof link | `a[data-find]` | Opens the certificate list searched for that word. The number is checked by `npm test`. |
 | Moving strips | `[data-marquee]` | They move all the time, on every device (`setupStrips`). Every item has its own small animation and comes back at the end when it has left at the start. Do not animate the whole row instead: it is too large for the graphics memory of a phone, and badges go blank. A mouse over the strip, a finger on it or the keyboard focus holds it, and a finger can push it. `.moves` on `<html>` means motion is allowed; without it the items stand in a grid. |
@@ -75,8 +76,8 @@ The source is `content/pages/<name>.<en|ar>.html`: a comment with the title and 
 
 1. Buttons and stand-alone links are at least 44px tall.
 2. All content and links work without JavaScript.
-3. `prefers-reduced-motion` removes every animation; the canvas and strips stay still.
-4. Red means "denied" and nothing else.
+3. `prefers-reduced-motion` removes every animation; the ring and strips stay still, and a test packet is answered at once.
+4. Red means "denied" or "critical" and nothing else.
 5. Use logical properties (`inline-start`, not `left`) so the Arabic page mirrors by itself.
 6. No inline `style` attributes: the CSP blocks them.
 7. After changing CSS or JS, raise the `?v=` number in `index.html`, `ar.html` and `404.html`, then run `npm run build`. The other pages take the number from `index.html`.
