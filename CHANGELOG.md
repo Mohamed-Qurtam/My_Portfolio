@@ -11,7 +11,7 @@ All notable improvements, security hardening measures, architectural decouplings
 - **Fixed:** the strip stopped for good after a badge was opened and closed.
 - **Fixed:** half of the badges (the copies that close the loop) ignored taps and clicks.
 - Badge images are sharper on phone screens, and the full-size badge is shown when one is opened.
-- Less work while the page is on screen: no blur behind the bar on touch screens, the status dot no longer repaints the page, and the section bands are no longer thousands of pixels wide.
+- Less work while the page is on screen: no blur behind the bar on touch screens, and the section bands are no longer thousands of pixels wide.
 
 ### Every Screen Size
 - No sideways scrolling from 240 px up (before: English below 312 px, Arabic below 329 px).
@@ -21,11 +21,14 @@ All notable improvements, security hardening measures, architectural decouplings
 ### Shorter, More Exact Text
 - **Removed:** "Strengths", filler sentences in About, What I do, Experience and Education, vague skills ("SOC Metrics", "Backend Concepts", "Cloud Security Basics"), "CCNA" and "Data Center" from the technology strip, "PDF · 2023" on every note, and serial numbers under certificates.
 - **Corrected:** the Black Belt entries are issued by Cisco Black Belt Academy and Fast Track by Fortinet; the Nutanix badge no longer links to a Kaspersky verification page; "Certified" no longer claims an exam for every certificate; the Arabic page says eCIR is a preparation course.
+- **Removed from the hero:** the "Open to SOC and network security roles" line.
+- **CV:** eCIR moved from Certifications to Training as "eCIR prep course (52 hours)", which is what the certificate says. Nothing else in the CV changed.
 - **Added:** where I am based and that I work remotely.
 - **Arabic:** finished jobs are in the past tense, and the numbers use Arabic digits.
 - `content/site.json` (not published) held figures, a job and a project that are not on the site or in the CV. It now matches the site.
 
 ### Other Fixes
+- On phones the typing cursor stands after the job title, not at the edge of the screen.
 - The certificate window keeps its title, close button and actions in sight on small and sideways phones (they were cut off).
 - Moving through the badges with the keyboard always shows the whole badge.
 - The WhatsApp icon was drawn incorrectly.
