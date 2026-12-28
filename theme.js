@@ -8,10 +8,15 @@
   root.dataset.theme = theme;
   root.classList.add('js');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('moves');
-  var meta = document.createElement('meta');
-  meta.name = 'theme-color';
-  meta.content = theme === 'light' ? '#f5f9f7' : '#091512';
-  document.head.appendChild(meta);
+  function tell(name, content) {
+    var meta = document.createElement('meta');
+    meta.name = name;
+    meta.content = content;
+    document.head.appendChild(meta);
+  }
+  tell('theme-color', theme === 'light' ? '#f5f9f7' : '#091512');
+  // "only light" keeps the browser from darkening the light theme (Adaptive Dark Mode in Safari).
+  tell('color-scheme', theme === 'light' ? 'only light' : 'dark');
 
   // Reload: begin at the top, also when the address ends in a section. The Back button and
   // links to a section keep working as usual.

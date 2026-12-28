@@ -91,13 +91,15 @@
   /* ---------- Theme ---------- */
   function setupTheme() {
     const button = $('#navThemeToggle');
-    const meta = $('meta[name="theme-color"]');
+    const color = $('meta[name="theme-color"]');
+    const scheme = $('meta[name="color-scheme"]');
 
     function sync() {
       const light = root.dataset.theme === 'light';
       button.title = light ? TEXT.toDark : TEXT.toLight;
       button.setAttribute('aria-label', button.title);
-      if (meta) meta.content = light ? '#f5f9f7' : '#091512';
+      if (color) color.content = light ? '#f5f9f7' : '#091512';
+      if (scheme) scheme.content = light ? 'only light' : 'dark';
     }
     function flip() {
       root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -108,6 +110,11 @@
       if (!document.startViewTransition || still) { flip(); return; }
       // A second quick click skips the first animation, which rejects its promise.
       document.startViewTransition(flip).ready.catch(() => {});
+    });
+    // Back brings this page as it was left; the theme may have changed on another page since.
+    addEventListener('pageshow', (e) => {
+      const saved = store.get('qt-theme');
+      if (e.persisted && saved && saved !== root.dataset.theme) { root.dataset.theme = saved; sync(); }
     });
     sync();
   }

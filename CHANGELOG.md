@@ -17,6 +17,8 @@ All notable improvements, security hardening measures, architectural decouplings
 - Reloading a page starts it at the top. The Back button and links to a section keep their place.
 
 ### Fixed
+- Light mode turned grey in Safari 27.3, which darkens light pages by itself (Adaptive Dark Mode). The light theme now tells the browser to leave it alone.
+- After changing the mode on another page, Back could show the page before in the old mode.
 - The line under the bar stayed near its start in Safari on the iPhone.
 - Project pages, notes and CV between 481 and 1080 pixels wide: "Projects" and "Notes" lay one above the other across the bar.
 - The page behind an open certificate scrolled along on computers.

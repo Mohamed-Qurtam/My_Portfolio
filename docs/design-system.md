@@ -20,6 +20,8 @@ Applies to version 5.1.0 of every page. Every token lives at the top of `index.c
 | `--line` | `#234039` | `#cbdad3` | Dividers |
 | `--control-line` | `#55706a` | `#78908a` | Button and field outlines |
 
+The light theme says `color-scheme: only light`, in `index.css` and in a meta tag set by `theme.js` and `index.js`. Without `only`, Safari 27.3 and later (Adaptive Dark Mode) and Chrome on Android may darken it into a grey page with unreadable text.
+
 Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 
 | Text | on `--bg` | on `--surface` | on `--surface-2` |

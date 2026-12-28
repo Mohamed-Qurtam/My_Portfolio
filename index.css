@@ -45,7 +45,7 @@
 }
 
 [data-theme='light'] {
-  color-scheme: light;
+  color-scheme: only light; /* "only": Safari and Chrome must not darken it by themselves */
   --bg: #f5f9f7;
   --surface: #fff;
   --surface-2: #e9f1ed;
