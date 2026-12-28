@@ -1,6 +1,6 @@
 # Design system
 
-Applies to version 3.0.0 of `index.html`, `ar.html` and `404.html`. Every token lives at the top of `index.css`.
+Applies to version 3.1.0 of `index.html`, `ar.html` and `404.html`. Every token lives at the top of `index.css`.
 
 ## Colour
 
@@ -8,6 +8,7 @@ Applies to version 3.0.0 of `index.html`, `ar.html` and `404.html`. Every token 
 |---|---|---|---|
 | `--bg` | `#0e1012` | `#f7f9fc` | Page background |
 | `--surface` | `#161a1d` | `#ffffff` | Cards, dialog, badge |
+| `--band` | `#13181b` | `#eaf0f5` | Full-width band behind Projects and Contact |
 | `--surface-2` | `#1d2327` | `#edf2f6` | Tags, diagram panel |
 | `--text` | `#f0ede8` | `#1c2b3d` | Headings, lead text |
 | `--text-2` | `#b9c1ca` | `#46566a` | Body copy |
@@ -32,6 +33,11 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 - **IBM Plex Mono** only for dates, languages, the network diagram and short card labels.
 - **IBM Plex Sans Arabic** (400, 600) replaces both on the Arabic page; letter-spacing is 0 there because tracking breaks joined letters.
 - Smallest text is 12px. Paragraphs stop at about 66 characters.
+
+## Layout
+
+- The root size is 16px up to a 1500px window, then grows (about 20px at 2560px). Use `rem`, not `px`, for anything that should grow with it.
+- Breakpoints: 1080px (menu button), 900px (single-column features), 720px (phone hero), 480px, and landscape under 500px tall.
 
 ## Components
 

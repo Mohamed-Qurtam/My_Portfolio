@@ -4,6 +4,19 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [3.1.0] - 2026-12-28
+
+### Employer Name
+- The current employer now reads "CIS" on both pages, in the structured data and in the CV (PDF text edited in its own font; nothing else in the CV changed).
+
+### Bolder Look, Better Fit on Every Screen
+- **Phones:** the ID badge hangs beside the name, so the photo and the main buttons are on the first screen (the hero was 1,260 px tall at 360 px wide, now about 800). Certificate filters are one swipeable row.
+- **Phones held sideways:** the bar scrolls away and the portrait is cropped.
+- **Large monitors:** above 1,500 px the whole page scales with the screen instead of staying a narrow column.
+- **Look:** larger name and headings, a solid stats panel, icons for "What I do", a lead skill card, full-width bands behind Projects and Contact, a large contact headline, and technologies in their own column in Experience.
+- **Motion:** packets travel through the network behind the photo and through the project diagram, and the network reaches for the mouse. The pause button and the reduced-motion setting stop all of it.
+- The project diagram starts with the firewall selected instead of an empty box.
+
 ## [3.0.1] - 2026-12-26
 
 ### Credential Titles Match Their Certificates (English and Arabic)

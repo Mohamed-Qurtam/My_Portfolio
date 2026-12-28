@@ -175,18 +175,20 @@
     const ctx = canvas.getContext('2d');
     if (!ctx || still) return () => {};
     const LINK = 130;
-    let width = 0, height = 0, nodes = [], frame = 0, visible = true, color = '';
+    let width = 0, height = 0, nodes = [], frame = 0, visible = true, color = '', packets = [];
+    const pointer = { x: -999, y: -999 };
 
     function resize() {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       width = canvas.clientWidth; height = canvas.clientHeight;
       canvas.width = width * dpr; canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(44, Math.round((width * height) / 22000));
+      const count = Math.min(70, Math.round((width * height) / 18000));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width, y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35
       }));
+      packets = [];
       draw();
     }
     function readColor() { color = getComputedStyle(root).getPropertyValue('--accent').trim(); }
@@ -200,8 +202,17 @@
           ctx.globalAlpha = (1 - d / LINK) * 0.4;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
         }
+        const reach = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+        if (reach < 190) {
+          ctx.globalAlpha = (1 - reach / 190) * 0.8;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
+        }
         ctx.globalAlpha = 0.65;
         ctx.beginPath(); ctx.arc(a.x, a.y, 1.8, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      packets.forEach(({ from, to, t }) => {
+        ctx.beginPath(); ctx.arc(from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t, 2.6, 0, Math.PI * 2); ctx.fill();
       });
     }
     function tick() {
@@ -210,6 +221,13 @@
         if (n.x < 0 || n.x > width) n.vx *= -1;
         if (n.y < 0 || n.y > height) n.vy *= -1;
       });
+      // Now and then a packet leaves a node for one of its linked neighbours.
+      packets = packets.filter((p) => (p.t += 0.018) < 1);
+      if (nodes.length && packets.length < 5 && Math.random() < 0.04) {
+        const from = nodes[Math.floor(Math.random() * nodes.length)];
+        const to = nodes.find((n) => n !== from && Math.hypot(n.x - from.x, n.y - from.y) < LINK);
+        if (to) packets.push({ from, to, t: 0 });
+      }
       draw();
       frame = requestAnimationFrame(tick);
     }
@@ -223,6 +241,14 @@
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(canvas);
     new MutationObserver(() => { readColor(); draw(); }).observe(root, { attributeFilter: ['data-theme'] });
     document.addEventListener('visibilitychange', refresh);
+    if (mouse) {
+      const hero = $('#hero');
+      hero.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
+      });
+      hero.addEventListener('pointerleave', () => { pointer.x = pointer.y = -999; });
+    }
     return refresh;
   }
 
@@ -272,7 +298,7 @@
   /* ---------- Scroll effects ---------- */
   function setupReveal() {
     if (still) return;
-    const items = $$('.skill-card, .repo-card, .feature, .edu, .what__item, .glance, .knob')
+    const items = $$('.section__title, .timeline-item, .skill-card, .repo-card, .feature, .edu, .what__item, .glance, .knob')
       .filter((node) => node.getBoundingClientRect().top > innerHeight);
     const observer = new IntersectionObserver((entries) => {
       entries.filter((e) => e.isIntersecting || e.boundingClientRect.top < 0).forEach(({ target }) => {
@@ -329,12 +355,27 @@
       zones.forEach((z) => z.setAttribute('aria-pressed', String(z === zone)));
       [title.textContent, body.textContent] = ZONES[zone.dataset.zone];
     }
+    select($('.zone--firewall')); // start with the heart of the design, not an empty box
     zones.forEach((zone) => {
       zone.addEventListener('click', () => select(zone));
       if (mouse) zone.addEventListener('pointerenter', () => select(zone));
       zone.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(zone); }
       });
+    });
+  }
+
+  /** Glowing packets that travel along the diagram's connections. */
+  function setupPackets() {
+    if (still) return;
+    const flow = $('.flow');
+    $$('path', flow).forEach((path, i) => {
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('class', 'packet');
+      dot.setAttribute('r', '4');
+      dot.style.offsetPath = `path("${path.getAttribute('d')}")`;
+      dot.style.animationDelay = `${i * 0.45}s`;
+      flow.append(dot);
     });
   }
 
@@ -442,7 +483,7 @@
   /* ---------- Start: one failing feature must not stop the others ---------- */
   let refreshNetwork = () => {};
   [
-    setupTheme, setupMenu, setupCertificates, setupCredentials, setupTopology,
+    setupTheme, setupMenu, setupCertificates, setupCredentials, setupTopology, setupPackets,
     () => { refreshNetwork = setupNetwork(); },
     setupMarquees, () => setupMotionToggle(refreshNetwork),
     setupBadge, setupReveal, setupCounters, setupSpotlight, setupScrollSpy

@@ -73,7 +73,7 @@ All assets, fonts, icons, and scripts are 100% self-hosted, generating **zero th
 - [x] **Open Graph Meta:** `og:title`, `og:description`, `og:image` (1200x630 `images/og-card.jpg`), `og:url`, `og:type`, `og:site_name`, `og:locale`.
 - [x] **Twitter Card:** `summary_large_image` with verified secure image link.
 - [x] **JSON-LD Structured Data:**
-  - `Person` schema with `name`, `jobTitle`, `worksFor` (Co-brand Solution), `alumniOf` (Benha University), `knowsAbout`, and `sameAs` (LinkedIn and GitHub).
+  - `Person` schema with `name`, `jobTitle`, `worksFor` (CIS), `alumniOf` (Benha University), `knowsAbout`, and `sameAs` (LinkedIn and GitHub).
 - [x] **Crawler Directives:** `robots.txt` / meta `robots: index, follow` enabled for production pages; `noindex` applied to `404.html`.
 - [x] **Zero Tracking Leaks:** Zero analytics pixels, zero external cookies, zero third-party font calls.
 

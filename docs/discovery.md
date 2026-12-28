@@ -48,7 +48,7 @@ In accordance with **Non-Negotiable Rule #2**, content conflicts between the off
 | **Phone Number(s)** | **`+20 1015220163`** (Single number listed under header) | Primary: **`+20 102 422 7004`**<br>Alt: **`+20 101 522 0163`** | **Discrepancy:** The CV lists only the alternate number. Recommend using `+20 101 522 0163` as the single verified source of truth and offering click-to-reveal to prevent scraping. |
 | **"Tier 1 SOC Analyst" Claim** | Listed in Professional Summary ("Adaptive Network Security Engineer and Tier 1 SOC Analyst"), supported by certifications (`SOC Analyst Foundation – SIEM XPERT`, `eCIR`, `Cisco CyberOps`). | Stated in About lead paragraph. No explicit "SOC Analyst" entry in the work experience timeline. | **Truthfulness Check:** Candidate has verified SOC Analyst certifications and scholarship credentials, but no dedicated employer role titled "SOC Analyst". Recommend clarifying wording to *"Network & Security Engineer with Tier 1 SOC Operations Competency"*. |
 | **Graduation Date & Degree** | B.Sc. Communication & Electronics Engineering – Benha University (June 2024, Excellent with Honors) | Matches website exactly. | Confirmed aligned. |
-| **Current Employer** | Co-brand solution (Sep 2026 – now), Network & Security Engineer | Matches website. | Confirmed aligned. |
+| **Current Employer** | CIS (Sep 2026 – now), Network & Security Engineer | Matches website. | Confirmed aligned. |
 
 ---
 
