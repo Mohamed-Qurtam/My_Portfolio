@@ -11,7 +11,13 @@ All notable improvements, security hardening measures, architectural decouplings
 - Every item moves on its own, so a phone never holds one long picture in its graphics memory. That was why badges used to go blank there.
 - A mouse, a finger or the keyboard focus holds a strip, and a finger can push it. With "reduce motion" on the device, everything stands in a grid.
 
+### Progress and Reload
+- The "Back to top" button has a ring that fills with the page. The button now stays in view after the first half screen, before it only came when scrolling up.
+- The line beside the three teaching roles fills while scrolling, like the one beside the other jobs.
+- Reloading a page starts it at the top. The Back button and links to a section keep their place.
+
 ### Fixed
+- The line under the bar stayed near its start in Safari on the iPhone.
 - Project pages, notes and CV between 481 and 1080 pixels wide: "Projects" and "Notes" lay one above the other across the bar.
 - The page behind an open certificate scrolled along on computers.
 - The contact form accepted a name and a message made only of spaces, and said nothing when no email app opened.

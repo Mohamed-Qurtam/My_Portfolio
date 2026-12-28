@@ -54,6 +54,7 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 | Log chart | `.chart` | Drawn by `scripts/build-pages.js` from `labs/fortigate-splunk-detections/samples/fortigate.log`. Never edit it in the HTML. |
 | Topology | `.topo` | Boxes and lines in CSS, so it mirrors in Arabic and never needs scaling down. |
 | Page part | `.part` | A heading beside its text on project pages, the notes and the CV. The heading stays in view while a long part scrolls. |
+| Progress | `.nav__progress`, `.to-top`, `.timeline::after` | The line under the bar and the ring of the "Back to top" button show how much of the page is read. The lines beside the jobs grow down to 60% of the height of the screen. All three are set by `setupProgress`. Do not use CSS scroll timelines for them: Safari on the iPhone left the line under the bar near its start. |
 | Next project | `.next` | The last thing on a project page. Added by `scripts/build-pages.js`, in the order of `PAGES`. |
 | Footer links | `.footer__links` | The same places on every page. On a phone this is the way from one project page to the others. |
 | Contact form | `.ask` | Hidden until JS runs. It opens the visitor's own email app or WhatsApp and does not keep the message. Fields with only spaces count as empty. After "Open in email" a line gives the address, in case no app opened. |

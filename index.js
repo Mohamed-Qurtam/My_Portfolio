@@ -136,17 +136,25 @@
     matchMedia('(min-width: 60.01em)').addEventListener('change', () => setOpen(false));
   }
 
+  /** Runs `update` now, and once per frame while the page scrolls or changes its size. */
+  function onScroll(update) {
+    let queued = false;
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; update(); });
+    }
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    new ResizeObserver(queue).observe(document.body); // more roles or certificates opened
+    update();
+  }
+
   function setupScrollSpy() {
     const links = new Map($$('.nav__link').map((a) => [a.hash.slice(1), a]));
     const sections = [...links.keys()].map((id) => document.getElementById(id));
     const language = $('.nav__lang-btn');
-    const toTop = el('a', { class: 'to-top', href: '#top', 'aria-label': TEXT.top }, icon('M12 19V5M5 12l7-7 7 7'));
-    document.body.append(toTop);
-
-    let queued = false;
-    let last = scrollY;
-    function update() {
-      queued = false;
+    onScroll(() => {
       const line = innerHeight * 0.4;
       const atEnd = innerHeight + scrollY >= root.scrollHeight - 4;
       const current = atEnd ? sections.at(-1) : sections.findLast((s) => s.getBoundingClientRect().top <= line);
@@ -154,16 +162,38 @@
         if (current && current.id === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
       language.hash = current ? current.id : ''; // the other language opens at the same section
-      // Only while heading back up (or at the very end), so it never covers what is being read.
-      if (Math.abs(scrollY - last) > 6 || atEnd) {
-        toTop.classList.toggle('is-on', scrollY > innerHeight && (scrollY < last || atEnd));
-        last = scrollY;
-      }
-    }
-    addEventListener('scroll', () => {
-      if (!queued) { queued = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
+    });
+  }
+
+  /** How far the page is read: the line under the bar, the ring of the "Back to top" button,
+      and the lines beside the jobs. Not done with CSS scroll timelines: Safari on the iPhone
+      left the line under the bar standing near its start. */
+  function setupProgress() {
+    const line = $('.nav__progress');
+    const rails = $$('.timeline');
+    const ring = icon('');
+    ring.setAttribute('viewBox', '0 0 48 48');
+    ring.setAttribute('class', 'to-top__ring');
+    const [track, level] = ['track', 'level'].map((name) => {
+      const circle = document.createElementNS(ring.namespaceURI, 'circle');
+      for (const [k, v] of Object.entries({ class: `to-top__${name}`, cx: 24, cy: 24, r: 22.5, pathLength: 100 })) circle.setAttribute(k, v);
+      return circle;
+    });
+    ring.replaceChildren(track, level);
+    const toTop = el('a', { class: 'to-top', href: '#top', 'aria-label': TEXT.top }, ring, icon('M12 19V5M5 12l7-7 7 7'));
+    document.body.append(toTop);
+
+    const part = (value) => Math.min(Math.max(value, 0), 1) || 0;
+    onScroll(() => {
+      const end = root.scrollHeight - innerHeight;
+      const read = scrollY >= end - 4 ? 1 : part(scrollY / end);
+      line.style.transform = `scaleX(${read.toFixed(4)})`;
+      level.style.strokeDashoffset = (100 - read * 100).toFixed(2);
+      toTop.classList.toggle('is-on', scrollY > innerHeight / 2);
+      const reading = innerHeight * 0.6; // the lines beside the jobs grow down to this height of the screen
+      const boxes = rails.map((rail) => rail.getBoundingClientRect());
+      rails.forEach((rail, i) => rail.style.setProperty('--read', part((reading - boxes[i].top) / boxes[i].height).toFixed(4)));
+    });
   }
 
   /* ---------- Hero ---------- */
@@ -754,7 +784,7 @@
   const everywhere = [setupTheme, setupVisitorCounter];
   const homeOnly = [
     setupMenu, setupContactForm, setupCertificates, setupCredentials, setupFirewall,
-    setupNetwork, setupStrips, setupBadge, setupReveal, setupCounters, setupScrollSpy
+    setupNetwork, setupStrips, setupBadge, setupReveal, setupCounters, setupScrollSpy, setupProgress
   ];
   [...everywhere, ...($('#hero') ? homeOnly : [])].forEach((setup) => {
     try { setup(); } catch (error) { console.error('[portfolio]', error); }
