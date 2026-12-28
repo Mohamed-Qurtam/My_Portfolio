@@ -1,6 +1,6 @@
 # Design system
 
-Applies to version 5.0.0 of every page. Every token lives at the top of `index.css`.
+Applies to version 5.1.0 of every page. Every token lives at the top of `index.css`.
 
 **Idea:** verify, don't trust. A claim on the page links to the certificate, job or project behind it.
 
@@ -40,7 +40,8 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 ## Layout
 
 - The root size is 16px up to a 1500px window, then grows (about 20px at 2560px). Use `rem`, not `px`, for anything that should grow with it.
-- Breakpoints: 1080px (menu button), 900px (single-column features), 720px (phone hero), 480px, and landscape under 500px tall.
+- Breakpoints are in `em`, so a larger text size in the browser moves to the narrower layout in time: 67.5em (firewall demo and skills), 60em (menu button; the same number is in `setupMenu`), 56.25em (single-column features), 45em (phone hero), 30em, 22.45em, 19.95em, and landscape under 500px tall. At a normal text size, 1em is 16px.
+- A part that can stand in a narrow or a wide place (`.lab__figure`, `.figure`) asks for its own width with `@container`, not for the width of the screen.
 
 ## Components
 
@@ -52,11 +53,13 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 | Lab | `.lab` | Two projects side by side, each with a picture made from its own data: the log chart and the audit result. |
 | Log chart | `.chart` | Drawn by `scripts/build-pages.js` from `labs/fortigate-splunk-detections/samples/fortigate.log`. Never edit it in the HTML. |
 | Topology | `.topo` | Boxes and lines in CSS, so it mirrors in Arabic and never needs scaling down. |
-| Page part | `.part` | A heading beside its text on project pages, the notes and the CV. |
-| Contact form | `.ask` | Hidden until JS runs. It opens the visitor's own email app or WhatsApp and does not keep the message. |
+| Page part | `.part` | A heading beside its text on project pages, the notes and the CV. The heading stays in view while a long part scrolls. |
+| Next project | `.next` | The last thing on a project page. Added by `scripts/build-pages.js`, in the order of `PAGES`. |
+| Footer links | `.footer__links` | The same places on every page. On a phone this is the way from one project page to the others. |
+| Contact form | `.ask` | Hidden until JS runs. It opens the visitor's own email app or WhatsApp and does not keep the message. Fields with only spaces count as empty. After "Open in email" a line gives the address, in case no app opened. |
 | Lists | `.skill`, `.repo-card`, `.cert` | Rows with a line between them, not boxes. |
 | Proof link | `a[data-find]` | Opens the certificate list searched for that word. The number is checked by `npm test`. |
-| Moving strips | `[data-marquee]` | Mouse: a sliding row (`.is-moving`). Touch or up to 900px: a row to swipe that moves on by one item when left alone (`.is-swipe`). Do not bring the sliding row back on phones: it is too large for their graphics memory, and badges go blank. The copy that closes the loop is made by JS and hidden from screen readers. The pause button stops all looping motion. |
+| Moving strips | `[data-marquee]` | They move all the time, on every device (`setupStrips`). Every item has its own small animation and comes back at the end when it has left at the start. Do not animate the whole row instead: it is too large for the graphics memory of a phone, and badges go blank. A mouse over the strip, a finger on it or the keyboard focus holds it, and a finger can push it. `.moves` on `<html>` means motion is allowed; without it the items stand in a grid. |
 | Credential | `.cert` | A plain link; JS opens it in the dialog. `data-category`, `data-featured`, `data-links`. |
 | Dialog | `.dlg` | Native `<dialog>`. Drive files are framed; issuer sites get an "open in new tab" card. |
 | Contact knobs | `.knob` | The notch turns on hover. |

@@ -4,6 +4,32 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.1.0] - 2026-12-28
+
+### Moving Strips
+- The technologies and the vendor badges move all the time, on phones too. The pause button is gone.
+- Every item moves on its own, so a phone never holds one long picture in its graphics memory. That was why badges used to go blank there.
+- A mouse, a finger or the keyboard focus holds a strip, and a finger can push it. With "reduce motion" on the device, everything stands in a grid.
+
+### Fixed
+- Project pages, notes and CV between 481 and 1080 pixels wide: "Projects" and "Notes" lay one above the other across the bar.
+- The page behind an open certificate scrolled along on computers.
+- The contact form accepted a name and a message made only of spaces, and said nothing when no email app opened.
+- On a phone, picking a connection in the firewall demo left the result below the screen.
+- Changing the language jumped back to the top of the page. It now stays at the same section.
+- With text at 200%, both pages were wider than a phone, and the Arabic name was cut off behind the photo.
+- Badge names were cut off when the badges stand still. The log chart had very large letters on tablets. Project pages had no link to other pages on phones. Five contact links had a different name for screen readers than on the screen.
+
+### Design
+- The technologies are a full-width band under the first screen.
+- The full menu is in the bar from 960 pixels, before from 1081, so it shows on a tablet held sideways.
+- The two labs stand side by side on tablets, and the whole card opens the project.
+- Project pages end with a link to the next one. The table of detections is a list on phones, and code that is wider than the screen has a shade at its edge.
+- The five contact buttons fit in one row on phones. Every page has the same footer links.
+- Breakpoints follow the text size of the browser.
+
+---
+
 ## [5.0.1] - 2026-12-28
 
 - **FortiGate to Splunk detections:** the six searches were run in Splunk Enterprise 10.9.0. They raised the same six alerts as the Python tests on the sample log, and none on three normal days. The project page and the lab README say so.

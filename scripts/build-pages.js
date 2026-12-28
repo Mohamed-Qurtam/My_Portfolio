@@ -27,6 +27,7 @@ const WORDS = {
   ar: { name: 'محمد قرطام', site: 'محمد قرطام — Portfolio', locale: 'ar_EG', image: 'og-card-ar-v2.jpg', skip: 'تخطَّ إلى المحتوى', home: 'MQurtam، الصفحة الرئيسية', menu: 'الصفحات', projects: 'المشاريع', notes: 'ملاحظات تقنية', cv: 'السيرة', other: 'English', otherShort: 'EN', theme: 'تبديل الوضع الفاتح والداكن', back: 'كل المشاريع', backHome: 'الرئيسية', contact: 'تواصل معي', foot: '&copy; ٢٠٢٦ محمد قرطام · مهندس شبكات وأمن سيبراني', chart: 'عدد أحداث السجل كل ٣٠ دقيقة يوم ٢٠ ديسمبر ٢٠٢٦. الهجمات الستة مُعلّمة من D1 إلى D6.', events: 'حدثًا' }
 };
 
+const NEXT = { en: 'Next project', ar: 'المشروع التالي' };
 const EXT = '<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg>';
 const digits = (value, lang) => (lang === 'ar' ? String(value).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(value));
 
@@ -52,17 +53,31 @@ function chart(lang, wide) {
     const row = marked.has(i - 1) ? marked.get(i - 1).length : 0;
     const base = marked.has(i - 1) ? above(i - 1) : above(i);
     const x = (marked.has(i - 1) ? i - 1 : i) * step + step / 2;
-    return names.map((name, k) => `<text class="chart__alert" x="${f(x)}" y="${f(base - (row + k) * 12)}" text-anchor="middle">${name}</text>`);
+    return names.map((name, k) => `<text class="chart__alert" x="${f(x)}" y="${f(base - (row + k) * 13)}" text-anchor="middle">${name}</text>`);
   });
   const scale = `<path d="M0 ${f(y(50))}H${width}" /><text x="0" y="${f(y(50) - 3)}">${digits(50, lang)}</text>`;
   const ticks = [0, 6, 12, 18, 24].map((h) => `<text x="${h * 2 * step}" y="138" text-anchor="${h === 0 ? 'start' : h === 24 ? 'end' : 'middle'}">${digits(`${String(h).padStart(2, '0')}:00`, lang)}</text>`);
   return `<svg class="chart${wide ? ' chart--wide' : ''}" viewBox="0 0 ${width} 142" role="img" aria-label="${WORDS[lang].chart}">${scale}<path d="M0 ${floor}.5H${width}" />${bars.join('')}${labels.join('')}${ticks.join('')}</svg>`;
 }
 
+/** A page source: the comment at its top (title, description) and the body under it. */
+function source(slug, lang) {
+  const [, head, body] = read(`content/pages/${slug.replace('projects/', '')}.${lang}.html`).match(/^<!--\n([\s\S]*?)\n-->\n([\s\S]*)$/);
+  return { meta: Object.fromEntries(head.split('\n').map((line) => line.split(/:\s(.*)/).slice(0, 2))), body };
+}
+
+/** Each project page ends with a link to the one after it. */
+function next(slug, lang) {
+  const projects = PAGES.filter((page) => page.nav === 'projects');
+  const { slug: to } = projects[(projects.findIndex((page) => page.slug === slug) + 1) % projects.length];
+  const { meta } = source(to, lang);
+  return `
+    <p class="next"><a href="${lang === 'ar' ? '/ar' : ''}/${to}"><span>${NEXT[lang]}</span><strong>${(meta.heading || meta.title).replace(/&/g, '&amp;')}</strong><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></p>`;
+}
+
 function render({ slug, nav, only }, lang) {
   const t = WORDS[lang];
-  const [, head, body] = read(`content/pages/${slug.replace('projects/', '')}.${lang}.html`).match(/^<!--\n([\s\S]*?)\n-->\n([\s\S]*)$/);
-  const meta = Object.fromEntries(head.split('\n').map((line) => line.split(/:\s(.*)/).slice(0, 2)));
+  const { meta, body } = source(slug, lang);
   const url = { en: `/${slug}`, ar: only ? '/ar' : `/ar/${slug}` };
   const self = SITE + url[lang];
   const home = lang === 'ar' ? '/ar' : '/';
@@ -136,13 +151,18 @@ function render({ slug, nav, only }, lang) {
   <main id="main" class="page page--${slug.split('/').pop()} container">
     <p class="page__back"><a href="${nav === 'projects' ? `${home}#projects` : home}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>${nav === 'projects' ? t.back : t.backHome}</a></p>
     <h1 class="page__title">${html(meta.heading || meta.title)}</h1>
-${body.trimEnd().replace(/\{\{chart\}\}/g, () => chart(lang, true)).replace(/\{\{ext\}\}/g, EXT)}
+${body.trimEnd().replace(/\{\{chart\}\}/g, () => chart(lang, true)).replace(/\{\{ext\}\}/g, EXT)}${nav === 'projects' ? next(slug, lang) : ''}
   </main>
 
   <footer class="footer">
     <div class="container">
       <div class="footer__inner">
-        <p class="footer__contact"><a href="${home}#contact">${t.contact}</a></p>
+        <ul class="footer__links" role="list">
+          <li><a href="${home}#projects">${t.projects}</a></li>
+          <li><a href="${lang === 'ar' ? '/ar/notes' : '/notes'}">${t.notes}</a></li>
+          <li><a href="/cv"${lang === 'ar' ? ' hreflang="en"' : ''}>${t.cv}</a></li>
+          <li><a href="${home}#contact">${t.contact}</a></li>
+        </ul>
         <p class="footer__copy">${t.foot}</p>
       </div>
     </div>

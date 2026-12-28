@@ -23,15 +23,15 @@ description: Splunk searches for a port scan, a DMZ probe, a guessed admin passw
       <h2>Detections</h2>
       <div>
         <div class="scroll" role="region" aria-label="Detections" tabindex="0">
-          <table>
-            <thead><tr><th>ID</th><th>Finds</th><th>Limit</th><th>MITRE ATT&amp;CK</th></tr></thead>
-            <tbody>
-              <tr><td>D1</td><td>Port scan from the internet</td><td>15 ports in 5 minutes</td><td>T1595 Active Scanning</td></tr>
-              <tr><td>D2</td><td>DMZ server probes the office network</td><td>3 targets in 10 minutes</td><td>T1046 Network Service Discovery</td></tr>
-              <tr><td>D3</td><td>Admin password guessed</td><td>5 failures, then a login, in 15 minutes</td><td>T1110 Brute Force</td></tr>
-              <tr><td>D4</td><td>Large upload to one outside address</td><td>500 MB in an hour</td><td>T1048 Exfiltration Over Alternative Protocol</td></tr>
-              <tr><td>D5</td><td>Firewall policy changed</td><td>Every change; high if it opens “all”</td><td>T1686.002 Network Device Firewall</td></tr>
-              <tr><td>D6</td><td>Beacon to one outside address</td><td>12 connections, 10% jitter</td><td>T1071 Application Layer Protocol</td></tr>
+          <table role="table">
+            <thead role="rowgroup"><tr role="row"><th role="columnheader">ID</th><th role="columnheader">Finds</th><th role="columnheader">Limit</th><th role="columnheader">MITRE ATT&amp;CK</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><td role="cell">D1</td><td role="cell">Port scan from the internet</td><td role="cell">15 ports in 5 minutes</td><td role="cell">T1595 Active Scanning</td></tr>
+              <tr role="row"><td role="cell">D2</td><td role="cell">DMZ server probes the office network</td><td role="cell">3 targets in 10 minutes</td><td role="cell">T1046 Network Service Discovery</td></tr>
+              <tr role="row"><td role="cell">D3</td><td role="cell">Admin password guessed</td><td role="cell">5 failures, then a login, in 15 minutes</td><td role="cell">T1110 Brute Force</td></tr>
+              <tr role="row"><td role="cell">D4</td><td role="cell">Large upload to one outside address</td><td role="cell">500 MB in an hour</td><td role="cell">T1048 Exfiltration Over Alternative Protocol</td></tr>
+              <tr role="row"><td role="cell">D5</td><td role="cell">Firewall policy changed</td><td role="cell">Every change; high if it opens “all”</td><td role="cell">T1686.002 Network Device Firewall</td></tr>
+              <tr role="row"><td role="cell">D6</td><td role="cell">Beacon to one outside address</td><td role="cell">12 connections, 10% jitter</td><td role="cell">T1071 Application Layer Protocol</td></tr>
             </tbody>
           </table>
         </div>

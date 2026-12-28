@@ -13,7 +13,7 @@
   const TEXT = isArabic ? {
     toLight: 'التبديل إلى الوضع الفاتح', toDark: 'التبديل إلى الوضع الداكن',
     openMenu: 'فتح القائمة', closeMenu: 'إغلاق القائمة', top: 'العودة للأعلى',
-    pause: 'إيقاف الحركة', play: 'تشغيل الحركة', featured: 'عرض الست المميزة فقط',
+    featured: 'عرض الست المميزة فقط',
     close: 'إغلاق', open: 'فتح في تبويب جديد', copy: 'نسخ الرابط', copied: 'تم نسخ الرابط',
     copyFailed: 'تعذّر النسخ. افتح الرابط وانسخه من شريط العنوان.',
     loading: 'جارٍ تحميل المستند. إن لم يظهر، افتحه في تبويب جديد.',
@@ -22,11 +22,12 @@
     none: (q) => `لا يوجد اعتماد يطابق «${q}». `, clear: 'امسح البحث',
     links: { 'Verify Credential': 'التحقق من الشهادة', 'Certificate on Drive': 'الشهادة على Drive', 'Certificate 1': 'الشهادة ١', 'Certificate 2': 'الشهادة ٢', 'Check at Fortinet': 'التحقق لدى Fortinet', 'Check at Credly': 'التحقق على Credly' },
     number: 'افتح صفحة التحقق لدى Fortinet، واكتب رقم التحقق المطبوع على الشهادة.',
-    from: (name) => `رسالة من ${name}`
+    from: (name) => `رسالة من ${name}`,
+    noApp: 'إن لم يُفتح تطبيق البريد، أرسل رسالتك إلى moqurtam@gmail.com.'
   } : {
     toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
     openMenu: 'Open menu', closeMenu: 'Close menu', top: 'Back to top',
-    pause: 'Pause motion', play: 'Play motion', featured: 'Show featured six only',
+    featured: 'Show featured six only',
     close: 'Close', open: 'Open in new tab', copy: 'Copy link', copied: 'Link copied',
     copyFailed: 'Could not copy. Open the link and copy it from the address bar.',
     loading: 'Loading the document. If it does not appear, open it in a new tab.',
@@ -34,7 +35,8 @@
     count: (n) => `${n} of 35`, none: (q) => `No credential matches “${q}”. `, clear: 'Clear the search',
     links: {},
     number: 'Open Fortinet’s verification page and enter the validation number printed on the certificate.',
-    from: (name) => `Message from ${name}`
+    from: (name) => `Message from ${name}`,
+    noApp: 'If your email app did not open, send your message to moqurtam@gmail.com.'
   };
 
   /** Connections for the firewall demo. `rule` is the rule that decides; 0 means DoS protection drops it first. */
@@ -131,12 +133,13 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); }
     });
-    matchMedia('(min-width: 1081px)').addEventListener('change', () => setOpen(false));
+    matchMedia('(min-width: 60.01em)').addEventListener('change', () => setOpen(false));
   }
 
   function setupScrollSpy() {
     const links = new Map($$('.nav__link').map((a) => [a.hash.slice(1), a]));
     const sections = [...links.keys()].map((id) => document.getElementById(id));
+    const language = $('.nav__lang-btn');
     const toTop = el('a', { class: 'to-top', href: '#top', 'aria-label': TEXT.top }, icon('M12 19V5M5 12l7-7 7 7'));
     document.body.append(toTop);
 
@@ -150,6 +153,7 @@
       links.forEach((a, id) => {
         if (current && current.id === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
+      language.hash = current ? current.id : ''; // the other language opens at the same section
       // Only while heading back up (or at the very end), so it never covers what is being read.
       if (Math.abs(scrollY - last) > 6 || atEnd) {
         toTop.classList.toggle('is-on', scrollY > innerHeight && (scrollY < last || atEnd));
@@ -214,11 +218,11 @@
     badge.addEventListener('pointercancel', release);
   }
 
-  /** Slow node-and-link network behind the badge. Returns a function that re-checks whether to run. */
+  /** Slow node-and-link network behind the badge. */
   function setupNetwork() {
     const canvas = $('#heroCanvas');
     const ctx = canvas.getContext('2d');
-    if (!ctx || still) return () => {};
+    if (!ctx || still) return;
     const LINK = 130;
     let width = 0, height = 0, nodes = [], frame = 0, visible = true, color = '', packets = [];
     const pointer = { x: -999, y: -999 };
@@ -278,7 +282,7 @@
     }
     function refresh() {
       cancelAnimationFrame(frame);
-      if (visible && !document.hidden && !root.classList.contains('motion-off')) frame = requestAnimationFrame(tick);
+      if (visible && !document.hidden) frame = requestAnimationFrame(tick);
     }
 
     readColor();
@@ -294,100 +298,141 @@
       });
       hero.addEventListener('pointerleave', () => { pointer.x = pointer.y = -999; });
     }
-    return refresh;
   }
 
-  /* ---------- Moving strips and the pause button ---------- */
-  /* Mouse: one long row slides past (CSS animation) and stops under the pointer.
-     Touch or narrow screens: a row you can swipe, which moves on by one item when left
-     alone. A phone cannot keep the long sliding row in graphics memory, so parts of it
-     went blank; a scrolling row only draws what is on screen. */
-  function setupMarquees() {
-    if (still) return;
-    const swipe = matchMedia('(any-pointer: coarse), (max-width: 900px)');
-    $$('[data-marquee]').forEach((marquee) => {
-      const group = marquee.firstElementChild;
-      const track = el('div', { class: 'marquee__track' });
-      const copy = group.cloneNode(true);
-      marquee.append(track);
-      track.append(group, copy);
+  /* ---------- Moving strips ---------- */
+  /* The strips never stop by themselves, on any device. Every item travels on its own, and
+     comes back at the end when it has left at the start. One long sliding row would be too
+     large for the graphics memory of a phone, which then shows blank badges.
+     A mouse over the strip, a finger on it or the keyboard focus holds it; a finger can also
+     push it. With reduced motion the items stand in a grid instead. */
+  function setupStrips() {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const SPEED = 2.4; // rem per second
+    const wrap = (value, size) => ((value % size) + size) % size;
 
-      // The copy closes the loop. It can be tapped, but keyboards and screen readers skip it.
-      copy.setAttribute('aria-hidden', 'true');
-      $$('a', copy).forEach((a) => { a.tabIndex = -1; });
-      copy.addEventListener('mousedown', (e) => e.preventDefault()); // a click must not move focus into hidden content
+    $$('[data-marquee]').forEach((strip) => {
+      const items = [...strip.firstElementChild.children];
+      const forward = getComputedStyle(strip).direction === 'rtl' ? -1 : 1;
+      let moves = [], widths = [], starts = [], known = '';
+      let loop = 0, first = 0, pace = 0; // px, px, px per ms
+      let visible = false, hovered = false, focused = false, grab = null, glide = 0, dropped = -1000, pressed = false;
 
-      function setMode() {
-        marquee.scrollLeft = 0;
-        marquee.classList.toggle('is-moving', !swipe.matches);
-        marquee.classList.toggle('is-swipe', swipe.matches);
+      /** How far the strip has moved, from 0 to one loop. */
+      const travelled = () => (moves.length ? wrap(moves[0].currentTime * pace - starts[0], loop) : 0);
+      function seek(distance) {
+        moves.forEach((move, i) => { move.currentTime = wrap(starts[i] + distance, loop) / pace; });
       }
-      swipe.addEventListener('change', setMode);
-      setMode();
+      function update() {
+        const run = visible && !hovered && !focused && !grab && !glide;
+        moves.forEach((move) => { if (run) move.play(); else move.pause(); });
+      }
 
+      /** Measures the items and gives each one its path. Runs again when a size changes. */
+      function layout() {
+        root.classList.toggle('moves', !calm.matches);
+        strip.classList.toggle('is-moving', !calm.matches);
+        widths = items.map((item) => item.getBoundingClientRect().width);
+        const state = [calm.matches, strip.clientWidth, ...widths].join();
+        if (state === known) return;
+        known = state;
+        const done = loop ? travelled() / loop : 0;
+        moves.forEach((move) => move.cancel());
+        moves = [];
+        if (calm.matches) return;
+
+        const widest = Math.max(...widths);
+        const total = widths.reduce((sum, width) => sum + width, 0);
+        loop = Math.max(total, strip.clientWidth + widest); // on a very wide screen the items stand further apart
+        first = loop - widest;
+        pace = SPEED * parseFloat(getComputedStyle(root).fontSize) / 1000;
+        let place = 0;
+        starts = widths.map((width) => {
+          const start = first - place;
+          place += width + (loop - total) / items.length;
+          return start;
+        });
+        moves = items.map((item) => item.animate(
+          { transform: [`translateX(${forward * first}px)`, `translateX(${-forward * widest}px)`] },
+          { duration: loop / pace, iterations: Infinity }));
+        seek(done * loop);
+        update();
+      }
+
+      layout();
+      calm.addEventListener('change', layout);
+      const sizes = new ResizeObserver(layout);
+      [strip, ...items].forEach((node) => sizes.observe(node));
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }, { rootMargin: '100px' }).observe(strip);
       // Fetch every image before the strip is reached, so none arrives late.
       new IntersectionObserver(([entry], observer) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        $$('img', marquee).forEach((img) => { img.loading = 'eager'; });
-      }, { rootMargin: '1500px' }).observe(marquee);
+        $$('img', strip).forEach((img) => { img.loading = 'eager'; });
+      }, { rootMargin: '1500px' }).observe(strip);
 
-      let visible = false, touched = false, timer = 0;
-      const items = [...group.children, ...copy.children];
-      const rtl = getComputedStyle(marquee).direction === 'rtl';
-      /** Distance from the start edge of the strip to the start edge of an item. */
-      const offset = (item) => {
-        const a = item.getBoundingClientRect(), b = marquee.getBoundingClientRect();
-        return (rtl ? b.right - a.right : a.left - b.left) - parseFloat(getComputedStyle(marquee).paddingInlineStart);
-      };
-      const busy = () => !visible || touched || document.hidden || !swipe.matches
-        || root.classList.contains('motion-off') || root.classList.contains('menu-open')
-        || (mouse && marquee.matches(':hover')) || marquee.querySelector(':focus-visible');
-      function step() {
-        rest();
-        if (busy()) return;
-        const loop = offset(copy) - offset(group);
-        if (Math.abs(marquee.scrollLeft) >= loop - 1) { // showing the copy: the same view exists one loop back
-          marquee.scrollLeft += rtl ? loop : -loop;
-          return;
+      // Mouse: stop under the pointer, so a badge can be read and clicked. A tap must not count as hover.
+      strip.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovered = true; update(); } });
+      strip.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovered = false; update(); } });
+
+      // Keyboard: stop, and bring the focused badge to the middle. A badge opened by mouse or
+      // finger gets the focus back when its window closes; that must not stop the strip.
+      document.addEventListener('keydown', (e) => { if (e.key === 'Tab') pressed = false; });
+      strip.addEventListener('focusin', (e) => {
+        if (!moves.length || pressed || !e.target.matches(':focus-visible')) return;
+        const i = items.findIndex((item) => item.contains(e.target));
+        focused = true;
+        update();
+        seek(first - starts[i] - (strip.clientWidth - widths[i]) / 2);
+      });
+      strip.addEventListener('focusout', (e) => {
+        if (!strip.contains(e.relatedTarget)) { focused = false; update(); }
+      });
+
+      // Finger: hold it, push it, let it go. Up and down still scrolls the page (touch-action).
+      strip.addEventListener('pointerdown', (e) => {
+        pressed = true;
+        if (e.pointerType === 'mouse' || !moves.length) return;
+        cancelAnimationFrame(glide);
+        glide = 0;
+        grab = { x: e.clientX, from: travelled(), last: e.clientX, at: e.timeStamp, speed: 0, moved: false };
+        update();
+      });
+      strip.addEventListener('pointermove', (e) => {
+        if (!grab) return;
+        const pushed = (grab.x - e.clientX) * forward;
+        if (Math.abs(pushed) > 8) grab.moved = true;
+        if (!grab.moved) return;
+        grab.speed = (grab.last - e.clientX) * forward / Math.max(e.timeStamp - grab.at, 1);
+        grab.last = e.clientX;
+        grab.at = e.timeStamp;
+        seek(grab.from + pushed);
+      });
+      function release(e) {
+        if (!grab) return;
+        let speed = e.timeStamp - grab.at > 80 ? pace : Math.max(-3, Math.min(3, grab.speed));
+        if (grab.moved) dropped = e.timeStamp;
+        const pushed = grab.moved;
+        grab = null;
+        if (pushed) {
+          let before = performance.now();
+          glide = requestAnimationFrame(function step(now) { // slows down to the usual pace
+            const ms = Math.max(now - before, 0);
+            before = now;
+            speed += (pace - speed) * (1 - Math.exp(-ms / 320));
+            seek(travelled() + speed * ms);
+            glide = Math.abs(speed - pace) > 0.01 ? requestAnimationFrame(step) : 0;
+            if (!glide) update();
+          });
         }
-        const next = items.find((item) => offset(item) > 4);
-        if (next) marquee.scrollBy({ left: offset(next) * (rtl ? -1 : 1), behavior: 'smooth' });
+        update();
       }
-      function rest() { clearTimeout(timer); if (visible) timer = setTimeout(step, 2200); }
-
-      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; rest(); }).observe(marquee);
-      marquee.addEventListener('scroll', rest, { passive: true }); // count from when the strip stops
-      marquee.addEventListener('touchstart', () => { touched = true; }, { passive: true });
-      ['touchend', 'touchcancel'].forEach((type) => marquee.addEventListener(type, () => { touched = false; rest(); }, { passive: true }));
-      // Tabbing to a badge brings it to the middle of the sliding row; undo that when focus leaves.
-      marquee.addEventListener('focusin', (e) => {
-        if (!swipe.matches && e.target.matches(':focus-visible')) e.target.scrollIntoView({ block: 'nearest', inline: 'center' });
-      });
-      marquee.addEventListener('focusout', (e) => {
-        if (!swipe.matches && !marquee.contains(e.relatedTarget)) marquee.scrollLeft = 0;
-      });
+      ['pointerup', 'pointercancel'].forEach((type) => strip.addEventListener(type, release));
+      // The end of a push is not a tap on the badge under the finger.
+      strip.addEventListener('click', (e) => {
+        if (e.detail && e.timeStamp - dropped < 400) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
     });
-  }
-
-  function setupMotionToggle(refreshNetwork) {
-    const button = $('#motionToggle');
-    if (still) return;
-    function apply(off) {
-      root.classList.toggle('motion-off', off);
-      const label = off ? TEXT.play : TEXT.pause;
-      button.setAttribute('aria-label', label);
-      button.title = label;
-      refreshNetwork();
-    }
-    button.removeAttribute('aria-pressed');
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const off = !root.classList.contains('motion-off');
-      store.set('qt-motion', off ? 'off' : 'on');
-      apply(off);
-    });
-    apply(store.get('qt-motion') === 'off');
   }
 
   /* ---------- Scroll effects ---------- */
@@ -473,7 +518,7 @@
       const c = CASES[name];
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.case === name)));
       reset();
-      if (still || root.classList.contains('motion-off')) { finish(name); return; }
+      if (still) { finish(name); return; }
 
       const box = net.getBoundingClientRect();
       const fw = $('.net__fw', net).getBoundingClientRect();
@@ -539,6 +584,7 @@
     buttons.forEach((b) => b.addEventListener('click', () => {
       verdict.setAttribute('aria-live', 'polite'); // announce results the visitor asked for, not the first automatic one
       play(b.dataset.case);
+      $('.sim__stage', sim).scrollIntoView({ block: 'nearest' }); // on a phone the network is below the buttons
     }));
     if (still) { play('web'); return; }
     new IntersectionObserver(([entry], observer) => {
@@ -676,15 +722,24 @@
   /* ---------- Contact form: writes the message in the visitor's own email app or WhatsApp ---------- */
   function setupContactForm() {
     const form = $('#contactForm');
+    const after = el('p', { class: 'ask__note', role: 'status' });
+    form.append(after);
     form.hidden = false; // without JavaScript the links below it do the job
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = form.elements.name.value.trim();
       const message = form.elements.message.value.trim();
+      if (!name || !message) { // only spaces: empty the field, so the browser asks for it
+        if (!name) form.elements.name.value = '';
+        if (!message) form.elements.message.value = '';
+        form.reportValidity();
+        return;
+      }
       if (e.submitter && e.submitter.value === 'whatsapp') {
         window.open(`https://wa.me/201015220163?text=${encodeURIComponent(`${message}\n\n${name}`)}`, '_blank', 'noopener');
       } else {
         location.href = `mailto:moqurtam@gmail.com?subject=${encodeURIComponent(TEXT.from(name))}&body=${encodeURIComponent(`${message}\n\n${name}`)}`;
+        after.textContent = TEXT.noApp;
       }
     });
   }
@@ -696,13 +751,10 @@
   }
 
   /* ---------- Start: one failing feature must not stop the others ---------- */
-  let refreshNetwork = () => {};
   const everywhere = [setupTheme, setupVisitorCounter];
   const homeOnly = [
     setupMenu, setupContactForm, setupCertificates, setupCredentials, setupFirewall,
-    () => { refreshNetwork = setupNetwork(); },
-    setupMarquees, () => setupMotionToggle(refreshNetwork),
-    setupBadge, setupReveal, setupCounters, setupScrollSpy
+    setupNetwork, setupStrips, setupBadge, setupReveal, setupCounters, setupScrollSpy
   ];
   [...everywhere, ...($('#hero') ? homeOnly : [])].forEach((setup) => {
     try { setup(); } catch (error) { console.error('[portfolio]', error); }
