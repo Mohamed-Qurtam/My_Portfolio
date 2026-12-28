@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<!-- Built from content/pages by scripts/build-pages.js. Edit the source, not this file. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/theme.js?v=5.0.0"></script>
+  <link rel="preload" href="/fonts/ar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/index.css?v=5.0.0">
+  <link rel="stylesheet" href="/fonts/arabic.css?v=5.0.0">
+  <script src="/index.js?v=5.0.0" defer></script>
+  <title>أداة تدقيق سياسات FortiGate — محمد قرطام</title>
+  <meta name="description" content="أداة Python تقرأ نسخة إعدادات FortiGate وتكشف ١٢ خطأً شائعًا في سياسات الجدار الناري، منها قواعد لا يمكن أن تُستخدم أبدًا.">
+  <meta name="author" content="Mohamed Ahmed Qurtam">
+  <link rel="canonical" href="https://qurtamportfolio.vercel.app/ar/projects/firewall-policy-audit">
+  <link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/projects/firewall-policy-audit">
+  <link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/projects/firewall-policy-audit">
+  <link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/projects/firewall-policy-audit">
+  <meta property="og:title" content="أداة تدقيق سياسات FortiGate">
+  <meta property="og:description" content="أداة Python تقرأ نسخة إعدادات FortiGate وتكشف ١٢ خطأً شائعًا في سياسات الجدار الناري، منها قواعد لا يمكن أن تُستخدم أبدًا.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://qurtamportfolio.vercel.app/ar/projects/firewall-policy-audit">
+  <meta property="og:site_name" content="محمد قرطام — Portfolio">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-card-ar-v2.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"أداة تدقيق سياسات FortiGate","author":{"@id":"https://qurtamportfolio.vercel.app/#person","@type":"Person","name":"Mohamed Qurtam","url":"https://qurtamportfolio.vercel.app/"},"description":"أداة Python تقرأ نسخة إعدادات FortiGate وتكشف ١٢ خطأً شائعًا في سياسات الجدار الناري، منها قواعد لا يمكن أن تُستخدم أبدًا.","inLanguage":"ar","url":"https://qurtamportfolio.vercel.app/ar/projects/firewall-policy-audit"}</script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; frame-src 'self' https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">تخطَّ إلى المحتوى</a>
+  <svg class="sprite" aria-hidden="true"><symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol></svg>
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="/ar" class="nav__wordmark" dir="ltr" aria-label="MQurtam، الصفحة الرئيسية"><span>M</span>Qurtam</a>
+      <nav class="nav__pages" aria-label="الصفحات">
+        <ul class="nav__links" role="list">
+          <li><a class="nav__link" href="/ar#projects" aria-current="true">المشاريع</a></li>
+          <li><a class="nav__link" href="/ar/notes">ملاحظات تقنية</a></li>
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <a href="/cv" class="nav__cv" hreflang="en">السيرة</a>
+        <a href="/projects/firewall-policy-audit" class="nav__lang-btn" lang="en" hreflang="en" aria-label="EN, English"><span class="nav__lang-full">English</span><span class="nav__lang-short" aria-hidden="true">EN</span></a>
+        <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="تبديل الوضع الفاتح والداكن">
+          <svg class="nav__theme-icon nav__theme-icon--sun" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.220 4.220l1.420 1.420M18.360 18.360l1.420 1.420M1 12h2M21 12h2M4.220 19.780l1.420-1.420M18.360 5.640l1.420-1.420" /></svg>
+          <svg class="nav__theme-icon nav__theme-icon--moon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.790A9 9 0 1 1 11.210 3 7 7 0 0 0 21 12.790z" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page page--firewall-policy-audit container">
+    <p class="page__back"><a href="/ar#projects"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>كل المشاريع</a></p>
+    <h1 class="page__title">أداة تدقيق سياسات FortiGate</h1>
+    <p class="page__lead">أداة Python تقرأ نسخة احتياطية من إعدادات FortiGate وتسرد السياسات المفتوحة أكثر من اللازم، أو غير المسجّلة، أو التي لا تُستخدم أبدًا. تعمل على الملف فقط ولا تتصل بأي جدار ناري.</p>
+    <dl class="facts">
+      <div><dt>ما هو</dt><dd>أداة سطر أوامر</dd></div>
+      <div><dt>متى</dt><dd>ديسمبر ٢٠٢٦</dd></div>
+      <div><dt>الأدوات</dt><dd>Python دون حزم إضافية</dd></div>
+      <div><dt>الترخيص</dt><dd>MIT، مفتوح المصدر</dd></div>
+    </dl>
+    <figure class="figure">
+      <pre class="code" dir="ltr" tabindex="0"><code>$ python3 fgt_audit.py samples/branch-fw.conf
+12 findings (1 critical, 3 high, 6 medium, 2 low)
+
+CRITICAL FGT03  Remote access or database port open to the whole internet
+                policy 2 (vendor-support): RDP open from port1
+HIGH     FGT04  DMZ may start connections to the internal network
+                policy 3 (web-to-files): port3 to port2
+HIGH     FGT05  Management access enabled on an internet-facing interface
+                interface port1: https, ssh
+MEDIUM   FGT08  Policy can never match, an earlier one covers it
+                policy 5 (finance-bank-portal): policy 4 above it
+                already matches all of this traffic</code></pre>
+      <figcaption>جزء من النتيجة على إعدادات مُختلقة للتجربة.</figcaption>
+    </figure>
+    <section class="part">
+      <h2>المشكلة</h2>
+      <div>
+        <p>تكبر قوائم القواعد مع الوقت. مورّد يحتاج وصولًا لأسبوع، ونقل أنظمة يحتاج قاعدة واسعة لليلة، ثم لا يحذفها أحد. وقراءة مئات السياسات يدويًا بطيئة، والخطِر منها يشبه البقية.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الفحوص الاثنا عشر</h2>
+      <div>
+        <ul>
+          <li><strong>حرج:</strong> أي مصدر إلى أي وجهة بأي خدمة؛ وRDP أو SSH أو SMB أو قاعدة بيانات مفتوحة للإنترنت كله.</li>
+          <li><strong>عالٍ:</strong> السماح بكل الخدمات؛ واتصال DMZ بالشبكة الداخلية؛ والإدارة من واجهة مواجهة للإنترنت.</li>
+          <li><strong>متوسط:</strong> السماح بـ FTP أو Telnet أو TFTP؛ وحركة إنترنت دون ملفات حماية؛ وسياسات لا يمكن أن تُستخدم؛ وجلسات لا تُسجّل كاملة؛ وحركة ممنوعة لا تُسجّل.</li>
+          <li><strong>منخفض:</strong> سياسات معطّلة متروكة؛ وسياسات بلا اسم.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الجزء الصعب</h2>
+      <div>
+        <p>لا تُستخدم السياسة أبدًا إذا كانت سياسة فوقها تغطي واجهاتها وعناوينها وخدماتها. والأسماء وحدها لا تكفي لمعرفة ذلك. تفك الأداة مجموعات العناوين والخدمات وتقارن النطاقات، فتعرف أن أجهزة المالية في <code dir="ltr">10.0.10.64/27</code> على HTTPS تقع أصلًا داخل شبكة المكتب <code dir="ltr">10.0.10.0/24</code> على كل الخدمات.</p>
+        <p>وفي المثال يخفي هذا مشكلة حقيقية: تبدو سياسة المالية الأكثر تشددًا فعّالة، لكن حركتها تتبع دائمًا السياسة الواسعة فوقها.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الاختبار</h2>
+      <div>
+        <p>يغطي ٢٥ اختبارًا آليًا كل فحص وحده، والحالات التي يجب ألا تطلق شيئًا، والأجهزة التي فيها أكثر من VDOM، والملفات التالفة. وتعمل مع كل تعديل.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الحدود</h2>
+      <div>
+        <ul>
+          <li>تقرأ سياسات IPv4، ولا تفحص NAT ولا IPv6 ولا محتوى ملفات الحماية.</li>
+          <li>جُرّبت على إعدادات مُختلقة، لا على نسخة من شبكة عاملة.</li>
+          <li>تشير إلى السياسات التي تستحق المراجعة، ويبقى قرار الحاجة إليها للإنسان.</li>
+        </ul>
+      </div>
+    </section>
+    <p class="page__actions"><a class="btn btn--primary" href="https://github.com/Mohamed-Qurtam/My_Portfolio/tree/main/labs/fortigate-policy-audit" target="_blank" rel="noopener noreferrer">الكود على GitHub<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__contact"><a href="/ar#contact">تواصل معي</a></p>
+        <p class="footer__copy">&copy; ٢٠٢٦ محمد قرطام · مهندس شبكات وأمن سيبراني</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

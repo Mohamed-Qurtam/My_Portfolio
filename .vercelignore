@@ -4,6 +4,9 @@ docs
 docs/**
 content
 content/**
+labs
+labs/**
+README.md
 build.js
 package.json
 package-lock.json

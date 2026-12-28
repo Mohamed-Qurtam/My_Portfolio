@@ -1,0 +1,65 @@
+<!--
+title: Graduation project: network security and cloud
+description: A segmented company network built in a virtual lab by six students: a Palo Alto firewall at the core, seven routers, and a website on AWS.
+heading: Network security and cloud
+-->
+    <p class="page__lead">A network for a new company, designed and built in a virtual lab: one Palo Alto firewall at the core, seven routers around it, and a website on AWS.</p>
+    <dl class="facts">
+      <div><dt>What</dt><dd>Graduation project, Benha University</dd></div>
+      <div><dt>When</dt><dd>June 2024</dd></div>
+      <div><dt>Team</dt><dd>Six students, two supervisors</dd></div>
+      <div><dt>Built with</dt><dd>Palo Alto, EVE-NG, VMware Workstation, Kali Linux, AWS</dd></div>
+    </dl>
+    <figure class="figure">
+      <div class="topo" role="img" aria-label="Topology. The internet and the AWS cloud connect to a Palo Alto firewall. Behind the firewall are a DMZ, the internal servers, and seven routers that lead to switches and end-user devices.">
+        <div class="topo__row"><span class="topo__node">Internet<small>and a Kali Linux attacker</small></span><span class="topo__node">AWS<small>Website and Client VPN</small></span></div>
+        <div class="topo__core">Palo Alto firewall<small>Core</small></div>
+        <div class="topo__row topo__row--3"><span class="topo__node">DMZ<small>Public servers</small></span><span class="topo__node">Seven routers<small>Distribution</small></span><span class="topo__node">Servers<small>DHCP, DNS, Active Directory</small></span></div>
+        <div class="topo__leaf"><span class="topo__node">Switches and PCs<small>Access, and a second Kali Linux attacker</small></span></div>
+      </div>
+      <figcaption>The topology, redrawn from chapter 1 of the project book.</figcaption>
+    </figure>
+    <section class="part">
+      <h2>Problem</h2>
+      <div>
+        <p>A new company needs a network its staff can rely on, and it is a target from the first day. The task was to design one that keeps departments apart, publishes servers safely and can be monitored, on a small budget.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Design</h2>
+      <div>
+        <ul>
+          <li><strong>Core:</strong> the Palo Alto firewall. The zones meet there, so traffic between them has to pass a rule.</li>
+          <li><strong>Distribution:</strong> seven routers, each connected directly to the firewall.</li>
+          <li><strong>Access:</strong> switches and end-user devices.</li>
+          <li><strong>Servers:</strong> a DMZ for public services, and DHCP, DNS and Active Directory inside.</li>
+          <li><strong>Cloud:</strong> a website on AWS, and AWS Client VPN to reach the on-premises network.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part">
+      <h2>My part</h2>
+      <div>
+        <p>The firewall: security zones and virtual routers, NAT policies, application-based rules, QoS and DoS protection.</p>
+        <p><a href="/#firewallDemo">Try the firewall demo</a> to see how rules like these decide.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Testing</h2>
+      <div>
+        <p>Kali Linux machines attacked the network from outside and from inside. The design set out to stop these attacks:</p>
+        <ul>
+          <li><strong>IP:</strong> man in the middle, address spoofing, denial of service</li>
+          <li><strong>DHCP:</strong> rogue servers and address starvation</li>
+          <li><strong>TCP:</strong> SYN flooding and reset attacks</li>
+          <li><strong>ICMP:</strong> scanning and operating system fingerprinting</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Limits</h2>
+      <div>
+        <p>Everything ran on the team’s own laptops, so the project shows the design and the policy, not the speed of real hardware. The cloud services cost about 100 US dollars.</p>
+      </div>
+    </section>
+    <p class="page__actions"><a class="btn btn--primary" href="https://drive.google.com/file/d/16xB6Mx-rEupEh8hRWhIrd3jw6Q8Gj5_u/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Read the project book{{ext}}</a></p>

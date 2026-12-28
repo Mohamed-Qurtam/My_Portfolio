@@ -27,3 +27,6 @@ Thumbs.db
 *.tar.gz
 scratch/
 .system_generated/
+
+# Python
+__pycache__/

@@ -1,0 +1,74 @@
+<!--
+title: ستة اكتشافات في Splunk لسجلات FortiGate
+description: عمليات بحث في Splunk تكشف مسح المنافذ، ومحاولات من DMZ، وتخمين كلمة مرور المدير، ورفع بيانات كبير، وتغيير سياسة، واتصالًا منتظمًا، مع سجلات واختبارات.
+-->
+    <p class="page__lead">ست عمليات بحث تحوّل سجلات FortiGate إلى تنبيهات، ويوم من السجلات فيه ستة هجمات مخفية، واختبارات تثبت أن كل بحث يجد هجومه ولا شيء غيره.</p>
+    <dl class="facts">
+      <div><dt>ما هو</dt><dd>معمل اكتشاف</dd></div>
+      <div><dt>متى</dt><dd>ديسمبر ٢٠٢٦</dd></div>
+      <div><dt>الأدوات</dt><dd>Splunk SPL وPython وصيغة سجلات FortiGate</dd></div>
+      <div><dt>الترخيص</dt><dd>MIT، مفتوح المصدر</dd></div>
+    </dl>
+    <figure class="figure">
+      {{chart}}
+      <figcaption>عدد أحداث السجل كل ٣٠ دقيقة يوم ٢٠ ديسمبر ٢٠٢٦. الأعمدة من D1 إلى D6 فيها هجوم. وكل الأحداث، وعددها ١٬٢٤٤، مُختلقة.</figcaption>
+    </figure>
+    <section class="part">
+      <h2>المشكلة</h2>
+      <div>
+        <p>يكتب الجدار الناري آلاف الأسطر يوميًا، وكلها تقريبًا طبيعية. ولا يفيد التنبيه إلا إذا وجد الأسطر القليلة المهمة دون سيل من الإنذارات الكاذبة.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الاكتشافات</h2>
+      <div>
+        <div class="scroll" role="region" aria-label="الاكتشافات" tabindex="0">
+          <table>
+            <thead><tr><th>الرمز</th><th>ما يكشفه</th><th>الحد</th><th>MITRE ATT&amp;CK</th></tr></thead>
+            <tbody>
+              <tr><td>D1</td><td>مسح منافذ من الإنترنت</td><td>١٥ منفذًا في ٥ دقائق</td><td>T1595 Active Scanning</td></tr>
+              <tr><td>D2</td><td>خادم في DMZ يستكشف شبكة المكتب</td><td>٣ أهداف في ١٠ دقائق</td><td>T1046 Network Service Discovery</td></tr>
+              <tr><td>D3</td><td>تخمين كلمة مرور المدير</td><td>٥ محاولات فاشلة ثم دخول ناجح في ١٥ دقيقة</td><td>T1110 Brute Force</td></tr>
+              <tr><td>D4</td><td>رفع بيانات كبير إلى عنوان خارجي واحد</td><td>٥٠٠ ميجابايت في ساعة</td><td>T1048 Exfiltration Over Alternative Protocol</td></tr>
+              <tr><td>D5</td><td>تغيير في سياسة الجدار الناري</td><td>كل تغيير، وبدرجة عالية إن فتح «الكل»</td><td>T1686.002 Network Device Firewall</td></tr>
+              <tr><td>D6</td><td>اتصال منتظم بعنوان خارجي واحد</td><td>١٢ اتصالًا بتفاوت ١٠٪</td><td>T1071 Application Layer Protocol</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="part__small">رموز التقنيات من ATT&amp;CK الإصدار 20.2.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>شرح بحث واحد</h2>
+      <div>
+        <p>يعدّ البحث D3 محاولات دخول المدير الفاشلة من كل عنوان خلال آخر ١٥ دقيقة، ثم يُبقي فقط الدخول الناجح الذي سبقته خمس محاولات فاشلة أو أكثر. المحاولات الفاشلة وحدها ضجيج، أما نجاح بعدها فمعناه أن أحدًا قد دخل.</p>
+        <pre class="code" dir="ltr" tabindex="0"><code>`fgt_logs` type="event" logid IN ("0100032001", "0100032002")
+| sort 0 _time
+| streamstats time_window=15m
+    count(eval(logid="0100032002")) AS failures BY srcip
+| where logid="0100032001" AND failures &gt;= `admin_failures`
+| table _time, srcip, user, ui, failures</code></pre>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الاختبار</h2>
+      <div>
+        <ul>
+          <li>كل هجوم يطلق تنبيهه وحده.</li>
+          <li>عشرون يومًا عاديًا مختلفًا لا تطلق أي تنبيه. وفيها أحداث تشبه الهجمات: نسخة احتياطية ليلية أكبر من حد الرفع، ومزامنة وقت منتظمة كالاتصال المشبوه، ومدير يخطئ في كلمة مروره.</li>
+          <li>في بحثَي المسح وكلمة المرور، يبقى الحدث الواحد تحت الحد صامتًا، ويطلق الحد نفسه التنبيه.</li>
+        </ul>
+        <p>يعمل المنطق نفسه في Python، ويقرأ حدوده من الملف الذي يستخدمه Splunk، فتعمل الاختبارات دون Splunk.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الحدود</h2>
+      <div>
+        <ul>
+          <li><strong>لم تُشغَّل عمليات البحث داخل Splunk بعد.</strong> الاختبارات تتحقق من المنطق في Python.</li>
+          <li>المهاجم الصبور يبقى تحت كل حد. ويجب ضبط الأرقام على الحركة الطبيعية لكل شبكة.</li>
+          <li>يحتاج D1 وD2 إلى أن يسجّل الجدار الناري ما يمنعه المنع الضمني.</li>
+        </ul>
+      </div>
+    </section>
+    <p class="page__actions"><a class="btn btn--primary" href="https://github.com/Mohamed-Qurtam/My_Portfolio/tree/main/labs/fortigate-splunk-detections" target="_blank" rel="noopener noreferrer">الكود على GitHub{{ext}}</a></p>

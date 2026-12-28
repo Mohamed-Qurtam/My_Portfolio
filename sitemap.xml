@@ -14,4 +14,78 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/"/>
   </url>
+  <url>
+    <loc>https://qurtamportfolio.vercel.app/projects/graduation-network</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/projects/graduation-network"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/projects/graduation-network"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/projects/graduation-network"/>
+  </url>
+  <url>
+    <loc>https://qurtamportfolio.vercel.app/ar/projects/graduation-network</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/projects/graduation-network"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/projects/graduation-network"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/projects/graduation-network"/>
+  </url>
+  <url>
+    <loc>https://qurtamportfolio.vercel.app/projects/fortigate-splunk-detections</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/projects/fortigate-splunk-detections"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/projects/fortigate-splunk-detections"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/projects/fortigate-splunk-detections"/>
+  </url>
+  <url>
+    <loc>https://qurtamportfolio.vercel.app/ar/projects/fortigate-splunk-detections</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/projects/fortigate-splunk-detections"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/projects/fortigate-splunk-detections"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/projects/fortigate-splunk-detections"/>
+  </url>
+  <url>
+    <loc>https://qurtamportfolio.vercel.app/projects/firewall-policy-audit</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/projects/firewall-policy-audit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/projects/firewall-policy-audit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/projects/firewall-policy-audit"/>
+  </url>
+  <url>
+    <loc>https://qurtamportfolio.vercel.app/ar/projects/firewall-policy-audit</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/projects/firewall-policy-audit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/projects/firewall-policy-audit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/projects/firewall-policy-audit"/>
+  </url>
+  <url>
+    <loc>https://qurtamportfolio.vercel.app/projects/archive</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/projects/archive"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/projects/archive"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/projects/archive"/>
+  </url>
+  <url>
+    <loc>https://qurtamportfolio.vercel.app/ar/projects/archive</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/projects/archive"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/projects/archive"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/projects/archive"/>
+  </url>
+  <url>
+    <loc>https://qurtamportfolio.vercel.app/notes</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/notes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/notes"/>
+  </url>
+  <url>
+    <loc>https://qurtamportfolio.vercel.app/ar/notes</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/notes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/notes"/>
+  </url>
+  <url>
+    <loc>https://qurtamportfolio.vercel.app/cv</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
 </urlset>

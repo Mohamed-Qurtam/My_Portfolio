@@ -25,8 +25,13 @@ jobs:
             exit 1
           fi
 
-      - name: HTML5 & Link Validation Check
-        run: node scripts/check-html.js
+      - name: Pages match their source, links and both languages
+        run: npm test
+
+      - name: Lab tests
+        run: |
+          (cd labs/fortigate-policy-audit && python3 -m unittest discover -s tests)
+          (cd labs/fortigate-splunk-detections && python3 -m unittest discover -s tests)
 
   lighthouse-budget:
     runs-on: ubuntu-latest

@@ -1,6 +1,6 @@
 # Design system
 
-Applies to version 4.0.0 of `index.html`, `ar.html` and `404.html`. Every token lives at the top of `index.css`.
+Applies to version 5.0.0 of every page. Every token lives at the top of `index.css`.
 
 **Idea:** verify, don't trust. A claim on the page links to the certificate, job or project behind it.
 
@@ -33,7 +33,7 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 ## Type
 
 - **Space Grotesk** (one variable file, 300–700) for everything people read or press.
-- **IBM Plex Mono** only in the firewall demo, for addresses and packet names.
+- **IBM Plex Mono** only for addresses, packet names, searches and tool output.
 - **IBM Plex Sans Arabic** (400, 600) on the Arabic page; letter-spacing is 0 there because tracking breaks joined letters.
 - Smallest text is 12px. Paragraphs stop at about 66 characters. Labels are in sentence case.
 
@@ -49,12 +49,21 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 | Buttons | `.btn--primary`, `.btn--ghost` | 48px tall. One filled button per group. |
 | ID badge | `.badge` | Swings on load; drag it or tap it to swing it again. |
 | Firewall demo | `.sim` | Connections are in `CASES` (`index.js`), texts in `VERDICT`, rules in the HTML. `rule` is the rule that decides; 0 means DoS protection. |
+| Lab | `.lab` | Two projects side by side, each with a picture made from its own data: the log chart and the audit result. |
+| Log chart | `.chart` | Drawn by `scripts/build-pages.js` from `labs/fortigate-splunk-detections/samples/fortigate.log`. Never edit it in the HTML. |
+| Topology | `.topo` | Boxes and lines in CSS, so it mirrors in Arabic and never needs scaling down. |
+| Page part | `.part` | A heading beside its text on project pages, the notes and the CV. |
+| Contact form | `.ask` | Hidden until JS runs. It opens the visitor's own email app or WhatsApp and stores nothing. |
 | Lists | `.skill`, `.repo-card`, `.cert` | Rows with a line between them, not boxes. |
 | Proof link | `a[data-find]` | Opens the certificate list searched for that word. The number is checked by `npm test`. |
 | Moving strips | `[data-marquee]` | Mouse: a sliding row (`.is-moving`). Touch or up to 900px: a row to swipe that moves on by one item when left alone (`.is-swipe`). Do not bring the sliding row back on phones: it is too large for their graphics memory, and badges go blank. The copy that closes the loop is made by JS and hidden from screen readers. The pause button stops all looping motion. |
 | Credential | `.cert` | A plain link; JS opens it in the dialog. `data-category`, `data-featured`, `data-links`. |
 | Dialog | `.dlg` | Native `<dialog>`. Drive files are framed; issuer sites get an "open in new tab" card. |
 | Contact knobs | `.knob` | The notch turns on hover. |
+
+## Project pages, notes and CV
+
+The source is `content/pages/<name>.<en|ar>.html`: a comment with the title and description, then the page body. `npm run build` puts the head, bar and footer around it and writes `projects/`, `ar/projects/`, `notes.html`, `ar/notes.html` and `cv.html`. Vercel serves those files as they are, so commit them. `npm test` fails if they differ from the source, or if the English and Arabic pages have a different number of sections, points or links.
 
 ## Rules
 
@@ -64,5 +73,5 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 4. Red means "denied" and nothing else.
 5. Use logical properties (`inline-start`, not `left`) so the Arabic page mirrors by itself.
 6. No inline `style` attributes: the CSP blocks them.
-7. After changing CSS or JS, raise the `?v=` number in the three HTML files.
+7. After changing CSS or JS, raise the `?v=` number in `index.html`, `ar.html` and `404.html`, then run `npm run build`. The other pages take the number from `index.html`.
 8. Run `npm test` before pushing.

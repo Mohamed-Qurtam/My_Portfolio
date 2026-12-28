@@ -1,10 +1,11 @@
 {
   "name": "mohamed-qurtam-portfolio",
-  "version": "1.0.0",
+  "version": "5.0.0",
   "description": "Personal portfolio of Mohamed Qurtam — Network & Security Engineer",
   "private": true,
   "scripts": {
-    "test": "node scripts/check-html.js"
+    "build": "node scripts/build-pages.js",
+    "test": "node scripts/build-pages.js --check && node scripts/check-html.js"
   },
   "repository": {
     "type": "git",

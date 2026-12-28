@@ -1,5 +1,5 @@
-/* Behaviour for index.html and ar.html. The pages work without this file:
-   every certificate, badge and project is a plain link. */
+/* Behaviour for every page. The pages work without this file: every certificate,
+   badge and project is a plain link. */
 (() => {
   'use strict';
 
@@ -20,7 +20,9 @@
     external: 'تُعرض هذه الشهادة على موقع الجهة المانحة. افتحها في تبويب جديد للتحقق منها.',
     count: (n) => `${n.toLocaleString('ar-EG')} من ${(35).toLocaleString('ar-EG')}`,
     none: (q) => `لا يوجد اعتماد يطابق «${q}». `, clear: 'امسح البحث',
-    links: { 'Verify Credential': 'التحقق من الشهادة', 'Certificate on Drive': 'الشهادة على Drive', 'Certificate 1': 'الشهادة ١', 'Certificate 2': 'الشهادة ٢' }
+    links: { 'Verify Credential': 'التحقق من الشهادة', 'Certificate on Drive': 'الشهادة على Drive', 'Certificate 1': 'الشهادة ١', 'Certificate 2': 'الشهادة ٢', 'Check at Fortinet': 'التحقق لدى Fortinet', 'Check at Credly': 'التحقق على Credly' },
+    number: 'افتح صفحة التحقق لدى Fortinet، واكتب رقم التحقق المطبوع على الشهادة.',
+    from: (name) => `رسالة من ${name}`
   } : {
     toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
     openMenu: 'Open menu', closeMenu: 'Close menu', top: 'Back to top',
@@ -30,7 +32,9 @@
     loading: 'Loading the document. If it does not appear, open it in a new tab.',
     external: 'This credential is shown on the issuer’s own site. Open it in a new tab to verify it.',
     count: (n) => `${n} of 35`, none: (q) => `No credential matches “${q}”. `, clear: 'Clear the search',
-    links: {}
+    links: {},
+    number: 'Open Fortinet’s verification page and enter the validation number printed on the certificate.',
+    from: (name) => `Message from ${name}`
   };
 
   /** Connections for the firewall demo. `rule` is the rule that decides; 0 means DoS protection drops it first. */
@@ -389,7 +393,7 @@
   /* ---------- Scroll effects ---------- */
   function setupReveal() {
     if (still) return;
-    const items = $$('.glance, .feature, .knob')
+    const items = $$('.glance, .feature, .lab, .knob')
       .filter((node) => node.getBoundingClientRect().top > innerHeight);
     const observer = new IntersectionObserver((entries) => {
       entries.filter((e) => e.isIntersecting || e.boundingClientRect.top < 0).forEach(({ target }) => {
@@ -612,7 +616,6 @@
     const dialog = el('dialog', { class: 'dlg', 'aria-labelledby': 'dlgTitle' },
       el('div', { class: 'dlg__head' }, el('div', { class: 'dlg__info' }, title, subtitle), close),
       tabs, view, el('div', { class: 'dlg__foot' }, open, copy, status));
-    document.body.append(dialog);
 
     function show(link, image) {
       open.href = link.url;
@@ -625,7 +628,7 @@
           el('iframe', { src: `https://drive.google.com/file/d/${drive[1]}/preview`, title: title.textContent }));
       } else {
         // Issuer sites refuse to be framed, so say so instead of showing an empty box.
-        view.replaceChildren(el('p', {}, TEXT.external));
+        view.replaceChildren(el('p', {}, TEXT[link.note] || TEXT.external));
       }
     }
     function present({ name, by, links, image }) {
@@ -641,6 +644,7 @@
       }) : []));
       tabs.hidden = links.length < 2;
       show(links[0], image);
+      if (!dialog.isConnected) document.body.append(dialog); // added on first use, when its link has an address
       dialog.showModal();
       root.classList.add('menu-open');
     }
@@ -669,14 +673,39 @@
     });
   }
 
+  /* ---------- Contact form: writes the message in the visitor's own email app or WhatsApp ---------- */
+  function setupContactForm() {
+    const form = $('#contactForm');
+    form.hidden = false; // without JavaScript the links below it do the job
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.elements.name.value.trim();
+      const message = form.elements.message.value.trim();
+      if (e.submitter && e.submitter.value === 'whatsapp') {
+        window.open(`https://wa.me/201015220163?text=${encodeURIComponent(`${message}\n\n${name}`)}`, '_blank', 'noopener');
+      } else {
+        location.href = `mailto:moqurtam@gmail.com?subject=${encodeURIComponent(TEXT.from(name))}&body=${encodeURIComponent(`${message}\n\n${name}`)}`;
+      }
+    });
+  }
+
+  /* ---------- Visitor counter: Vercel Web Analytics, no cookies ----------
+     Turn it on in the Vercel dashboard first (project, Analytics, Enable), then set this to true. */
+  const COUNT_VISITS = false;
+  function setupVisitorCounter() {
+    if (COUNT_VISITS) document.head.append(el('script', { src: '/_vercel/insights/script.js', defer: '' }));
+  }
+
   /* ---------- Start: one failing feature must not stop the others ---------- */
   let refreshNetwork = () => {};
-  [
-    setupTheme, setupMenu, setupCertificates, setupCredentials, setupFirewall,
+  const everywhere = [setupTheme, setupVisitorCounter];
+  const homeOnly = [
+    setupMenu, setupContactForm, setupCertificates, setupCredentials, setupFirewall,
     () => { refreshNetwork = setupNetwork(); },
     setupMarquees, () => setupMotionToggle(refreshNetwork),
     setupBadge, setupReveal, setupCounters, setupScrollSpy
-  ].forEach((setup) => {
+  ];
+  [...everywhere, ...($('#hero') ? homeOnly : [])].forEach((setup) => {
     try { setup(); } catch (error) { console.error('[portfolio]', error); }
   });
 })();

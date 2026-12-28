@@ -1,0 +1,67 @@
+<!--
+title: FortiGate policy audit tool
+description: A Python tool that reads a FortiGate configuration backup and reports 12 common firewall policy mistakes, including rules that can never match.
+-->
+    <p class="page__lead">A Python tool that reads a FortiGate configuration backup and lists the policies that are too open, not logged or never used. It works on the file only and never connects to a firewall.</p>
+    <dl class="facts">
+      <div><dt>What</dt><dd>Command-line tool</dd></div>
+      <div><dt>When</dt><dd>December 2026</dd></div>
+      <div><dt>Built with</dt><dd>Python, no packages to install</dd></div>
+      <div><dt>Licence</dt><dd>MIT, open source</dd></div>
+    </dl>
+    <figure class="figure">
+      <pre class="code" dir="ltr" tabindex="0"><code>$ python3 fgt_audit.py samples/branch-fw.conf
+12 findings (1 critical, 3 high, 6 medium, 2 low)
+
+CRITICAL FGT03  Remote access or database port open to the whole internet
+                policy 2 (vendor-support): RDP open from port1
+HIGH     FGT04  DMZ may start connections to the internal network
+                policy 3 (web-to-files): port3 to port2
+HIGH     FGT05  Management access enabled on an internet-facing interface
+                interface port1: https, ssh
+MEDIUM   FGT08  Policy can never match, an earlier one covers it
+                policy 5 (finance-bank-portal): policy 4 above it
+                already matches all of this traffic</code></pre>
+      <figcaption>Part of the result for the invented sample configuration.</figcaption>
+    </figure>
+    <section class="part">
+      <h2>Problem</h2>
+      <div>
+        <p>Rule bases grow. A vendor needs access for a week, a migration needs a wide rule for a night, and nobody removes them. Reading hundreds of policies by hand is slow, and the dangerous ones look like all the others.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>The 12 checks</h2>
+      <div>
+        <ul>
+          <li><strong>Critical:</strong> any source to any destination on any service; RDP, SSH, SMB or a database open to the whole internet.</li>
+          <li><strong>High:</strong> every service allowed; the DMZ may connect to the internal network; management access on an internet-facing interface.</li>
+          <li><strong>Medium:</strong> FTP, Telnet or TFTP allowed; internet traffic without security profiles; policies that can never match; sessions not fully logged; dropped traffic not logged.</li>
+          <li><strong>Low:</strong> disabled policies left behind; policies with no name.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part">
+      <h2>The hard part</h2>
+      <div>
+        <p>A policy never matches when one above it already covers its interfaces, addresses and services. Names are not enough to see that. The tool expands address and service groups and compares the ranges, so it knows that the finance PCs in <code dir="ltr">10.0.10.64/27</code> on HTTPS are already inside the office network <code dir="ltr">10.0.10.0/24</code> on every service.</p>
+        <p>In the sample, that hides a real problem: the stricter finance policy looks active, but its traffic always follows the wide one above it.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Testing</h2>
+      <div>
+        <p>25 automated tests cover each check on its own, the cases that must stay quiet, firewalls with several VDOMs, and damaged files. They run on every change.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Limits</h2>
+      <div>
+        <ul>
+          <li>It reads IPv4 policies. NAT, IPv6 and the content of security profiles are not checked.</li>
+          <li>It was tested on invented configurations, not on a production backup.</li>
+          <li>It points at policies to review. Deciding whether one is needed is still a person’s job.</li>
+        </ul>
+      </div>
+    </section>
+    <p class="page__actions"><a class="btn btn--primary" href="https://github.com/Mohamed-Qurtam/My_Portfolio/tree/main/labs/fortigate-policy-audit" target="_blank" rel="noopener noreferrer">See the code on GitHub{{ext}}</a></p>

@@ -4,6 +4,37 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.0.0] - 2026-12-28
+
+### Two Labs, Tested
+- **FortiGate to Splunk detections** (`labs/fortigate-splunk-detections`): six searches mapped to MITRE ATT&CK, a day of invented logs with six attacks in it, and 13 tests. The logic is tested in Python. The searches have not been run in Splunk yet, and the page says so.
+- **Firewall policy audit tool** (`labs/fortigate-policy-audit`): reads a FortiGate configuration backup and reports 12 kinds of mistakes, including policies that can never match. 25 tests.
+
+### New Pages (English and Arabic)
+- A page for the graduation project and for each lab: problem, design, testing and limits.
+- Four short technical notes.
+- An archive for the earlier student projects. The memory game now says it was a team project and that most of the code is by teammates.
+- A web CV at `/cv` (English). The PDF is now `Mohamed-Qurtam-Network-Security-Engineer.pdf`, and the old address redirects to it.
+
+### Home Page
+- **Removed:** the Nmap script (the same script was public before, by someone else), the five reference PDFs (written by others), "What I do" (repeated by Experience and Skills), the four-part project summary (now on its own page), and every line that reads as looking for a job.
+- **Numbers:** vendor certificates, audit checks, detections and the degree replace "sessions managed" and "modules created". Those two stay in the job entries.
+- **CIS:** four points instead of a paragraph, and the products the introduction names.
+- **Certificates:** labels say what each one is. "Program", "Foundation" and "Scholarship" are gone, two courses moved from certificates to training, and NSE and RCNA show how long they are valid. Fortinet certificates link to Fortinet's own verification page, and AWS Cloud Foundations to Credly.
+- **Contact form:** opens the visitor's own email app or WhatsApp with the message filled in. The site stores nothing.
+- Teaching and content roles are folded under one line.
+
+### Under the Hood
+- The credential window is added to the page on first use, so search engines no longer find a link without an address.
+- Structured data lists the vendor certificates and the degree. The sitemap lists every page.
+- New share images without a job title that is not mine. The old addresses redirect.
+- The WebP portrait is smaller, from 57 to 43 KB.
+- `npm test` also checks the new pages, links to a section on another page, and the sitemap. CI runs the lab tests.
+- A visitor counter without cookies is ready in `index.js` and switched off.
+- **Removed from the repository:** old internal audit notes and a workflow that thanked people for contributing.
+
+---
+
 ## [4.1.0] - 2026-12-28
 
 ### Vendor Badges on Phones (English and Arabic)

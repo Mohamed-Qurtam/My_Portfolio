@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<!-- Built from content/pages by scripts/build-pages.js. Edit the source, not this file. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/theme.js?v=5.0.0"></script>
+  <link rel="preload" href="/fonts/ar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/index.css?v=5.0.0">
+  <link rel="stylesheet" href="/fonts/arabic.css?v=5.0.0">
+  <script src="/index.js?v=5.0.0" defer></script>
+  <title>ملاحظات تقنية — محمد قرطام</title>
+  <meta name="description" content="أربع ملاحظات قصيرة في أمن الشبكات: ترتيب قواعد DMZ، وApp-ID، وكشف مسح المنافذ في سجلات FortiGate، ومراجعة قائمة القواعد.">
+  <meta name="author" content="Mohamed Ahmed Qurtam">
+  <link rel="canonical" href="https://qurtamportfolio.vercel.app/ar/notes">
+  <link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/notes">
+  <link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/notes">
+  <link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/notes">
+  <meta property="og:title" content="ملاحظات تقنية">
+  <meta property="og:description" content="أربع ملاحظات قصيرة في أمن الشبكات: ترتيب قواعد DMZ، وApp-ID، وكشف مسح المنافذ في سجلات FortiGate، ومراجعة قائمة القواعد.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://qurtamportfolio.vercel.app/ar/notes">
+  <meta property="og:site_name" content="محمد قرطام — Portfolio">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-card-ar-v2.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ملاحظات تقنية","author":{"@id":"https://qurtamportfolio.vercel.app/#person","@type":"Person","name":"Mohamed Qurtam","url":"https://qurtamportfolio.vercel.app/"},"description":"أربع ملاحظات قصيرة في أمن الشبكات: ترتيب قواعد DMZ، وApp-ID، وكشف مسح المنافذ في سجلات FortiGate، ومراجعة قائمة القواعد.","inLanguage":"ar","url":"https://qurtamportfolio.vercel.app/ar/notes"}</script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; frame-src 'self' https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">تخطَّ إلى المحتوى</a>
+  <svg class="sprite" aria-hidden="true"><symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol></svg>
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="/ar" class="nav__wordmark" dir="ltr" aria-label="MQurtam، الصفحة الرئيسية"><span>M</span>Qurtam</a>
+      <nav class="nav__pages" aria-label="الصفحات">
+        <ul class="nav__links" role="list">
+          <li><a class="nav__link" href="/ar#projects">المشاريع</a></li>
+          <li><a class="nav__link" href="/ar/notes" aria-current="true">ملاحظات تقنية</a></li>
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <a href="/cv" class="nav__cv" hreflang="en">السيرة</a>
+        <a href="/notes" class="nav__lang-btn" lang="en" hreflang="en" aria-label="EN, English"><span class="nav__lang-full">English</span><span class="nav__lang-short" aria-hidden="true">EN</span></a>
+        <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="تبديل الوضع الفاتح والداكن">
+          <svg class="nav__theme-icon nav__theme-icon--sun" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.220 4.220l1.420 1.420M18.360 18.360l1.420 1.420M1 12h2M21 12h2M4.220 19.780l1.420-1.420M18.360 5.640l1.420-1.420" /></svg>
+          <svg class="nav__theme-icon nav__theme-icon--moon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.790A9 9 0 1 1 11.210 3 7 7 0 0 0 21 12.790z" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page page--notes container">
+    <p class="page__back"><a href="/ar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>الرئيسية</a></p>
+    <h1 class="page__title">ملاحظات تقنية</h1>
+    <p class="page__lead">أربع ملاحظات قصيرة عن الجدران النارية والسجلات. العناوين أمثلة.</p>
+    <section class="part" id="dmz">
+      <h2>تقسيم DMZ: ترتيب خمس قواعد</h2>
+      <div>
+        <p>تضم منطقة DMZ الخوادم التي يصل إليها الغرباء. افترض أن أحدها سيُخترق يومًا، واكتب القواعد بحيث يبقى الضرر داخلها. يقرأ الجدار الناري من الأعلى ويتوقف عند أول تطابق، فالترتيب مهم بقدر القواعد نفسها.</p>
+        <ol>
+          <li><strong>من الإنترنت إلى DMZ:</strong> اسمح بالخدمة المنشورة فقط، مثل HTTPS إلى خادم واحد.</li>
+          <li><strong>من DMZ إلى المكتب:</strong> امنع كل شيء وسجّله. وأي خادم يحاول ذلك يستحق مكالمة هاتفية.</li>
+          <li><strong>من DMZ إلى الإنترنت:</strong> اسمح بما تحتاجه الخوادم فقط، مثل التحديثات وDNS.</li>
+          <li><strong>من المكتب إلى DMZ:</strong> اسمح بالإدارة من أجهزة قليلة محددة بالاسم.</li>
+          <li><strong>كل ما عدا ذلك:</strong> امنعه وسجّله.</li>
+        </ol>
+        <p>إذا احتاج الموقع إلى قاعدة بيانات، فضعها في منطقة خاصة بها واسمح بمنفذها وحده. فتح شبكة المكتب أمام DMZ «من أجل SQL فقط» يهدم التصميم.</p>
+      </div>
+    </section>
+    <section class="part" id="app-id">
+      <h2>المنفذ ٤٤٣ ليس تطبيقًا</h2>
+      <div>
+        <p>تقول القاعدة التقليدية «اسمح بـ TCP 443». والمقصود HTTPS، لكنها تسمح بأي شيء يستخدم هذا المنفذ: برنامج تورنت، أو نفق، أو أداة تحكم عن بُعد.</p>
+        <p>أما الجدار الناري من الجيل الجديد فينظر إلى الحركة نفسها. تسمي Palo Alto ذلك App-ID، وتسميه FortiGate التحكم في التطبيقات. فتصبح القاعدة «اسمح بتصفح الويب»، ولا يطابقها تورنت على المنفذ ٤٤٣.</p>
+        <p>انتبه إلى أمرين. يحتاج الجدار إلى رؤية بضع حزم قبل أن يعرف التطبيق، فتمر أول حزم الجلسة. والحركة المشفّرة تكشف أقل: دون فك التشفير يعتمد الجدار على الشهادة واسم الخادم والسلوك.</p>
+      </div>
+    </section>
+    <section class="part" id="port-scan">
+      <h2>كشف مسح المنافذ في سجلات FortiGate</h2>
+      <div>
+        <p>المسح عنوان واحد يطلب منافذ مغلقة كثيرة في وقت قصير. وعدّ الحزم الممنوعة لا يكشفه، لأن برنامجًا معطوبًا قد يعيد المحاولة على منفذ واحد طوال اليوم. عُدّ المنافذ المختلفة بدلًا من ذلك.</p>
+        <pre class="code" dir="ltr" tabindex="0"><code>type="traffic" srcintfrole="wan" action="deny"
+| bin _time span=5m
+| stats dc(dstport) AS ports, count AS attempts BY _time, srcip
+| where ports &gt;= 15</code></pre>
+        <p>يحتاج هذا إلى إعداد واحد أولًا. لا يسجّل FortiGate ما يمنعه المنع الضمني إلا إذا فعّلت ذلك، فدون <code dir="ltr">set fwpolicy-implicit-log enable</code> لا يترك المسح شيئًا تبحث فيه.</p>
+        <p>المسح البطيء، بمعدل منفذ كل ساعة، يبقى تحت أي حد كهذا. البحث الكامل وخمسة غيره في <a href="/ar/projects/fortigate-splunk-detections">معمل الاكتشاف</a>.</p>
+      </div>
+    </section>
+    <section class="part" id="rule-base">
+      <h2>ستة فحوص قبل أن تثق بقائمة القواعد</h2>
+      <div>
+        <ol>
+          <li>ابحث عن «الكل» في المصدر والوجهة والخدمة. كل واحدة تحتاج إلى سبب.</li>
+          <li>اكتب قائمة بما يصل إليه الإنترنت. يجب ألا يكون فيها RDP أو SSH أو قواعد البيانات.</li>
+          <li>تأكد أن DMZ لا تستطيع بدء اتصال بالداخل.</li>
+          <li>ابحث عن قواعد لا تُستخدم أبدًا لأن قاعدة أوسع فوقها.</li>
+          <li>تأكد من تسجيل الحركة المسموحة والممنوعة، وإلا فلن تجد ما تحقق فيه لاحقًا.</li>
+          <li>اسأل عن صاحب كل قاعدة. القاعدة التي بلا اسم أو صاحب هي أول ما يُحذف.</li>
+        </ol>
+        <p>تغطي <a href="/ar/projects/firewall-policy-audit">أداة تدقيق السياسات</a> معظم هذه القائمة على نسخة إعدادات FortiGate. أما الفحص الأخير فيحتاج إلى حوار.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__contact"><a href="/ar#contact">تواصل معي</a></p>
+        <p class="footer__copy">&copy; ٢٠٢٦ محمد قرطام · مهندس شبكات وأمن سيبراني</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

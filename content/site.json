@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "meta": {
     "title": "Mohamed Qurtam — Network & Security Engineer",
-    "description": "Network and security engineer in Egypt: Palo Alto and FortiGate firewall policy, segmentation and Splunk monitoring.",
+    "description": "Network and security engineer in Egypt: Palo Alto and FortiGate firewalls, network segmentation and Splunk detections, with the proof linked.",
     "canonical": "https://qurtamportfolio.vercel.app/",
     "lang": "en",
-    "themeColor": "#0e1012"
+    "themeColor": "#091512"
   },
   "candidate": {
     "name": "Mohamed Ahmed Qurtam",
@@ -16,7 +16,7 @@
     "location": "Egypt",
     "email": "moqurtam@gmail.com",
     "phone": "+20 101 522 0163",
-    "cvPdf": "Mohamed-Qurtam_Network security engineer.pdf",
+    "cvPdf": "Mohamed-Qurtam-Network-Security-Engineer.pdf",
     "social": {
       "linkedin": "https://www.linkedin.com/in/mohamed-qurtam-128296215/",
       "github": "https://github.com/Mohamed-Qurtam"
@@ -24,16 +24,16 @@
   },
   "stats": [
     {
-      "value": "19",
-      "label": "Certificates"
+      "value": "11",
+      "label": "Vendor certificates: Fortinet, Kaspersky, Veeam, Ruijie"
     },
     {
-      "value": "20+",
-      "label": "Cybersecurity modules created"
+      "value": "12",
+      "label": "Checks in my firewall policy audit tool"
     },
     {
-      "value": "200+",
-      "label": "Technical sessions managed"
+      "value": "6",
+      "label": "Attack detections built and tested"
     },
     {
       "value": "2024",
@@ -110,6 +110,28 @@
         "NAT",
         "QoS",
         "DoS protection"
+      ]
+    },
+    {
+      "id": "fortigate-splunk-detections",
+      "title": "FortiGate to Splunk: six detections",
+      "badge": "Detection lab, December 2026",
+      "summary": "Six searches that find attacks in firewall logs, with a day of sample logs and tests.",
+      "tags": [
+        "Splunk SPL",
+        "FortiGate",
+        "MITRE ATT&CK",
+        "Python"
+      ]
+    },
+    {
+      "id": "firewall-policy-audit",
+      "title": "Firewall policy audit tool",
+      "badge": "Command-line tool, December 2026",
+      "summary": "Reads a FortiGate configuration backup and reports 12 common mistakes, including policies that can never match.",
+      "tags": [
+        "Python",
+        "FortiGate"
       ]
     }
   ],

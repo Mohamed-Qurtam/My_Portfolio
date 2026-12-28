@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Built from content/pages by scripts/build-pages.js. Edit the source, not this file. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/theme.js?v=5.0.0"></script>
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/index.css?v=5.0.0">
+  <script src="/index.js?v=5.0.0" defer></script>
+  <title>Graduation project: network security and cloud — Mohamed Qurtam</title>
+  <meta name="description" content="A segmented company network built in a virtual lab by six students: a Palo Alto firewall at the core, seven routers, and a website on AWS.">
+  <meta name="author" content="Mohamed Ahmed Qurtam">
+  <link rel="canonical" href="https://qurtamportfolio.vercel.app/projects/graduation-network">
+  <link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/projects/graduation-network">
+  <link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/projects/graduation-network">
+  <link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/projects/graduation-network">
+  <meta property="og:title" content="Graduation project: network security and cloud">
+  <meta property="og:description" content="A segmented company network built in a virtual lab by six students: a Palo Alto firewall at the core, seven routers, and a website on AWS.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://qurtamportfolio.vercel.app/projects/graduation-network">
+  <meta property="og:site_name" content="Mohamed Qurtam — Portfolio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-card-v3.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Graduation project: network security and cloud","author":{"@id":"https://qurtamportfolio.vercel.app/#person","@type":"Person","name":"Mohamed Qurtam","url":"https://qurtamportfolio.vercel.app/"},"description":"A segmented company network built in a virtual lab by six students: a Palo Alto firewall at the core, seven routers, and a website on AWS.","inLanguage":"en","url":"https://qurtamportfolio.vercel.app/projects/graduation-network"}</script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; frame-src 'self' https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <svg class="sprite" aria-hidden="true"><symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol></svg>
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__wordmark" dir="ltr" aria-label="MQurtam, home page"><span>M</span>Qurtam</a>
+      <nav class="nav__pages" aria-label="Pages">
+        <ul class="nav__links" role="list">
+          <li><a class="nav__link" href="/#projects" aria-current="true">Projects</a></li>
+          <li><a class="nav__link" href="/notes">Notes</a></li>
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <a href="/cv" class="nav__cv">CV</a>
+        <a href="/ar/projects/graduation-network" class="nav__lang-btn" lang="ar" hreflang="ar" aria-label="العربية"><span class="nav__lang-full">العربية</span><span class="nav__lang-short" aria-hidden="true">ع</span></a>
+        <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="Toggle light and dark theme">
+          <svg class="nav__theme-icon nav__theme-icon--sun" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.220 4.220l1.420 1.420M18.360 18.360l1.420 1.420M1 12h2M21 12h2M4.220 19.780l1.420-1.420M18.360 5.640l1.420-1.420" /></svg>
+          <svg class="nav__theme-icon nav__theme-icon--moon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.790A9 9 0 1 1 11.210 3 7 7 0 0 0 21 12.790z" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page page--graduation-network container">
+    <p class="page__back"><a href="/#projects"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>All projects</a></p>
+    <h1 class="page__title">Network security and cloud</h1>
+    <p class="page__lead">A network for a new company, designed and built in a virtual lab: one Palo Alto firewall at the core, seven routers around it, and a website on AWS.</p>
+    <dl class="facts">
+      <div><dt>What</dt><dd>Graduation project, Benha University</dd></div>
+      <div><dt>When</dt><dd>June 2024</dd></div>
+      <div><dt>Team</dt><dd>Six students, two supervisors</dd></div>
+      <div><dt>Built with</dt><dd>Palo Alto, EVE-NG, VMware Workstation, Kali Linux, AWS</dd></div>
+    </dl>
+    <figure class="figure">
+      <div class="topo" role="img" aria-label="Topology. The internet and the AWS cloud connect to a Palo Alto firewall. Behind the firewall are a DMZ, the internal servers, and seven routers that lead to switches and end-user devices.">
+        <div class="topo__row"><span class="topo__node">Internet<small>and a Kali Linux attacker</small></span><span class="topo__node">AWS<small>Website and Client VPN</small></span></div>
+        <div class="topo__core">Palo Alto firewall<small>Core</small></div>
+        <div class="topo__row topo__row--3"><span class="topo__node">DMZ<small>Public servers</small></span><span class="topo__node">Seven routers<small>Distribution</small></span><span class="topo__node">Servers<small>DHCP, DNS, Active Directory</small></span></div>
+        <div class="topo__leaf"><span class="topo__node">Switches and PCs<small>Access, and a second Kali Linux attacker</small></span></div>
+      </div>
+      <figcaption>The topology, redrawn from chapter 1 of the project book.</figcaption>
+    </figure>
+    <section class="part">
+      <h2>Problem</h2>
+      <div>
+        <p>A new company needs a network its staff can rely on, and it is a target from the first day. The task was to design one that keeps departments apart, publishes servers safely and can be monitored, on a small budget.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Design</h2>
+      <div>
+        <ul>
+          <li><strong>Core:</strong> the Palo Alto firewall. The zones meet there, so traffic between them has to pass a rule.</li>
+          <li><strong>Distribution:</strong> seven routers, each connected directly to the firewall.</li>
+          <li><strong>Access:</strong> switches and end-user devices.</li>
+          <li><strong>Servers:</strong> a DMZ for public services, and DHCP, DNS and Active Directory inside.</li>
+          <li><strong>Cloud:</strong> a website on AWS, and AWS Client VPN to reach the on-premises network.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part">
+      <h2>My part</h2>
+      <div>
+        <p>The firewall: security zones and virtual routers, NAT policies, application-based rules, QoS and DoS protection.</p>
+        <p><a href="/#firewallDemo">Try the firewall demo</a> to see how rules like these decide.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Testing</h2>
+      <div>
+        <p>Kali Linux machines attacked the network from outside and from inside. The design set out to stop these attacks:</p>
+        <ul>
+          <li><strong>IP:</strong> man in the middle, address spoofing, denial of service</li>
+          <li><strong>DHCP:</strong> rogue servers and address starvation</li>
+          <li><strong>TCP:</strong> SYN flooding and reset attacks</li>
+          <li><strong>ICMP:</strong> scanning and operating system fingerprinting</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Limits</h2>
+      <div>
+        <p>Everything ran on the team’s own laptops, so the project shows the design and the policy, not the speed of real hardware. The cloud services cost about 100 US dollars.</p>
+      </div>
+    </section>
+    <p class="page__actions"><a class="btn btn--primary" href="https://drive.google.com/file/d/16xB6Mx-rEupEh8hRWhIrd3jw6Q8Gj5_u/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Read the project book<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__contact"><a href="/#contact">Get in touch</a></p>
+        <p class="footer__copy">&copy; 2026 Mohamed Qurtam · Network &amp; Security Engineer</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

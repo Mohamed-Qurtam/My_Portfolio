@@ -1,0 +1,53 @@
+<!--
+title: Technical notes
+description: Four short notes on network security: rule order for a DMZ, App-ID, finding a port scan in FortiGate logs, and checking a rule base.
+-->
+    <p class="page__lead">Four short notes on firewalls and logs. Addresses are examples.</p>
+    <section class="part" id="dmz">
+      <h2>Segmenting a DMZ: the order of five rules</h2>
+      <div>
+        <p>A DMZ holds the servers strangers may reach. Assume one of them will be hacked one day, and write the rules so the damage stays there. A firewall reads from the top and stops at the first match, so the order carries as much weight as the rules.</p>
+        <ol>
+          <li><strong>Internet to DMZ:</strong> allow only the published service, such as HTTPS to one server.</li>
+          <li><strong>DMZ to office:</strong> deny everything, and log it. A server that tries this is worth a phone call.</li>
+          <li><strong>DMZ to internet:</strong> allow only what the servers need, such as updates and DNS.</li>
+          <li><strong>Office to DMZ:</strong> allow administration from a few named machines only.</li>
+          <li><strong>Everything else:</strong> deny and log.</li>
+        </ol>
+        <p>If the website needs a database, put the database in its own zone and allow that one port. Opening the office network to the DMZ “just for SQL” undoes the design.</p>
+      </div>
+    </section>
+    <section class="part" id="app-id">
+      <h2>Port 443 is not an application</h2>
+      <div>
+        <p>A classic firewall rule says “allow TCP 443”. It means HTTPS, but it allows anything that uses that port: a torrent client, a tunnel, a remote control tool.</p>
+        <p>A next-generation firewall looks at the traffic itself. Palo Alto calls this App-ID, and FortiGate calls it application control. The rule then says “allow web browsing”, and a torrent on port 443 does not match.</p>
+        <p>Two things to watch. The firewall has to see a few packets before it knows the application, so the first packets of a session pass. And encrypted traffic shows less: without decryption, the firewall relies on the certificate, the server name and behaviour.</p>
+      </div>
+    </section>
+    <section class="part" id="port-scan">
+      <h2>Finding a port scan in FortiGate logs</h2>
+      <div>
+        <p>A scan is one address asking for many closed ports in a short time. Counting denied packets does not find it, because a broken client can retry one port all day. Count different ports instead.</p>
+        <pre class="code" dir="ltr" tabindex="0"><code>type="traffic" srcintfrole="wan" action="deny"
+| bin _time span=5m
+| stats dc(dstport) AS ports, count AS attempts BY _time, srcip
+| where ports &gt;= 15</code></pre>
+        <p>This needs one setting first. FortiGate does not log traffic dropped by the implicit deny unless you turn it on, so without <code dir="ltr">set fwpolicy-implicit-log enable</code> the scan leaves nothing to search.</p>
+        <p>A slow scan, one port an hour, stays under any limit like this. The full search and five others are in the <a href="/projects/fortigate-splunk-detections">detection lab</a>.</p>
+      </div>
+    </section>
+    <section class="part" id="rule-base">
+      <h2>Six checks before you trust a rule base</h2>
+      <div>
+        <ol>
+          <li>Search for “any” in source, destination and service. Each one needs a reason.</li>
+          <li>List what the internet can reach. RDP, SSH and databases should not be on the list.</li>
+          <li>Check that the DMZ cannot open connections to the inside.</li>
+          <li>Look for rules that never match because a wider one sits above them.</li>
+          <li>Check that allowed and denied traffic is logged, or there is nothing to investigate later.</li>
+          <li>Ask who owns each rule. A rule without a name or an owner is the first to remove.</li>
+        </ol>
+        <p>The <a href="/projects/firewall-policy-audit">policy audit tool</a> covers most of this list on a FortiGate backup. The last check takes a conversation.</p>
+      </div>
+    </section>

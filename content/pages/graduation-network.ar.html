@@ -1,0 +1,65 @@
+<!--
+title: مشروع التخرج: أمن الشبكات والسحابة
+description: شبكة شركة مقسّمة بناها ستة طلاب في معمل افتراضي: جدار Palo Alto في المركز، وسبعة موجّهات، وموقع على AWS.
+heading: أمن الشبكات والسحابة
+-->
+    <p class="page__lead">شبكة لشركة ناشئة، صُمّمت وبُنيت في معمل افتراضي: جدار Palo Alto الناري في المركز، وحوله سبعة موجّهات، وموقع على AWS.</p>
+    <dl class="facts">
+      <div><dt>ما هو</dt><dd>مشروع تخرج، جامعة بنها</dd></div>
+      <div><dt>متى</dt><dd>يونيو ٢٠٢٤</dd></div>
+      <div><dt>الفريق</dt><dd>ستة طلاب ومشرفان</dd></div>
+      <div><dt>الأدوات</dt><dd>Palo Alto وEVE-NG وVMware Workstation وKali Linux وAWS</dd></div>
+    </dl>
+    <figure class="figure">
+      <div class="topo" role="img" aria-label="مخطط الشبكة. يتصل الإنترنت وسحابة AWS بجدار Palo Alto الناري. وخلف الجدار منطقة DMZ والخوادم الداخلية وسبعة موجّهات تصل إلى المبدّلات وأجهزة المستخدمين.">
+        <div class="topo__row"><span class="topo__node">الإنترنت<small>ومهاجم على Kali Linux</small></span><span class="topo__node">AWS<small>الموقع وClient VPN</small></span></div>
+        <div class="topo__core">جدار Palo Alto الناري<small>المركز</small></div>
+        <div class="topo__row topo__row--3"><span class="topo__node">DMZ<small>الخوادم العامة</small></span><span class="topo__node">سبعة موجّهات<small>التوزيع</small></span><span class="topo__node">الخوادم<small>DHCP وDNS وActive Directory</small></span></div>
+        <div class="topo__leaf"><span class="topo__node">المبدّلات والأجهزة<small>الوصول، ومهاجم ثانٍ على Kali Linux</small></span></div>
+      </div>
+      <figcaption>مخطط الشبكة، مُعاد رسمه من الفصل الأول في كتاب المشروع.</figcaption>
+    </figure>
+    <section class="part">
+      <h2>المشكلة</h2>
+      <div>
+        <p>تحتاج الشركة الجديدة إلى شبكة يعتمد عليها موظفوها، وهي مستهدفة من اليوم الأول. كانت المهمة تصميم شبكة تفصل بين الأقسام، وتنشر الخوادم بأمان، ويمكن مراقبتها، بميزانية صغيرة.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>التصميم</h2>
+      <div>
+        <ul>
+          <li><strong>المركز:</strong> جدار Palo Alto الناري. تلتقي عنده المناطق، فلا ينتقل أي اتصال بينها إلا بقاعدة.</li>
+          <li><strong>التوزيع:</strong> سبعة موجّهات، كل منها متصل بالجدار الناري مباشرة.</li>
+          <li><strong>الوصول:</strong> المبدّلات وأجهزة المستخدمين.</li>
+          <li><strong>الخوادم:</strong> منطقة DMZ للخدمات العامة، وخوادم DHCP وDNS وActive Directory في الداخل.</li>
+          <li><strong>السحابة:</strong> موقع على AWS، وخدمة AWS Client VPN للوصول إلى الشبكة المحلية.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part">
+      <h2>دوري</h2>
+      <div>
+        <p>الجدار الناري: المناطق الأمنية والموجّهات الافتراضية، وسياسات NAT، والقواعد المبنية على التطبيقات، وQoS، والحماية من DoS.</p>
+        <p><a href="/ar#firewallDemo">جرّب محاكاة الجدار الناري</a> لترى كيف تُحسم مثل هذه القواعد.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الاختبار</h2>
+      <div>
+        <p>هاجمت أجهزة Kali Linux الشبكة من الخارج ومن الداخل. وصُمّمت الشبكة لإيقاف هذه الهجمات:</p>
+        <ul>
+          <li><strong>IP:</strong> هجوم الوسيط، وانتحال العناوين، وحجب الخدمة</li>
+          <li><strong>DHCP:</strong> الخوادم المزيّفة واستنزاف العناوين</li>
+          <li><strong>TCP:</strong> إغراق SYN وهجمات إعادة الضبط</li>
+          <li><strong>ICMP:</strong> المسح وتحديد نظام التشغيل</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الحدود</h2>
+      <div>
+        <p>عمل كل شيء على أجهزة الفريق المحمولة، فالمشروع يوضح التصميم والسياسة لا سرعة الأجهزة الحقيقية. وكلّفت الخدمات السحابية نحو ١٠٠ دولار أمريكي.</p>
+      </div>
+    </section>
+    <p class="page__actions"><a class="btn btn--primary" href="https://drive.google.com/file/d/16xB6Mx-rEupEh8hRWhIrd3jw6Q8Gj5_u/view?usp=drive_link" target="_blank" rel="noopener noreferrer">اقرأ كتاب المشروع{{ext}}</a></p>

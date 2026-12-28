@@ -1,0 +1,67 @@
+<!--
+title: أداة تدقيق سياسات FortiGate
+description: أداة Python تقرأ نسخة إعدادات FortiGate وتكشف ١٢ خطأً شائعًا في سياسات الجدار الناري، منها قواعد لا يمكن أن تُستخدم أبدًا.
+-->
+    <p class="page__lead">أداة Python تقرأ نسخة احتياطية من إعدادات FortiGate وتسرد السياسات المفتوحة أكثر من اللازم، أو غير المسجّلة، أو التي لا تُستخدم أبدًا. تعمل على الملف فقط ولا تتصل بأي جدار ناري.</p>
+    <dl class="facts">
+      <div><dt>ما هو</dt><dd>أداة سطر أوامر</dd></div>
+      <div><dt>متى</dt><dd>ديسمبر ٢٠٢٦</dd></div>
+      <div><dt>الأدوات</dt><dd>Python دون حزم إضافية</dd></div>
+      <div><dt>الترخيص</dt><dd>MIT، مفتوح المصدر</dd></div>
+    </dl>
+    <figure class="figure">
+      <pre class="code" dir="ltr" tabindex="0"><code>$ python3 fgt_audit.py samples/branch-fw.conf
+12 findings (1 critical, 3 high, 6 medium, 2 low)
+
+CRITICAL FGT03  Remote access or database port open to the whole internet
+                policy 2 (vendor-support): RDP open from port1
+HIGH     FGT04  DMZ may start connections to the internal network
+                policy 3 (web-to-files): port3 to port2
+HIGH     FGT05  Management access enabled on an internet-facing interface
+                interface port1: https, ssh
+MEDIUM   FGT08  Policy can never match, an earlier one covers it
+                policy 5 (finance-bank-portal): policy 4 above it
+                already matches all of this traffic</code></pre>
+      <figcaption>جزء من النتيجة على إعدادات مُختلقة للتجربة.</figcaption>
+    </figure>
+    <section class="part">
+      <h2>المشكلة</h2>
+      <div>
+        <p>تكبر قوائم القواعد مع الوقت. مورّد يحتاج وصولًا لأسبوع، ونقل أنظمة يحتاج قاعدة واسعة لليلة، ثم لا يحذفها أحد. وقراءة مئات السياسات يدويًا بطيئة، والخطِر منها يشبه البقية.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الفحوص الاثنا عشر</h2>
+      <div>
+        <ul>
+          <li><strong>حرج:</strong> أي مصدر إلى أي وجهة بأي خدمة؛ وRDP أو SSH أو SMB أو قاعدة بيانات مفتوحة للإنترنت كله.</li>
+          <li><strong>عالٍ:</strong> السماح بكل الخدمات؛ واتصال DMZ بالشبكة الداخلية؛ والإدارة من واجهة مواجهة للإنترنت.</li>
+          <li><strong>متوسط:</strong> السماح بـ FTP أو Telnet أو TFTP؛ وحركة إنترنت دون ملفات حماية؛ وسياسات لا يمكن أن تُستخدم؛ وجلسات لا تُسجّل كاملة؛ وحركة ممنوعة لا تُسجّل.</li>
+          <li><strong>منخفض:</strong> سياسات معطّلة متروكة؛ وسياسات بلا اسم.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الجزء الصعب</h2>
+      <div>
+        <p>لا تُستخدم السياسة أبدًا إذا كانت سياسة فوقها تغطي واجهاتها وعناوينها وخدماتها. والأسماء وحدها لا تكفي لمعرفة ذلك. تفك الأداة مجموعات العناوين والخدمات وتقارن النطاقات، فتعرف أن أجهزة المالية في <code dir="ltr">10.0.10.64/27</code> على HTTPS تقع أصلًا داخل شبكة المكتب <code dir="ltr">10.0.10.0/24</code> على كل الخدمات.</p>
+        <p>وفي المثال يخفي هذا مشكلة حقيقية: تبدو سياسة المالية الأكثر تشددًا فعّالة، لكن حركتها تتبع دائمًا السياسة الواسعة فوقها.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الاختبار</h2>
+      <div>
+        <p>يغطي ٢٥ اختبارًا آليًا كل فحص وحده، والحالات التي يجب ألا تطلق شيئًا، والأجهزة التي فيها أكثر من VDOM، والملفات التالفة. وتعمل مع كل تعديل.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>الحدود</h2>
+      <div>
+        <ul>
+          <li>تقرأ سياسات IPv4، ولا تفحص NAT ولا IPv6 ولا محتوى ملفات الحماية.</li>
+          <li>جُرّبت على إعدادات مُختلقة، لا على نسخة من شبكة عاملة.</li>
+          <li>تشير إلى السياسات التي تستحق المراجعة، ويبقى قرار الحاجة إليها للإنسان.</li>
+        </ul>
+      </div>
+    </section>
+    <p class="page__actions"><a class="btn btn--primary" href="https://github.com/Mohamed-Qurtam/My_Portfolio/tree/main/labs/fortigate-policy-audit" target="_blank" rel="noopener noreferrer">الكود على GitHub{{ext}}</a></p>

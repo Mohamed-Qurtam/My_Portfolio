@@ -3,11 +3,24 @@
 // link carries rel="noopener noreferrer".
 const fs = require('fs');
 
-const files = ['index.html', 'ar.html', '404.html'];
+const listed = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => `${dir}/${f}`) : []);
+const files = ['index.html', 'ar.html', '404.html', 'cv.html', 'notes.html', 'ar/notes.html', ...listed('projects'), ...listed('ar/projects')];
+
+/** Returns the first tag that closes in the wrong place, or nothing. */
+function unbalanced(html) {
+  const open = [];
+  const noEnd = /^(?:meta|link|img|br|input|hr|source|path|circle|rect|line|use)$/;
+  const text = html.replace(/<!--[\s\S]*?-->/g, '').replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/g, '');
+  for (const [tag, end, name] of text.matchAll(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi)) {
+    if (noEnd.test(name) || tag.endsWith('/>')) continue;
+    if (!end) open.push(name);
+    else if (open.pop() !== name) return tag;
+  }
+  return open.pop();
+}
 let failed = false;
 
 for (const file of files) {
-  if (!fs.existsSync(file)) continue;
   const html = fs.readFileSync(file, 'utf8');
 
   const handlers = html.match(/\son[a-z]+\s*=\s*["']/gi) || [];
@@ -49,7 +62,9 @@ for (const file of files) {
       continue;
     }
     const local = decodeURIComponent(url.split(/[?#]/)[0]).replace(/^\//, '');
-    if (local && !fs.existsSync(local) && !fs.existsSync(`${local}.html`)) problems.push(`missing file ${url}`);
+    const target = !local ? 'index.html' : fs.existsSync(`${local}.html`) ? `${local}.html` : local;
+    if (!fs.existsSync(target)) problems.push(`missing file ${url}`);
+    else if (url.includes('#') && !fs.readFileSync(target, 'utf8').includes(` id="${url.split('#')[1]}"`)) problems.push(`broken anchor ${url}`);
   }
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(json); } catch (error) { problems.push(`invalid JSON-LD: ${error.message}`); }
@@ -62,20 +77,40 @@ for (const file of files) {
     const stated = Number(shown.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
     if (found !== stated) problems.push(`"${term}" says ${stated} credentials but finds ${found}`);
   }
+  if (unbalanced(html)) problems.push(`tags do not match near ${unbalanced(html)}`);
   problems.forEach((p) => console.error(`Error in ${file}: ${p}`));
   if (problems.length) failed = true;
 
   counts[file] = {
     credentials: (html.match(/<li class="cert"/g) || []).length,
     badges: (html.match(/class="vendor"/g) || []).length,
-    projects: (html.match(/<article class="repo-card"/g) || []).length,
+    projects: (html.match(/<article class="(?:repo-card|lab)"/g) || []).length,
+    notes: (html.match(/class="repo-note"/g) || []).length,
+    sections: (html.match(/<h2/g) || []).length,
+    points: (html.match(/<li>/g) || []).length,
+    links: (html.match(/<a /g) || []).length,
     proofs: (html.match(/data-find="/g) || []).length,
     demo: (html.match(/data-case="/g) || []).length,
     jobs: (html.match(/<li class="timeline-item"/g) || []).length
   };
 }
-if (JSON.stringify(counts['index.html']) !== JSON.stringify(counts['ar.html'])) {
-  console.error('Error: English and Arabic pages differ:', counts['index.html'], counts['ar.html']);
+for (const file of files.filter((f) => !/^(?:ar[./]|404|cv)/.test(f))) {
+  const arabic = file === 'index.html' ? 'ar.html' : `ar/${file}`;
+  if (JSON.stringify(counts[file]) === JSON.stringify(counts[arabic])) continue;
+  console.error(`Error: ${file} and ${arabic} differ:`, counts[file], counts[arabic]);
+  failed = true;
+}
+const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+for (const file of files.filter((f) => f !== '404.html')) {
+  const canonical = fs.readFileSync(file, 'utf8').match(/rel="canonical" href="([^"]*)"/)[1];
+  if (sitemap.includes(`<loc>${canonical}</loc>`)) continue;
+  console.error(`Error: ${file} is not in sitemap.xml`);
+  failed = true;
+}
+// The number on the home page is the number of checks in the audit tool.
+const checks = (fs.readFileSync('labs/fortigate-policy-audit/fgt_audit.py', 'utf8').match(/^    "FGT\d+":/gm) || []).length;
+if (!fs.readFileSync('index.html', 'utf8').includes(`data-count="${checks}"`)) {
+  console.error(`Error: the audit tool has ${checks} checks, and index.html says something else`);
   failed = true;
 }
 console.log('Entries per language:', counts['index.html']);

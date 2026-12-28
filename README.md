@@ -1,0 +1,33 @@
+# Mohamed Qurtam: portfolio
+
+The source of [qurtamportfolio.vercel.app](https://qurtamportfolio.vercel.app), the portfolio of a network and security engineer in Egypt. In English and [Arabic](https://qurtamportfolio.vercel.app/ar).
+
+## Labs
+
+| Lab | What it does |
+|---|---|
+| [FortiGate to Splunk detections](labs/fortigate-splunk-detections) | Six Splunk searches that find attacks in FortiGate logs, with sample logs, tests and MITRE ATT&CK mapping |
+| [FortiGate policy audit](labs/fortigate-policy-audit) | A Python tool that reports 12 common mistakes in a FortiGate configuration backup |
+
+Both run with Python 3 alone. All logs, addresses and configurations in them are invented.
+
+## The site
+
+Plain HTML, CSS and JavaScript, with no framework, no packages and no trackers. Every page works without JavaScript.
+
+| Path | Contents |
+|---|---|
+| `index.html`, `ar.html` | The home page in each language |
+| `content/pages/` | Source of the project pages, the notes and the CV |
+| `projects/`, `ar/`, `notes.html`, `cv.html` | Built from `content/pages/`. Do not edit these. |
+| `index.css`, `index.js` | Styles and behaviour for every page |
+| `docs/design-system.md` | Colours, type, components and rules |
+
+```sh
+npm run build   # rebuild the pages after changing content/pages
+npm test        # check links, anchors, both languages and the built pages
+```
+
+## Licence
+
+The code in [`labs/`](labs) is under the [MIT licence](labs/LICENSE). The rest of the repository, including the text, the photos and the CV, is not licensed for reuse.

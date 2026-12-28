@@ -2,6 +2,28 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/Mohamed-Qurtam_Network(.*)",
+      "destination": "/Mohamed-Qurtam-Network-Security-Engineer.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/images/og-card.jpg",
+      "destination": "/images/og-card-v3.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/og-card-v2.jpg",
+      "destination": "/images/og-card-v3.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/og-card-ar.jpg",
+      "destination": "/images/og-card-ar-v2.jpg",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

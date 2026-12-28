@@ -1,0 +1,74 @@
+<!--
+title: Six Splunk detections for FortiGate logs
+description: Splunk searches for a port scan, a DMZ probe, a guessed admin password, a large upload, a changed policy and a beacon, with sample logs and tests.
+-->
+    <p class="page__lead">Six searches that turn FortiGate logs into alerts, a day of sample logs with six attacks hidden in it, and tests that show each search finds its attack and nothing else.</p>
+    <dl class="facts">
+      <div><dt>What</dt><dd>Detection lab</dd></div>
+      <div><dt>When</dt><dd>December 2026</dd></div>
+      <div><dt>Built with</dt><dd>Splunk SPL, Python, FortiGate log format</dd></div>
+      <div><dt>Licence</dt><dd>MIT, open source</dd></div>
+    </dl>
+    <figure class="figure">
+      {{chart}}
+      <figcaption>Log events every 30 minutes on 20 December 2026. The bars marked D1 to D6 contain an attack. All 1,244 events are invented.</figcaption>
+    </figure>
+    <section class="part">
+      <h2>Problem</h2>
+      <div>
+        <p>A firewall writes thousands of lines a day, and almost all of them are normal. An alert is only useful if it finds the few lines that matter without a pile of false alarms.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Detections</h2>
+      <div>
+        <div class="scroll" role="region" aria-label="Detections" tabindex="0">
+          <table>
+            <thead><tr><th>ID</th><th>Finds</th><th>Limit</th><th>MITRE ATT&amp;CK</th></tr></thead>
+            <tbody>
+              <tr><td>D1</td><td>Port scan from the internet</td><td>15 ports in 5 minutes</td><td>T1595 Active Scanning</td></tr>
+              <tr><td>D2</td><td>DMZ server probes the office network</td><td>3 targets in 10 minutes</td><td>T1046 Network Service Discovery</td></tr>
+              <tr><td>D3</td><td>Admin password guessed</td><td>5 failures, then a login, in 15 minutes</td><td>T1110 Brute Force</td></tr>
+              <tr><td>D4</td><td>Large upload to one outside address</td><td>500 MB in an hour</td><td>T1048 Exfiltration Over Alternative Protocol</td></tr>
+              <tr><td>D5</td><td>Firewall policy changed</td><td>Every change; high if it opens “all”</td><td>T1686.002 Network Device Firewall</td></tr>
+              <tr><td>D6</td><td>Beacon to one outside address</td><td>12 connections, 10% jitter</td><td>T1071 Application Layer Protocol</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="part__small">Technique IDs are from ATT&amp;CK v20.2.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>One search, explained</h2>
+      <div>
+        <p>D3 counts failed admin logins per address over the last 15 minutes, then keeps only a successful login that follows five or more of them. Failures alone are noise. Failures followed by a success mean someone is in.</p>
+        <pre class="code" dir="ltr" tabindex="0"><code>`fgt_logs` type="event" logid IN ("0100032001", "0100032002")
+| sort 0 _time
+| streamstats time_window=15m
+    count(eval(logid="0100032002")) AS failures BY srcip
+| where logid="0100032001" AND failures &gt;= `admin_failures`
+| table _time, srcip, user, ui, failures</code></pre>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Testing</h2>
+      <div>
+        <ul>
+          <li>Each attack raises only its own alert.</li>
+          <li>Twenty different normal days raise none. They include look-alikes: a night backup larger than the upload limit, time sync as regular as a beacon, and an admin who mistypes a password.</li>
+          <li>For the scan and the password search, one event below the limit stays quiet and the limit itself raises the alert.</li>
+        </ul>
+        <p>The same logic runs in Python, which reads its limits from the file Splunk uses, so the tests run without Splunk.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Limits</h2>
+      <div>
+        <ul>
+          <li><strong>The searches have not been run in Splunk yet.</strong> The tests check the logic in Python.</li>
+          <li>A patient attacker stays under every limit. The numbers have to be tuned to each network’s normal traffic.</li>
+          <li>D1 and D2 need the firewall to log traffic dropped by the implicit deny.</li>
+        </ul>
+      </div>
+    </section>
+    <p class="page__actions"><a class="btn btn--primary" href="https://github.com/Mohamed-Qurtam/My_Portfolio/tree/main/labs/fortigate-splunk-detections" target="_blank" rel="noopener noreferrer">See the code on GitHub{{ext}}</a></p>
