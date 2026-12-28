@@ -51,7 +51,7 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 | Firewall demo | `.sim` | Connections are in `CASES` (`index.js`), texts in `VERDICT`, rules in the HTML. `rule` is the rule that decides; 0 means DoS protection. |
 | Lists | `.skill`, `.repo-card`, `.cert` | Rows with a line between them, not boxes. |
 | Proof link | `a[data-find]` | Opens the certificate list searched for that word. The number is checked by `npm test`. |
-| Moving strips | `[data-marquee]` | The copy is made by JS, hidden from screen readers. The pause button stops all looping motion. |
+| Moving strips | `[data-marquee]` | Mouse: a sliding row (`.is-moving`). Touch or up to 900px: a row to swipe that moves on by one item when left alone (`.is-swipe`). Do not bring the sliding row back on phones: it is too large for their graphics memory, and badges go blank. The copy that closes the loop is made by JS and hidden from screen readers. The pause button stops all looping motion. |
 | Credential | `.cert` | A plain link; JS opens it in the dialog. `data-category`, `data-featured`, `data-links`. |
 | Dialog | `.dlg` | Native `<dialog>`. Drive files are framed; issuer sites get an "open in new tab" card. |
 | Contact knobs | `.knob` | The notch turns on hover. |

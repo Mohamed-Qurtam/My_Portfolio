@@ -294,25 +294,75 @@
   }
 
   /* ---------- Moving strips and the pause button ---------- */
+  /* Mouse: one long row slides past (CSS animation) and stops under the pointer.
+     Touch or narrow screens: a row you can swipe, which moves on by one item when left
+     alone. A phone cannot keep the long sliding row in graphics memory, so parts of it
+     went blank; a scrolling row only draws what is on screen. */
   function setupMarquees() {
     if (still) return;
+    const swipe = matchMedia('(any-pointer: coarse), (max-width: 900px)');
     $$('[data-marquee]').forEach((marquee) => {
       const group = marquee.firstElementChild;
       const track = el('div', { class: 'marquee__track' });
+      const copy = group.cloneNode(true);
       marquee.append(track);
-      track.append(group);
-      marquee.classList.add('is-moving');
-      // Cloning a lazy image downloads it at once, so make the copy only when the strip is near.
+      track.append(group, copy);
+
+      // The copy closes the loop. It can be tapped, but keyboards and screen readers skip it.
+      copy.setAttribute('aria-hidden', 'true');
+      $$('a', copy).forEach((a) => { a.tabIndex = -1; });
+      copy.addEventListener('mousedown', (e) => e.preventDefault()); // a click must not move focus into hidden content
+
+      function setMode() {
+        marquee.scrollLeft = 0;
+        marquee.classList.toggle('is-moving', !swipe.matches);
+        marquee.classList.toggle('is-swipe', swipe.matches);
+      }
+      swipe.addEventListener('change', setMode);
+      setMode();
+
+      // Fetch every image before the strip is reached, so none arrives late.
       new IntersectionObserver(([entry], observer) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        const copy = group.cloneNode(true);
-        copy.inert = true;
-        copy.setAttribute('aria-hidden', 'true');
-        track.append(copy);
-      }, { rootMargin: '600px' }).observe(marquee);
-      // Tabbing to a badge scrolls the strip to it; undo that when focus leaves.
-      marquee.addEventListener('focusout', (e) => { if (!marquee.contains(e.relatedTarget)) marquee.scrollLeft = 0; });
+        $$('img', marquee).forEach((img) => { img.loading = 'eager'; });
+      }, { rootMargin: '1500px' }).observe(marquee);
+
+      let visible = false, touched = false, timer = 0;
+      const items = [...group.children, ...copy.children];
+      const rtl = getComputedStyle(marquee).direction === 'rtl';
+      /** Distance from the start edge of the strip to the start edge of an item. */
+      const offset = (item) => {
+        const a = item.getBoundingClientRect(), b = marquee.getBoundingClientRect();
+        return (rtl ? b.right - a.right : a.left - b.left) - parseFloat(getComputedStyle(marquee).paddingInlineStart);
+      };
+      const busy = () => !visible || touched || document.hidden || !swipe.matches
+        || root.classList.contains('motion-off') || root.classList.contains('menu-open')
+        || (mouse && marquee.matches(':hover')) || marquee.querySelector(':focus-visible');
+      function step() {
+        rest();
+        if (busy()) return;
+        const loop = offset(copy) - offset(group);
+        if (Math.abs(marquee.scrollLeft) >= loop - 1) { // showing the copy: the same view exists one loop back
+          marquee.scrollLeft += rtl ? loop : -loop;
+          return;
+        }
+        const next = items.find((item) => offset(item) > 4);
+        if (next) marquee.scrollBy({ left: offset(next) * (rtl ? -1 : 1), behavior: 'smooth' });
+      }
+      function rest() { clearTimeout(timer); if (visible) timer = setTimeout(step, 2200); }
+
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; rest(); }).observe(marquee);
+      marquee.addEventListener('scroll', rest, { passive: true }); // count from when the strip stops
+      marquee.addEventListener('touchstart', () => { touched = true; }, { passive: true });
+      ['touchend', 'touchcancel'].forEach((type) => marquee.addEventListener(type, () => { touched = false; rest(); }, { passive: true }));
+      // Tabbing to a badge brings it to the middle of the sliding row; undo that when focus leaves.
+      marquee.addEventListener('focusin', (e) => {
+        if (!swipe.matches && e.target.matches(':focus-visible')) e.target.scrollIntoView({ block: 'nearest', inline: 'center' });
+      });
+      marquee.addEventListener('focusout', (e) => {
+        if (!swipe.matches && !marquee.contains(e.relatedTarget)) marquee.scrollLeft = 0;
+      });
     });
   }
 
@@ -364,12 +414,13 @@
       observer.disconnect();
       $$('[data-count]', list).forEach((node) => {
         const final = node.textContent;
+        const digits = (n) => n.toLocaleString(isArabic ? 'ar-EG' : 'en', { useGrouping: false });
         const target = Number(node.dataset.count);
         if (target > 1000) return; // a year is not a quantity
         const start = performance.now();
         (function step(now) {
           const t = Math.min(Math.max(now - start, 0) / 900, 1);
-          node.textContent = t < 1 ? final.replace(/\d+/, Math.round(target * (1 - (1 - t) ** 3))) : final;
+          node.textContent = t < 1 ? final.replace(/[\d٠-٩]+/, digits(Math.round(target * (1 - (1 - t) ** 3)))) : final;
           if (t < 1) requestAnimationFrame(step);
         })(start);
       });
@@ -613,7 +664,7 @@
         name: a.textContent.trim(),
         by: card ? $('.cert__by, .edu__uni', card).textContent.trim() : '',
         links: a.dataset.links ? JSON.parse(a.dataset.links) : [{ url: a.href }],
-        image: image && image.src
+        image: image && image.src.replace(/\.webp$/, '.png')
       });
     });
   }

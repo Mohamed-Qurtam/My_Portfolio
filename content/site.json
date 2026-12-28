@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "meta": {
     "title": "Mohamed Qurtam — Network & Security Engineer",
-    "description": "Securing networks. Engineering resilient infrastructure. Enterprise firewalls, network segmentation, SIEM monitoring, and incident response.",
-    "canonical": "https://urtamportfolio.vercel.app/",
+    "description": "Network and security engineer in Egypt: Palo Alto and FortiGate firewall policy, segmentation and Splunk monitoring. Open to SOC and network security roles.",
+    "canonical": "https://qurtamportfolio.vercel.app/",
     "lang": "en",
     "themeColor": "#0e1012"
   },
@@ -11,12 +11,10 @@
     "name": "Mohamed Ahmed Qurtam",
     "preferredName": "Mohamed Qurtam",
     "headline": "Network & Security Engineer",
-    "tagline": "Securing networks. Engineering resilient infrastructure.",
-    "subheadline": "Network & Security Engineer with Tier 1 SOC Operations Competency",
-    "status": "DEFENSIVE SECURITY · RESILIENT INFRASTRUCTURE",
-    "bio": "Working at the intersection of network infrastructure and defensive security. Designing, deploying and securing enterprise infrastructure across the MENA region at CIS.",
-    "location": "Cairo, Egypt",
-    "email": "mohamedqurtam99@gmail.com",
+    "tagline": "I build enterprise networks, then I defend them.",
+    "bio": "I’m a network and security engineer with a degree in Communication & Electronics Engineering. I configure routers, switches and firewalls, then monitor them in Splunk. Knowing how a network is built helps me read its logs, triage alerts and respond faster.",
+    "location": "Egypt",
+    "email": "moqurtam@gmail.com",
     "phone": "+20 101 522 0163",
     "cvPdf": "Mohamed-Qurtam_Network security engineer.pdf",
     "social": {
@@ -26,20 +24,20 @@
   },
   "stats": [
     {
-      "value": "12+",
-      "label": "Enterprise Deployments"
+      "value": "19",
+      "label": "Certificates"
     },
     {
-      "value": "99.98%",
-      "label": "Core Uptime SLA"
+      "value": "20+",
+      "label": "Cybersecurity modules created"
     },
     {
-      "value": "30+",
-      "label": "Security Credentials"
+      "value": "200+",
+      "label": "Technical sessions managed"
     },
     {
-      "value": "24/7",
-      "label": "SOC Triage Competency"
+      "value": "2024",
+      "label": "B.Sc. graduate, Excellent with Honors"
     }
   ],
   "experience": [
@@ -47,23 +45,31 @@
       "role": "Network & Security Engineer",
       "company": "CIS",
       "period": "Sep 2026 – Present",
-      "location": "MENA Region",
-      "bullets": [
-        "Architect, configure, and maintain enterprise perimeter defense using Palo Alto Networks NGFW and Fortinet FortiGate appliances.",
-        "Implement micro-segmentation, zero-trust network access (ZTNA), and multi-vendor IPsec VPN tunnels across distributed branch sites.",
-        "Integrate centralized syslog and SIEM feeds for real-time security event telemetry, alert correlation, and incident triage."
-      ]
+      "summary": "Design, deploy and secure enterprise network and security infrastructure for clients across the MENA region, including firewalls, switching, Wi-Fi and SD-WAN. Monitor and troubleshoot to meet SLAs, run security hardening and vulnerability assessments, and document solutions for client handover."
     },
     {
-      "role": "Network Infrastructure & Security Specialist",
-      "company": "Enterprise Infrastructure Projects",
-      "period": "2024 – 2026",
-      "location": "Egypt",
-      "bullets": [
-        "Configured Cisco Catalyst switching hierarchies (VLANs, VTP, STP/RSTP, EtherChannel) and dynamic routing (OSPF, EIGRP, BGP).",
-        "Engineered redundant gateway protocols (HSRP/VRRP) and deployed ACL policies enforcing least-privilege traffic flow.",
-        "Conducted vulnerability assessments, baseline security hardening, and disaster recovery backup workflows using Veeam Backup & Replication."
-      ]
+      "role": "Programming Tutor (DEMI)",
+      "company": "iSchool",
+      "period": "Jul 2026 – Aug 2026",
+      "summary": "Taught programming lessons and guided students through coding projects and problem solving."
+    },
+    {
+      "role": "IT Specialist",
+      "company": "Information Systems Department, Egyptian Military Academy",
+      "period": "Apr 2025 – Jun 2026",
+      "summary": "Maintained and repaired computers, monitors and printers. Managed user accounts, and installed firmware, updates and system images on PCs."
+    },
+    {
+      "role": "Content Creator, Cybersecurity Track",
+      "company": "Armstrong",
+      "period": "Jul 2024 – Sep 2024",
+      "summary": "Created 20+ educational modules that explain cybersecurity concepts in simple terms."
+    },
+    {
+      "role": "Session Coordinator",
+      "company": "Almentor",
+      "period": "Dec 2023 – Apr 2025",
+      "summary": "Managed 200+ technical sessions and reduced session issues by improving how they were coordinated."
     }
   ],
   "education": {
@@ -71,66 +77,39 @@
     "institution": "Benha University · Faculty of Engineering at Shoubra",
     "graduation": "June 2024",
     "grade": "Excellent with Honors",
-    "description": "An engineering foundation in communication systems, electronics, network theory, and technical problem-solving.",
     "certificateDriveUrl": "https://drive.google.com/file/d/1-AZlTNMwmeJ9LeW6W23xMRvUwEHdLBbf/view?usp=drive_link"
   },
   "skills": {
     "infrastructure": [
-      "Palo Alto NGFW",
+      "Palo Alto",
       "Fortinet FortiGate",
       "Cisco Firepower",
-      "Cisco Catalyst",
-      "BGP",
-      "OSPF",
-      "VLANs / Trunking",
-      "IPsec VPN"
+      "Routing & Switching",
+      "Network Segmentation"
     ],
     "operations": [
-      "Splunk SIEM",
+      "Splunk (SIEM)",
       "Kaspersky EDR",
       "Wireshark",
-      "Syslog Analysis",
+      "Nmap",
       "Incident Response",
-      "Veeam DR",
-      "Network Segmentation",
-      "Linux / Bash"
+      "Linux",
+      "Veeam"
     ]
   },
   "projects": [
     {
-      "id": "palo-alto-ngfw",
-      "title": "Enterprise Palo Alto NGFW & Multi-Zone Security Architecture",
-      "badge": "FEATURED ARCHITECTURE",
-      "summary": "Full design and implementation of a zero-trust multi-zone perimeter defense architecture leveraging Palo Alto NGFW.",
+      "id": "network-security-architecture",
+      "title": "Network Security Architecture",
+      "badge": "Graduation project, June 2024",
+      "summary": "A segmented enterprise network built on Palo Alto firewalls, with virtual routers and separate security zones.",
       "tags": [
-        "Palo Alto NGFW",
+        "Palo Alto",
         "Security Zones",
         "App-ID",
-        "SSL Decryption",
-        "NAT / IPsec"
-      ],
-      "metrics": [
-        "3 Segmented Security Zones",
-        "100% Inbound Threat Inspection",
-        "Sub-millisecond Policy Lookup"
-      ]
-    },
-    {
-      "id": "enterprise-datacenter-routing",
-      "title": "High-Availability Core Campus & Datacenter Routing Fabric",
-      "badge": "INFRASTRUCTURE PROJECT",
-      "summary": "Dual-homed campus core network design featuring redundant OSPF/BGP routing, HSRP failover, and LACP link aggregation.",
-      "tags": [
-        "Cisco Catalyst",
-        "OSPF / BGP",
-        "HSRP Failover",
-        "EtherChannel",
-        "ACL Hardening"
-      ],
-      "metrics": [
-        "Sub-second Failover",
-        "Zero Single-Point-of-Failure",
-        "99.98% Core Reliability"
+        "NAT",
+        "QoS",
+        "DoS protection"
       ]
     }
   ],

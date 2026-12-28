@@ -4,6 +4,33 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [4.1.0] - 2026-12-28
+
+### Vendor Badges on Phones (English and Arabic)
+- **Fixed:** badges that went blank and stuttered. The strip was one very long sliding row, about 13,800 pixels wide on an iPhone 13, with images that loaded late. On touch screens and up to 900 px it is now a row you can swipe, and it still moves on by itself, one badge at a time.
+- **Fixed:** the strip stopped for good after a badge was opened and closed.
+- **Fixed:** half of the badges (the copies that close the loop) ignored taps and clicks.
+- Badge images are sharper on phone screens, and the full-size badge is shown when one is opened.
+- Less work while the page is on screen: no blur behind the bar on touch screens, the status dot no longer repaints the page, and the section bands are no longer thousands of pixels wide.
+
+### Every Screen Size
+- No sideways scrolling from 240 px up (before: English below 312 px, Arabic below 329 px).
+- On very narrow phones the name no longer runs under the photo.
+- "Try the firewall demo" lines up with the buttons when it wraps, and the Arabic footer links are 44 px wide.
+
+### Shorter, More Exact Text
+- **Removed:** "Strengths", filler sentences in About, What I do, Experience and Education, vague skills ("SOC Metrics", "Backend Concepts", "Cloud Security Basics"), "CCNA" and "Data Center" from the technology strip, "PDF · 2023" on every note, and serial numbers under certificates.
+- **Corrected:** the Black Belt entries are issued by Cisco Black Belt Academy and Fast Track by Fortinet; the Nutanix badge no longer links to a Kaspersky verification page; "Certified" no longer claims an exam for every certificate; the Arabic page says eCIR is a preparation course.
+- **Added:** where I am based and that I work remotely.
+- **Arabic:** finished jobs are in the past tense, and the numbers use Arabic digits.
+- `content/site.json` (not published) held figures, a job and a project that are not on the site or in the CV. It now matches the site.
+
+### Other Fixes
+- The certificate window keeps its title, close button and actions in sight on small and sideways phones (they were cut off).
+- Moving through the badges with the keyboard always shows the whole badge.
+- The WhatsApp icon was drawn incorrectly.
+- The Arabic page's structured data pointed to `/ar.html`, not `/ar`.
+
 ## [4.0.0] - 2026-12-28
 
 ### Verify, Don't Trust: Claims Link to Their Proof (English and Arabic)
