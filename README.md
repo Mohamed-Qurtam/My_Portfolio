@@ -13,7 +13,7 @@ Both run with Python 3 alone. All logs, addresses and configurations in them are
 
 ## The site
 
-Plain HTML, CSS and JavaScript, with no framework, no packages and no trackers. Every page works without JavaScript.
+Plain HTML, CSS and JavaScript, with no framework and no packages. Every page works without JavaScript. Visits are counted with Vercel Web Analytics, which sets no cookies.
 
 | Path | Contents |
 |---|---|

@@ -682,7 +682,6 @@ html:not(.js) :is(.nav__toggle, .nav__theme-btn, .filters, .finder, .certs-more,
   .hero__name { animation: name .9s var(--ease) backwards; }
   .js .will-rise { opacity: 0; transform: translateY(20px); }
   .js .will-rise.is-in { opacity: 1; transform: none; transition: opacity .6s var(--ease) var(--d, 0ms), transform .7s var(--ease) var(--d, 0ms), border-color .25s; }
-  .cert.is-new { animation: rise .45s var(--ease) backwards; }
   .dlg[open] { animation: rise .35s var(--ease); }
   @supports (animation-timeline: view()) {
     .timeline { view-timeline: --rail block; }

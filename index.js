@@ -690,10 +690,9 @@
   }
 
   /* ---------- Visitor counter: Vercel Web Analytics, no cookies ----------
-     Turn it on in the Vercel dashboard first (project, Analytics, Enable), then set this to true. */
-  const COUNT_VISITS = false;
+     Vercel serves this file once Analytics is enabled for the project and the site is deployed again. */
   function setupVisitorCounter() {
-    if (COUNT_VISITS) document.head.append(el('script', { src: '/_vercel/insights/script.js', defer: '' }));
+    document.head.append(el('script', { src: '/_vercel/insights/script.js', defer: '' }));
   }
 
   /* ---------- Start: one failing feature must not stop the others ---------- */

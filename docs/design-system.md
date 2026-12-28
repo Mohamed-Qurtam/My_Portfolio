@@ -53,7 +53,7 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 | Log chart | `.chart` | Drawn by `scripts/build-pages.js` from `labs/fortigate-splunk-detections/samples/fortigate.log`. Never edit it in the HTML. |
 | Topology | `.topo` | Boxes and lines in CSS, so it mirrors in Arabic and never needs scaling down. |
 | Page part | `.part` | A heading beside its text on project pages, the notes and the CV. |
-| Contact form | `.ask` | Hidden until JS runs. It opens the visitor's own email app or WhatsApp and stores nothing. |
+| Contact form | `.ask` | Hidden until JS runs. It opens the visitor's own email app or WhatsApp and does not keep the message. |
 | Lists | `.skill`, `.repo-card`, `.cert` | Rows with a line between them, not boxes. |
 | Proof link | `a[data-find]` | Opens the certificate list searched for that word. The number is checked by `npm test`. |
 | Moving strips | `[data-marquee]` | Mouse: a sliding row (`.is-moving`). Touch or up to 900px: a row to swipe that moves on by one item when left alone (`.is-swipe`). Do not bring the sliding row back on phones: it is too large for their graphics memory, and badges go blank. The copy that closes the loop is made by JS and hidden from screen readers. The pause button stops all looping motion. |

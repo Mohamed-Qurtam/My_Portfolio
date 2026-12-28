@@ -11,7 +11,7 @@ All notable improvements, security hardening measures, architectural decouplings
 - **Firewall policy audit tool** (`labs/fortigate-policy-audit`): reads a FortiGate configuration backup and reports 12 kinds of mistakes, including policies that can never match. 25 tests.
 
 ### New Pages (English and Arabic)
-- A page for the graduation project and for each lab: problem, design, testing and limits.
+- A page for the graduation project (grade: Excellent) and for each lab: problem, design, testing and limits.
 - Four short technical notes.
 - An archive for the earlier student projects. The memory game now says it was a team project and that most of the code is by teammates.
 - A web CV at `/cv` (English). The PDF is now `Mohamed-Qurtam-Network-Security-Engineer.pdf`, and the old address redirects to it.
@@ -21,7 +21,7 @@ All notable improvements, security hardening measures, architectural decouplings
 - **Numbers:** vendor certificates, audit checks, detections and the degree replace "sessions managed" and "modules created". Those two stay in the job entries.
 - **CIS:** four points instead of a paragraph, and the products the introduction names.
 - **Certificates:** labels say what each one is. "Program", "Foundation" and "Scholarship" are gone, two courses moved from certificates to training, and NSE and RCNA show how long they are valid. Fortinet certificates link to Fortinet's own verification page, and AWS Cloud Foundations to Credly.
-- **Contact form:** opens the visitor's own email app or WhatsApp with the message filled in. The site stores nothing.
+- **Contact form:** opens the visitor's own email app or WhatsApp with the message filled in. The site does not keep it.
 - Teaching and content roles are folded under one line.
 
 ### Under the Hood
@@ -30,8 +30,8 @@ All notable improvements, security hardening measures, architectural decouplings
 - New share images without a job title that is not mine. The old addresses redirect.
 - The WebP portrait is smaller, from 57 to 43 KB.
 - `npm test` also checks the new pages, links to a section on another page, and the sitemap. CI runs the lab tests.
-- A visitor counter without cookies is ready in `index.js` and switched off.
-- **Removed from the repository:** old internal audit notes and a workflow that thanked people for contributing.
+- Visits are counted with Vercel Web Analytics, which sets no cookies.
+- **Removed from the repository:** files nothing used. An old photo, internal audit and decision notes, `build.js` and `content/site.json`, the Netlify `_headers` file, a workflow that thanked people for contributing, and issue templates and a bot setting left over from another project.
 
 ---
 

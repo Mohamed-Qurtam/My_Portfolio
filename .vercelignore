@@ -7,7 +7,6 @@ content/**
 labs
 labs/**
 README.md
-build.js
 package.json
 package-lock.json
 CHANGELOG.md
@@ -17,8 +16,6 @@ _internal
 _internal/**
 scratch
 scratch/**
-OPEN-DECISIONS.md
 lighthouserc.json
 scripts
 scripts/**
-_headers
