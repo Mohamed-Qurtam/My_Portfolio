@@ -25,7 +25,6 @@
     from: (name) => `رسالة من ${name}`,
     time: (now) => `، الساعة الآن ${now}`,
     chart: 'أشر إلى عمود لقراءته، أو اختر هجومًا.', attacks: 'الهجمات في السجل',
-    addressCopied: 'تم النسخ', addressFailed: 'تعذّر النسخ',
     noApp: 'إن لم يُفتح تطبيق البريد، أرسل رسالتك إلى moqurtam@gmail.com.'
   } : {
     toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
@@ -41,7 +40,6 @@
     from: (name) => `Message from ${name}`,
     time: (now) => `, ${now} right now`,
     chart: 'Point at a bar to read it, or pick an attack.', attacks: 'Attacks in the log',
-    addressCopied: 'Copied', addressFailed: 'Could not copy',
     noApp: 'If your email app did not open, send your message to moqurtam@gmail.com.'
   };
 
@@ -889,20 +887,6 @@
     });
   }
 
-  function setupCopyAddress() {
-    const button = $('#copyAddress');
-    const label = button.textContent;
-    let timer = 0;
-    button.hidden = false;
-    button.setAttribute('aria-live', 'polite');
-    button.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText('moqurtam@gmail.com'); button.textContent = TEXT.addressCopied; }
-      catch { button.textContent = TEXT.addressFailed; }
-      clearTimeout(timer);
-      timer = setTimeout(() => { button.textContent = label; }, 2500);
-    });
-  }
-
   /* ---------- Visitor counter: Vercel Web Analytics, no cookies ----------
      Vercel serves this file once Analytics is enabled for the project and the site is deployed again. */
   function setupVisitorCounter() {
@@ -912,7 +896,7 @@
   /* ---------- Start: one failing feature must not stop the others ---------- */
   const everywhere = [setupTheme, setupVisitorCounter, setupCharts];
   const homeOnly = [
-    setupMenu, setupContactForm, setupCopyAddress, setupCertificates, setupCredentials, setupFirewall,
+    setupMenu, setupContactForm, setupCertificates, setupCredentials, setupFirewall,
     setupPerimeter, setupRole, setupLocalTime, setupStrips, setupReveal, setupCounters, setupScrollSpy, setupProgress
   ];
   [...everywhere, ...($('#hero') ? homeOnly : [])].forEach((setup) => {
