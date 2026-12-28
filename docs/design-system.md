@@ -1,6 +1,6 @@
 # Design system
 
-Applies to version 5.2.0 of every page. Every token lives at the top of `index.css`.
+Applies to version 5.2.1 of every page. Every token lives at the top of `index.css`.
 
 **Idea:** verify, don't trust. A claim on the page links to the certificate, job or project behind it.
 
@@ -60,7 +60,7 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 | Progress | `.nav__progress`, `.to-top`, `.timeline::after` | The line under the bar and the ring of the "Back to top" button show how much of the page is read. The lines beside the jobs grow down to 60% of the height of the screen. All three are set by `setupProgress`. Do not use CSS scroll timelines for them: Safari on the iPhone left the line under the bar near its start. |
 | Next project | `.next` | The last thing on a project page. Added by `scripts/build-pages.js`, in the order of `PAGES`. |
 | Footer links | `.footer__links` | The same places on every page. On a phone this is the way from one project page to the others. |
-| Contact form | `.ask` | Hidden until JS runs. It opens the visitor's own email app or WhatsApp and does not keep the message. Fields with only spaces count as empty. After "Open in email" a line gives the address, in case no app opened. The address also stands beside the form, with a button that copies it. |
+| Contact form | `.ask` | Hidden until JS runs. It opens the visitor's own email app or WhatsApp and does not keep the message. Fields with only spaces count as empty. After "Open in email" a line gives the address, in case no app opened. |
 | Lists | `.skill`, `.repo-card`, `.cert` | Rows with a line between them, not boxes. |
 | Proof link | `a[data-find]` | Opens the certificate list searched for that word. The number is checked by `npm test`. |
 | Moving strips | `[data-marquee]` | They move all the time, on every device (`setupStrips`). Every item has its own small animation and comes back at the end when it has left at the start. Do not animate the whole row instead: it is too large for the graphics memory of a phone, and badges go blank. A mouse over the strip, a finger on it or the keyboard focus holds it, and a finger can push it. `.moves` on `<html>` means motion is allowed; without it the items stand in a grid. |

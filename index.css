@@ -420,13 +420,9 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 /* ---------- Contact ---------- */
 .contact .section__title { font-size: 1.125rem; font-weight: 600; letter-spacing: 0; margin-block-end: 1rem; }
 .contact__grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
-.contact__grid > :first-child { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; gap: .75rem clamp(2rem, 6vw, 5rem); }
+.contact__grid > :first-child { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: repeat(2, auto) 1fr; gap: .75rem clamp(2rem, 6vw, 5rem); }
 .contact__headline { font-size: clamp(3.25rem, 11.5vw, 9rem); font-weight: 700; letter-spacing: -.055em; line-height: .92; margin-inline-start: -.04em; }
 .contact__intro { max-width: 34ch; margin-block-start: 1.25rem; color: var(--text-2); font-size: 1.1875rem; }
-.contact__reply { color: var(--text-2); }
-.contact__address { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin-block-start: .75rem; }
-.contact__address a { max-width: 100%; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.125rem, 2vw, 1.375rem); font-weight: 600; letter-spacing: -.01em; text-decoration-color: var(--accent); text-underline-offset: .35em; }
-.contact__copy { min-height: 44px; min-width: 6.5rem; color: var(--accent); font-size: .9375rem; font-weight: 600; text-align: start; }
 .knob-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.75rem 1rem; padding-block-start: clamp(2rem, 4vw, 3rem); border-block-start: 1px solid var(--line); }
 .knob { --hi: #353d45; --lo: #14181b; --cap-hi: #3b444d; --cap-lo: #1b2024; --icon: #fff; --notch: #8d98a3; display: grid; justify-items: center; gap: .8rem; color: var(--text-2); text-decoration: none; }
 .knob--green { --hi: #6fe0b0; --lo: #1f9d6b; --cap-hi: #82ecbf; --cap-lo: #2bb27b; --icon: #05261a; --notch: #e2fff2; }
@@ -442,7 +438,7 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 .knob:focus-visible { outline: none; }
 .knob:focus-visible .knob__dial { outline: 3px solid var(--accent); outline-offset: 4px; }
 
-.ask { display: grid; grid-area: 1 / 2 / span 5; align-content: start; gap: .4rem; }
+.ask { display: grid; grid-area: 1 / 2 / span 3; align-content: start; gap: .4rem; }
 .ask label { font-weight: 600; font-size: .9375rem; }
 .ask :is(input, textarea) { width: 100%; min-height: 48px; margin-block-end: .6rem; padding: .7rem 1rem; border: 1px solid var(--control-line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
 .ask__send { display: flex; flex-wrap: wrap; gap: .75rem; }
@@ -560,7 +556,7 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
   .btn--ghost:hover, .nav__lang-btn:hover, .nav__theme-btn:hover, .filters__btn:hover, .dlg__close:hover, .sim__case:hover, .chart__pick:hover { border-color: var(--accent); }
   .to-top:hover .to-top__track { stroke: var(--control-line); }
   .nav__link:hover, .hero__social-link:hover { color: var(--text); }
-  .guard__send:hover, .contact__copy:hover { color: var(--accent-hover); }
+  .guard__send:hover { color: var(--accent-hover); }
   .guard__send:hover { background: var(--tint); }
   .vendor:hover, .lab:hover, .cert:has(a):hover { border-color: var(--accent); }
   .cert__title a:hover, .edu__link:hover, .skill__proof a:hover, .repo-card__link:hover, .lab__links a:hover, .page__back a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
@@ -757,7 +753,7 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 /* ---------- Print ---------- */
 @media print {
   :root, [data-theme] { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --text-2: #222; --text-3: #444; --accent: #0a5c3c; --deny: #8f1f0c; --line: #bbb; --line-2: #ccc; }
-  .nav, .hero__canvas, .hero__actions, .hero__socials, .hero__photo-col, .contact__address, .chart__tools, #localTime span, .sim__controls, .sim__verdict, .finder, .legend summary, .filters, .certs-more, .marquee, .subhead:has(+ .marquee), .next, .footer__links, .to-top, .skip-link, .ask, .page__back, .page__actions { display: none !important; }
+  .nav, .hero__canvas, .hero__actions, .hero__socials, .hero__photo-col, .chart__tools, #localTime span, .sim__controls, .sim__verdict, .finder, .legend summary, .filters, .certs-more, .marquee, .subhead:has(+ .marquee), .next, .footer__links, .to-top, .skip-link, .ask, .page__back, .page__actions { display: none !important; }
   .hero__grid, .sim { display: block; min-height: 0; }
   .hero__name, .contact__headline { font-size: 3rem; }
   .projects, .contact { background: none; }

@@ -4,6 +4,12 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.2.1] - 2026-12-28
+
+- **Contact:** removed the "I usually reply within 24 hours" line, and the email address with its copy button beside the form. The Email button below the form stays.
+
+---
+
 ## [5.2.0] - 2026-12-28
 
 ### The Photo
