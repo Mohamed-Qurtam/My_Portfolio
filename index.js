@@ -227,7 +227,13 @@
     const spoken = el('span', { class: 'sr-only', role: 'status' });
     guard.append(spoken);
 
-    const TRAFFIC = [['ssl', 1], ['ms-rdp', 0], ['dns', 1], ['telnet', 0], ['smb', 0], ['sip', 1], ['bittorrent', 0]];
+    // What flies in, in this order: 1 is let through, 0 is stopped. Names of up to 10 characters
+    // (bittorrent) fit the answer under the photo; a longer one makes it change its width.
+    const TRAFFIC = [
+      ['ssl', 1], ['ms-rdp', 0], ['dns', 1], ['telnet', 0], ['smb', 0], ['sip', 1],
+      ['bittorrent', 0], ['ntp', 1], ['ssh', 0], ['http', 1], ['ftp', 0], ['snmp', 0],
+      ['smtp', 1], ['mysql', 0], ['ipsec', 1], ['vnc', 0], ['ping', 1], ['tftp', 0]
+    ];
     const PORTS = 120, TURN = Math.PI * 2, OUT = 1.1; // OUT: seconds a stopped packet stays in view
     let width = 0, height = 0, cx = 0, cy = 0, ring = 0, inner = 0, tick = 8, side = 1, stacked = false;
     // The paint stands here and not only in the CSS: a browser may run this file before the
