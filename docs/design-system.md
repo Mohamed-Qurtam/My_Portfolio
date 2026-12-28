@@ -1,6 +1,6 @@
 # Design system
 
-Applies to version 5.2.1 of every page. Every token lives at the top of `index.css`.
+Applies to version 5.3.0 of every page. Every token lives at the top of `index.css`.
 
 **Idea:** verify, don't trust. A claim on the page links to the certificate, job or project behind it.
 
@@ -8,17 +8,20 @@ Applies to version 5.2.1 of every page. Every token lives at the top of `index.c
 
 | Token | Dark (default) | Light | Used for |
 |---|---|---|---|
-| `--bg` | `#091512` | `#f5f9f7` | Page background, firewall demo |
-| `--surface` | `#0f1f1b` | `#ffffff` | Project panel, dialog, badge |
-| `--band` | `#0d1b18` | `#eaf2ee` | Full-width band behind Projects and Contact |
-| `--surface-2` | `#172b26` | `#e9f1ed` | Dialog viewer, rule being checked |
-| `--text` | `#eef6f2` | `#10261f` | Headings, lead text |
-| `--text-2` | `#b3c7bf` | `#40574f` | Body copy |
-| `--text-3` | `#8ea69d` | `#556b63` | Captions, dates |
-| `--accent` | `#52c492` | `#0a7049` | Links, primary button, "Allow" |
-| `--deny` | `#ff8f7a` | `#b3321c` | "Deny" and "Blocked" in the demo and the hero, "Critical" in the audit result |
-| `--line` | `#234039` | `#cbdad3` | Dividers |
-| `--control-line` | `#55706a` | `#78908a` | Button and field outlines |
+| `--bg` | `#06110e` | `#f6faf8` | Page background, firewall demo |
+| `--surface` | `#0c1c17` | `#fff` | Project panel, dialog, badge |
+| `--band` | `#0a1814` | `#e9f3ee` | Full-width band behind Projects |
+| `--surface-2` | `#142a23` | `#e7f1ec` | Dialog viewer, rule being checked |
+| `--text` | `#f1f8f4` | `#0b211a` | Headings, lead text |
+| `--text-2` | `#b6cac1` | `#3b534a` | Body copy |
+| `--text-3` | `#8fa89e` | `#526960` | Captions, dates |
+| `--accent` | `#3fd89a` | `#00704a` | Links, primary button, "Allow" |
+| `--deny` | `#ff5257` | `#c8102e` | Red words and lines: "Deny", the ring where a packet is stopped, "Critical" in the audit result |
+| `--deny-fill` | `#dc1f31` | `#c8102e` | Red areas with white text: a stopped packet, the "Blocked" tag |
+| `--line` | `#1f3a32` | `#cbdad3` | Dividers |
+| `--control-line` | `#587469` | `#748c83` | Button and field outlines |
+
+Contact is a deep green band (`#0a4431`), the same in both themes. `.contact` brings its own set of tokens for it.
 
 The light theme says `color-scheme: only light`, in `index.css` and in a meta tag set by `theme.js` and `index.js`. Without `only`, Safari 27.3 and later (Adaptive Dark Mode) and Chrome on Android may darken it into a grey page with unreadable text.
 
@@ -26,17 +29,20 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 
 | Text | on `--bg` | on `--surface` | on `--surface-2` |
 |---|---|---|---|
-| `--text` | 16.94 / 14.99 | 15.50 / 15.92 | 13.55 / 13.85 |
-| `--text-2` | 10.50 / 7.34 | 9.61 / 7.79 | 8.40 / 6.78 |
-| `--text-3` | 7.18 / 5.39 | 6.57 / 5.72 | 5.74 / 4.98 |
-| `--accent` | 8.58 / 5.77 | 7.85 / 6.13 | 6.86 / 5.33 |
-| `--deny` | 8.39 / 5.83 | 7.68 / 6.20 | 6.71 / 5.39 |
+| `--text` | 17.80 / 16.00 | 16.31 / 16.84 | 14.06 / 14.59 |
+| `--text-2` | 11.16 / 7.91 | 10.22 / 8.33 | 8.81 / 7.21 |
+| `--text-3` | 7.55 / 5.62 | 6.92 / 5.92 | 5.96 / 5.13 |
+| `--accent` | 10.51 / 5.84 | 9.63 / 6.15 | 8.30 / 5.32 |
+| `--deny` | 6.03 / 5.59 | 5.52 / 5.88 | 4.76 / 5.10 |
+
+White on `--deny-fill`: 4.90 / 5.88.
 
 ## Type
 
-- **Space Grotesk** (one variable file, 300–700) for everything people read or press.
-- **IBM Plex Mono** only for addresses, packet names, searches and tool output.
-- **IBM Plex Sans Arabic** (400, 600) on the Arabic page; letter-spacing is 0 there because tracking breaks joined letters.
+- **Qurtam Sans** (one variable file, weight 400–800, width 100–125%) for everything people read or press. It is Mona Sans with fewer weights and widths; the licence keeps the name "Mona" for the original file. Headlines, big figures and results use the wide cut (`--wide`), everything else the normal one.
+- **Martian Mono** (400–600) only for addresses, packet names, searches and tool output.
+- **Alexandria** (400–800) on the Arabic page: its wide letters match the wide cut. Letter-spacing is 0 there because tracking breaks joined letters.
+- The licences are in `fonts/licences/`.
 - Smallest text is 12px. Paragraphs stop at about 66 characters. Labels are in sentence case.
 
 ## Layout
@@ -50,7 +56,7 @@ Contrast ratios, dark / light (WCAG AA needs 4.5 for text):
 | Component | Class | Notes |
 |---|---|---|
 | Buttons | `.btn--primary`, `.btn--ghost` | 48px tall. One filled button per group. |
-| Portrait | `.guard` | The photo in a green disc, inside a ring of ports. `.guard` holds the shapes, `setupPerimeter` draws the ring and the packets on `#heroCanvas` behind them. The ring lets some packets through and stops the others. A click in the hero sends one from that place, "Send a test packet" does it from the keyboard. The figure is cut by the disc below and free above it, so the head stands out. |
+| Portrait | `.guard` | The photo in a green disc, inside a ring of ports. `.guard` holds the shapes, `setupPerimeter` draws the ring and the packets on `#heroCanvas` behind them. The ring lets some packets through and stops the others: a stopped packet turns red, with a red arc where it hit. The colours of the canvas are in `PAINT` (`index.js`), not read from the CSS, because a browser can run the script before the stylesheet is ready and everything would be drawn in black. `npm test` compares them with the tokens. A click in the hero sends one from that place, "Send a test packet" does it from the keyboard. The figure is cut by the disc below and free above it, so the head stands out. |
 | Portrait files | `images/portrait-*` | 720 x 860 and 480 x 573, cut out, belt left out. The head starts 20px under the top edge; `.guard__figure` depends on these proportions. |
 | Firewall demo | `.sim` | Connections are in `CASES` (`index.js`), texts in `VERDICT`, rules in the HTML. `rule` is the rule that decides; 0 means DoS protection. |
 | Lab | `.lab` | Two projects side by side, each with a picture made from its own data: the log chart and the audit result. |
