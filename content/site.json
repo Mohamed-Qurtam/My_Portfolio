@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "meta": {
     "title": "Mohamed Qurtam — Network & Security Engineer",
-    "description": "Network and security engineer in Egypt: Palo Alto and FortiGate firewall policy, segmentation and Splunk monitoring. Open to SOC and network security roles.",
+    "description": "Network and security engineer in Egypt: Palo Alto and FortiGate firewall policy, segmentation and Splunk monitoring.",
     "canonical": "https://qurtamportfolio.vercel.app/",
     "lang": "en",
     "themeColor": "#0e1012"

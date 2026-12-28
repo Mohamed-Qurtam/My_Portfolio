@@ -21,7 +21,7 @@ All notable improvements, security hardening measures, architectural decouplings
 ### Shorter, More Exact Text
 - **Removed:** "Strengths", filler sentences in About, What I do, Experience and Education, vague skills ("SOC Metrics", "Backend Concepts", "Cloud Security Basics"), "CCNA" and "Data Center" from the technology strip, "PDF · 2023" on every note, and serial numbers under certificates.
 - **Corrected:** the Black Belt entries are issued by Cisco Black Belt Academy and Fast Track by Fortinet; the Nutanix badge no longer links to a Kaspersky verification page; "Certified" no longer claims an exam for every certificate; the Arabic page says eCIR is a preparation course.
-- **Removed from the hero:** the "Open to SOC and network security roles" line.
+- **Removed from the hero, and from the search and link preview text:** the "Open to SOC and network security roles" line.
 - **CV:** eCIR moved from Certifications to Training as "eCIR prep course (52 hours)", which is what the certificate says. Nothing else in the CV changed.
 - **Added:** where I am based and that I work remotely.
 - **Arabic:** finished jobs are in the past tense, and the numbers use Arabic digits.
