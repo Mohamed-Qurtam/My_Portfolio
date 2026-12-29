@@ -4,6 +4,13 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.7.2] - 2026-12-29
+
+- **Portrait:** the head no longer looks cut out of another picture. The haircut is the same, but its edge is now made of the single hairs of the first photo, and the flat black part on the left has hair in it. The light line around the ears, the neck and the suit is gone, the ears are not red any more, and the sun on the cheek is softer. The person throws a soft shadow on the green disc.
+- **Safari on the iPhone:** the background had another colour behind the address bar. Safari 26 cuts fixed layers there. On phones the light behind the page is now part of the page, and so is the dark layer behind the open menu.
+
+---
+
 ## [5.7.1] - 2026-12-29
 
 - **Portrait:** the beard is the real one of the first photo again, trimmed and in the colour of the hair; in 5.7.0 it was drawn over and looked like a mask. The moustache ends above the lip, has no gap under the nose and runs down into the beard.

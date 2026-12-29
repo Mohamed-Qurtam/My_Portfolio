@@ -45,7 +45,8 @@
   --drop-shade: 0 6px 16px -8px rgb(0 0 0 / .7), inset 0 -8px 12px -8px rgb(63 216 154 / .55);
   --shine: rgb(255 255 255 / .22);
   --shine-on: rgb(255 255 255 / .42);
-  --sky: radial-gradient(58rem 40rem at 92% -6%, rgb(63 216 154 / .13), transparent 70%), radial-gradient(52rem 46rem at -8% 58%, rgb(38 132 150 / .16), transparent 70%), radial-gradient(46rem 34rem at 84% 108%, rgb(63 216 154 / .1), transparent 70%);
+  --sky-1: rgb(63 216 154 / .13); --sky-2: rgb(38 132 150 / .16); --sky-3: rgb(63 216 154 / .1);
+  --sky: radial-gradient(58rem 40rem at 92% -6%, var(--sky-1), transparent 70%), radial-gradient(52rem 46rem at -8% 58%, var(--sky-2), transparent 70%), radial-gradient(46rem 34rem at 84% 108%, var(--sky-3), transparent 70%);
 
   --font: 'Qurtam Sans', system-ui, sans-serif;
   --mono: 'Martian Mono', 'Cascadia Code', monospace;
@@ -99,14 +100,14 @@
   --drop-shade: 0 6px 14px -8px rgb(11 33 26 / .45), inset 0 -8px 12px -9px rgb(0 112 74 / .5);
   --shine: rgb(0 112 74 / .13);
   --shine-on: rgb(255 255 255 / .12);
-  --sky: radial-gradient(58rem 40rem at 92% -6%, rgb(76 199 148 / .3), transparent 70%), radial-gradient(52rem 46rem at -8% 58%, rgb(96 178 200 / .2), transparent 70%), radial-gradient(46rem 34rem at 84% 108%, rgb(76 199 148 / .22), transparent 70%);
+  --sky-1: rgb(76 199 148 / .3); --sky-2: rgb(96 178 200 / .2); --sky-3: rgb(76 199 148 / .22);
 }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 /* Same size up to 1500px, then everything grows with the screen (20px root at 2560px). */
 html { font-size: clamp(100%, calc(100% + (100vw - 1500px) * .004), 150%); scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 1rem); -webkit-text-size-adjust: 100%; scrollbar-color: var(--control-line) var(--bg); }
-body { font-family: var(--font); line-height: 1.65; color: var(--text); background: var(--bg); overflow-x: hidden; overflow-x: clip; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: var(--tint); }
+body { position: relative; font-family: var(--font); line-height: 1.65; color: var(--text); background: var(--bg); overflow-x: hidden; overflow-x: clip; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: var(--tint); }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -125,6 +126,13 @@ strong { font-weight: 600; color: var(--text); }
 /* Soft light behind every page. It stands still while the page moves, so the glass changes its
    colour on the way. It is one painted picture: no blur, nothing to work out while scrolling. */
 body::before { content: ''; position: fixed; inset: 0 0 auto; z-index: -1; height: 100vh; height: 100lvh; background: var(--sky); pointer-events: none; }
+/* On phones the light belongs to the page and moves with it. Safari 26 cuts everything fixed or
+   sticky at the top of its address bar, but it draws the page itself behind the bar: a fixed light
+   left a flat strip there. Two lights take turns down the page and end before its last lines. */
+@media (hover: none) and (pointer: coarse) {
+  :root { --sky: linear-gradient(transparent, var(--bg)) bottom / 100% 14rem no-repeat, radial-gradient(58rem 38rem at 92% 50%, var(--sky-1), transparent 70%) 0 -31rem / 100% 56rem repeat-y, radial-gradient(52rem 38rem at -8% 50%, var(--sky-2), transparent 70%) 0 0 / 100% 56rem repeat-y; }
+  body::before { position: absolute; inset: 0; height: auto; }
+}
 [hidden] { display: none !important; }
 /* Menu or certificate window open: the page behind it stays where it is. */
 .menu-open { overflow: hidden; scrollbar-gutter: stable; }
@@ -240,7 +248,8 @@ html:not(.js) :is(.nav__toggle, .nav__theme-btn, .guard__panel, .filters, .finde
 .guard { --s: min(100%, 36rem, 72svh); position: relative; justify-self: center; width: var(--s); aspect-ratio: 1; margin-block-end: 1.5rem; touch-action: manipulation; }
 .guard__disc, .guard__figure { position: absolute; left: 13%; width: 74%; }
 /* A ball of glass: light falls in from above, the green gathers at the bottom. */
-.guard__disc { top: 13%; height: 74%; border-radius: 50%; background: var(--photo); box-shadow: 0 2rem 5rem -2.5rem var(--accent), inset 0 0 0 1px rgb(255 255 255 / .3), inset 0 2.5rem 3.5rem -2rem rgb(255 255 255 / .6), inset 0 -3rem 4rem -2rem rgb(0 66 44 / .4); }
+/* Its two dark clouds are the shadow of the head and the shoulders: without them the person looks pasted on. */
+.guard__disc { top: 13%; height: 74%; border-radius: 50%; background: radial-gradient(33% 40% at 49% 20%, rgb(0 66 44 / .32) 42%, transparent), radial-gradient(64% 34% at 50% 74%, rgb(0 66 44 / .3) 55%, transparent), var(--photo); box-shadow: 0 2rem 5rem -2.5rem var(--accent), inset 0 0 0 1px rgb(255 255 255 / .3), inset 0 2.5rem 3.5rem -2rem rgb(255 255 255 / .6), inset 0 -3rem 4rem -2rem rgb(0 66 44 / .4); }
 html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-offset: 1.25rem; }
 .guard__figure { top: 3.54%; height: 83.46%; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 44.33% 44.33%; }
 .guard__photo { width: 100%; pointer-events: none; user-select: none; -webkit-user-select: none; }
@@ -766,8 +775,9 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
   .nav__menu { position: absolute; inset: calc(100% + .5rem) 0 auto; margin: 0; padding: .6rem; max-height: calc(100vh - var(--nav-h) - 1.25rem); max-height: calc(100dvh - var(--nav-h) - 1.25rem); overflow-y: auto; border: 1px solid var(--glass-line); border-radius: 2rem; background: var(--glass), var(--glass-sheet); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); box-shadow: var(--shadow); visibility: hidden; opacity: 0; transform: translateY(-10px) scale(.94); transform-origin: 88% 0; transition: opacity .2s, transform .5s var(--spring), visibility .2s; }
   [dir='rtl'] .nav__menu { transform-origin: 12% 0; }
   .nav__menu.is-open { visibility: visible; opacity: 1; transform: none; }
-  .nav::before { transition: background-color .3s; }
-  .menu-open .nav:has(.is-open)::before { height: 100vh; height: 100lvh; background-color: rgb(3 10 8 / .6); }
+  /* The dark layer lies on the page, not in the bar: Safari would cut it at its address bar (see body::before). */
+  body::after { content: ''; position: absolute; inset: 0; z-index: 49; background: rgb(3 10 8 / .6); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+  body:has(.nav__menu.is-open)::after { opacity: 1; visibility: visible; }
   html:not(.js) .nav__menu { display: none; }
   .nav__menu .nav__links { flex-direction: column; gap: .15rem; }
   .nav__menu .nav__link { transition: none; min-height: 54px; padding-inline: 1.25rem; font-size: 1.25rem; }
