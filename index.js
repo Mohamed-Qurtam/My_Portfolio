@@ -24,7 +24,7 @@
     number: 'افتح صفحة التحقق لدى Fortinet، واكتب رقم التحقق المطبوع على الشهادة.',
     from: (name) => `رسالة من ${name}`,
     time: (now) => `، الساعة الآن ${now}`,
-    chart: 'أشر إلى عمود لقراءته، أو اختر هجومًا.', attacks: 'الهجمات في السجل',
+    chart: mouse ? 'أشر إلى عمود لقراءته، أو اختر هجومًا.' : 'المس عمودًا لقراءته، أو اختر هجومًا.', attacks: 'الهجمات في السجل',
     noApp: 'إن لم يُفتح تطبيق البريد، أرسل رسالتك إلى moqurtam@gmail.com.'
   } : {
     toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
@@ -39,7 +39,7 @@
     number: 'Open Fortinet’s verification page and enter the validation number printed on the certificate.',
     from: (name) => `Message from ${name}`,
     time: (now) => `, ${now} right now`,
-    chart: 'Point at a bar to read it, or pick an attack.', attacks: 'Attacks in the log',
+    chart: mouse ? 'Point at a bar to read it, or pick an attack.' : 'Tap a bar to read it, or pick an attack.', attacks: 'Attacks in the log',
     noApp: 'If your email app did not open, send your message to moqurtam@gmail.com.'
   };
 
@@ -169,10 +169,13 @@
     const links = new Map($$('.nav__link').map((a) => [a.hash.slice(1), a]));
     const sections = [...links.keys()].map((id) => document.getElementById(id));
     const language = $('.nav__lang-btn');
+    let known;
     onScroll(() => {
       const line = innerHeight * 0.4;
       const atEnd = innerHeight + scrollY >= root.scrollHeight - 4;
       const current = atEnd ? sections.at(-1) : sections.findLast((s) => s.getBoundingClientRect().top <= line);
+      if (current === known) return;
+      known = current;
       links.forEach((a, id) => {
         if (current && current.id === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
@@ -919,10 +922,10 @@
   }
 
   /* ---------- Start: one failing feature must not stop the others ---------- */
-  const everywhere = [setupTheme, setupVisitorCounter, setupCharts];
+  const everywhere = [setupTheme, setupVisitorCounter, setupCharts, setupProgress];
   const homeOnly = [
     setupMenu, setupContactForm, setupCertificates, setupCredentials, setupFirewall,
-    setupPerimeter, setupRole, setupLocalTime, setupStrips, setupReveal, setupCounters, setupScrollSpy, setupProgress
+    setupPerimeter, setupRole, setupLocalTime, setupStrips, setupReveal, setupCounters, setupScrollSpy
   ];
   [...everywhere, ...($('#hero') ? homeOnly : [])].forEach((setup) => {
     try { setup(); } catch (error) { console.error('[portfolio]', error); }

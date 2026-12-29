@@ -4,6 +4,26 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.4.0] - 2026-12-29
+
+### Faster
+- Pages load small copies of the styles and scripts (`assets/`), about 16% less to download. The Arabic page waits for one stylesheet instead of two.
+- The address of each file carries a mark of its content, so browsers keep styles, scripts and pictures for a year and still get every change at once. Before, they asked the server again on every page.
+- Chrome and Edge fetch a page of this site when the mouse rests on its link, so it opens at once (`speculation-rules.json`).
+- Measured on a slow 4G connection: a click to a project page shows it after 0.26 s, before 0.83 s. A return visit shows the home page after 0.38 s, before 0.85 s.
+
+### Fixed
+- "Bookstore manager" now opens my own repository, Book-Store, which explains the project and links to the team's.
+- The graduation project has one name everywhere: Network Security Architecture. Its own page said "Network security and cloud".
+- On phones the log chart said "Point at a bar"; it says "Tap a bar" now.
+
+### Design
+- **Audit tool:** the card shows all 12 findings of the sample as one bar, by severity. It was half empty before.
+- Project pages, notes and CV have the reading line and the "Back to top" button of the home page.
+- A link to all repositories on GitHub, under the projects and on the page of student projects.
+
+---
+
 ## [5.3.1] - 2026-12-28
 
 - **Test packets:** 18 kinds fly at the ring, before 7. New: NTP, HTTP, SMTP, IPsec and ping are let through; SSH, FTP, SNMP, MySQL, VNC and TFTP are stopped.
