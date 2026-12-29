@@ -1,6 +1,6 @@
 # Design system
 
-Applies to version 5.3.1 of every page. Every token lives at the top of `index.css`.
+Applies to version 5.4.0 of every page. Every token lives at the top of `index.css`.
 
 **Idea:** verify, don't trust. A claim on the page links to the certificate, job or project behind it.
 
@@ -61,6 +61,7 @@ White on `--deny-fill`: 4.90 / 5.88.
 | Firewall demo | `.sim` | Connections are in `CASES` (`index.js`), texts in `VERDICT`, rules in the HTML. `rule` is the rule that decides; 0 means DoS protection. |
 | Lab | `.lab` | Two projects side by side, each with a picture made from its own data: the log chart and the audit result. |
 | Log chart | `.chart` | Drawn by `scripts/build-pages.js` from `labs/fortigate-splunk-detections/samples/fortigate.log`. Never edit it in the HTML. `setupCharts` adds the line that reads a bar out and the buttons D1 to D6. The names of the attacks come from the table on the project page. |
+| Audit summary | `.audit-sum`, `.audit-bar` | One block for each finding in `samples/branch-fw.conf`. Red for the critical one, then `--text`, `--text-3` and `--control-line`. If the sample or the checks change, change the blocks and the numbers in `index.html` and `ar.html`. |
 | Topology | `.topo` | Boxes and lines in CSS, so it mirrors in Arabic and never needs scaling down. |
 | Page part | `.part` | A heading beside its text on project pages, the notes and the CV. The heading stays in view while a long part scrolls. |
 | Progress | `.nav__progress`, `.to-top`, `.timeline::after` | The line under the bar and the ring of the "Back to top" button show how much of the page is read. The lines beside the jobs grow down to 60% of the height of the screen. All three are set by `setupProgress`. Do not use CSS scroll timelines for them: Safari on the iPhone left the line under the bar near its start. |
@@ -86,5 +87,6 @@ The source is `content/pages/<name>.<en|ar>.html`: a comment with the title and 
 4. Red means "denied" or "critical" and nothing else.
 5. Use logical properties (`inline-start`, not `left`) so the Arabic page mirrors by itself.
 6. No inline `style` attributes: the CSP blocks them.
-7. After changing CSS or JS, raise the `?v=` number in `index.html`, `ar.html` and `404.html`, then run `npm run build`. The other pages take the number from `index.html`.
-8. Run `npm test` before pushing.
+7. After changing `index.css`, `index.js`, `theme.js` or `fonts/arabic.css`, run `npm run build`. It writes the small copies in `assets/` that the pages load, and puts a new mark of their content behind `?v=` on every page. Commit both.
+8. Browsers keep `assets/`, `fonts/` and images with `-v<number>` in the name for a year. A new picture gets a new number in its name.
+9. Run `npm test` before pushing.

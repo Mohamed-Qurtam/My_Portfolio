@@ -20,11 +20,12 @@ Plain HTML, CSS and JavaScript, with no framework and no packages. Every page wo
 | `index.html`, `ar.html` | The home page in each language |
 | `content/pages/` | Source of the project pages, the notes and the CV |
 | `projects/`, `ar/`, `notes.html`, `cv.html` | Built from `content/pages/`. Do not edit these. |
-| `index.css`, `index.js` | Styles and behaviour for every page |
+| `index.css`, `index.js`, `theme.js` | Styles and behaviour for every page |
+| `assets/` | Small copies of those files, which the pages load. Built, do not edit. |
 | `docs/design-system.md` | Colours, type, components and rules |
 
 ```sh
-npm run build   # rebuild the pages after changing content/pages
+npm run build   # rebuild after changing content/pages, the styles or the scripts
 npm test        # check links, anchors, both languages and the built pages
 ```
 

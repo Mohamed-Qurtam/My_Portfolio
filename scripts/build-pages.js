@@ -1,16 +1,39 @@
-// Builds the project pages, the notes and the web CV from content/pages, and puts
-// the detection chart into the home pages. No packages needed.
+// Builds the project pages, the notes and the web CV from content/pages, puts the
+// detection chart into the home pages, and writes the small copies of the styles and
+// scripts that visitors load (assets/). No packages needed.
 //   node scripts/build-pages.js          write the pages
 //   node scripts/build-pages.js --check  fail if a page differs from its source (CI)
 const fs = require('fs');
 const path = require('path');
+const { createHash } = require('crypto');
 
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const check = process.argv.includes('--check');
 const SITE = 'https://qurtamportfolio.vercel.app';
-const VERSION = read('index.html').match(/index\.css\?v=([\d.]+)/)[1];
 const CSP = JSON.parse(read('vercel.json')).headers[0].headers[0].value.replace(/ frame-ancestors[^;]+;/, '');
+
+/** CSS without comments and spare white space. Text in quotes stays as it is. */
+const smallCss = (css) => css
+  .replace(/('[^'\n]*'|"[^"\n]*")|\/\*[\s\S]*?\*\/|\s+/g, (match, quoted) => quoted || (match[0] === '/' ? '' : ' '))
+  .replace(/('[^'\n]*'|"[^"\n]*")|\s*([{};,])\s*|:\s+/g, (match, quoted, sign) => quoted || sign || ':')
+  .replace(/;}/g, '}').trim() + '\n';
+/** JavaScript without indentation and without comments that have their lines to themselves.
+    Nothing else is touched, so do not write text over several lines in a `template`. */
+const smallJs = (js) => js
+  .replace(/^[ \t]*\/\*(?:(?!\*\/)[\s\S])*\*\/[ \t]*$/gm, '')
+  .split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('//')).join('\n') + '\n';
+
+const ASSETS = {
+  'assets/site.css': smallCss(read('index.css')),
+  'assets/site-ar.css': smallCss(read('index.css') + read('fonts/arabic.css')), // one file, so Arabic waits for one request
+  'assets/site.js': smallJs(read('index.js')),
+  'assets/theme.js': smallJs(read('theme.js'))
+};
+/** The address of an asset carries a mark of its content. Browsers keep it for a year
+    (vercel.json) and still fetch it again as soon as it changes. */
+const asset = (file) => `/${file}?v=${createHash('sha256').update(ASSETS[file]).digest('hex').slice(0, 10)}`;
+const stamp = (html) => html.replace(/\/(assets\/[\w.-]+)\?v=\w*/g, (_, file) => asset(file));
 
 // The last page is in English only.
 const PAGES = [
@@ -104,10 +127,10 @@ function render({ slug, nav, only }, lang) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="/theme.js?v=${VERSION}"></script>
+  <script src="${asset('assets/theme.js')}"></script>
   <link rel="preload" href="/fonts/${lang === 'ar' ? 'alexandria-arabic' : 'qurtam-sans'}.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/index.css?v=${VERSION}">${lang === 'ar' ? `\n  <link rel="stylesheet" href="/fonts/arabic.css?v=${VERSION}">` : ''}
-  <script src="/index.js?v=${VERSION}" defer></script>
+  <link rel="stylesheet" href="${asset(lang === 'ar' ? 'assets/site-ar.css' : 'assets/site.css')}">
+  <script src="${asset('assets/site.js')}" defer></script>
   <title>${html(meta.title)} — ${t.name}</title>
   <meta name="description" content="${html(meta.description)}">
   <meta name="author" content="Mohamed Ahmed Qurtam">
@@ -148,6 +171,7 @@ function render({ slug, nav, only }, lang) {
         </button>
       </div>
     </div>
+    <span class="nav__progress" aria-hidden="true"></span>
   </header>
 
   <main id="main" class="page page--${slug.split('/').pop()} container">
@@ -174,23 +198,23 @@ ${body.trimEnd().replace(/\{\{chart\}\}/g, () => chart(lang, true)).replace(/\{\
 `;
 }
 
-const outputs = {};
+const outputs = { ...ASSETS, '404.html': stamp(read('404.html')) };
 for (const page of PAGES) {
   for (const lang of page.only ? [page.only] : ['en', 'ar']) outputs[`${lang === 'ar' ? 'ar/' : ''}${page.slug}.html`] = render(page, lang);
 }
 for (const [file, lang] of [['index.html', 'en'], ['ar.html', 'ar']]) {
-  outputs[file] = read(file).replace(/(<!-- chart -->)[\s\S]*?(<!-- \/chart -->)/, (_, open, close) => open + chart(lang) + close);
+  outputs[file] = stamp(read(file)).replace(/(<!-- chart -->)[\s\S]*?(<!-- \/chart -->)/, (_, open, close) => open + chart(lang) + close);
 }
 
 let stale = 0;
-for (const [file, html] of Object.entries(outputs)) {
+for (const [file, text] of Object.entries(outputs)) {
   const target = path.join(root, file);
-  if (fs.existsSync(target) && fs.readFileSync(target, 'utf8') === html) continue;
+  if (fs.existsSync(target) && fs.readFileSync(target, 'utf8') === text) continue;
   stale++;
   if (check) { console.error(`Error: ${file} is out of date. Run "npm run build".`); continue; }
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, html);
+  fs.writeFileSync(target, text);
   console.log(`wrote ${file}`);
 }
 if (check && stale) process.exit(1);
-console.log(`${Object.keys(outputs).length} pages ${check ? 'match their source' : 'built'}`);
+console.log(`${Object.keys(outputs).length} files ${check ? 'match their source' : 'built'}`);
