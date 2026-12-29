@@ -4,6 +4,12 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.6.1] - 2026-12-29
+
+- **Certifications & Training:** the title stands on one line on every screen. The credentials are back in the list they had before 5.6.0, with the featured six first and "Show all".
+
+---
+
 ## [5.6.0] - 2026-12-29
 
 ### Design

@@ -134,7 +134,7 @@ strong { font-weight: 600; color: var(--text); }
 .nav__lang-btn { padding-inline: .95rem; }
 .nav__theme-icon--moon, [data-theme='light'] .nav__theme-icon--sun { display: none; }
 [data-theme='light'] .nav__theme-icon--moon { display: block; }
-html:not(.js) :is(.nav__toggle, .nav__theme-btn, .guard__panel, .filters, .finder, .certs-nav, .sim__controls, .sim__verdict, .stage) { display: none; }
+html:not(.js) :is(.nav__toggle, .nav__theme-btn, .guard__panel, .filters, .finder, .certs-more, .sim__controls, .sim__verdict, .stage) { display: none; }
 .nav__toggle { display: none; flex-direction: column; gap: 5px; padding: 0; }
 .nav__toggle-bar { width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s var(--ease), opacity .2s; }
 .nav__progress { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
@@ -407,6 +407,8 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 .skill__proof a span { display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.4rem; padding-inline: .35rem; border-radius: 99px; background: var(--tint); font-size: .75rem; }
 
 /* ---------- Certifications ---------- */
+/* The title stands on one line on every screen: it is 12.5 times as wide as its letters are tall. */
+.certifications .section__title { font-size: min(clamp(1.875rem, 4.7vw, 3.75rem), var(--fit, 7vw)); white-space: nowrap; }
 .legend { max-width: 62rem; margin-block: -.75rem 1.75rem; color: var(--text-2); font-size: .9375rem; }
 .section__lead:has(+ .legend) { margin-block-end: 1.25rem; }
 .legend summary, .earlier summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding-inline-end: .25em; color: var(--accent); font-weight: 600; cursor: pointer; list-style: none; }
@@ -428,30 +430,17 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 .filters__btn span { color: var(--text-3); font-variant-numeric: tabular-nums; }
 .filters__btn[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .filters__btn[aria-pressed='true'] span { color: inherit; }
-/* One row that slides sideways. The cards have fixed steps, and a piece of the next one always shows. */
-.certs { display: grid; grid-auto-flow: column; grid-auto-columns: min(80%, 19.5rem); gap: 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; mask-image: linear-gradient(to right, transparent, #000 var(--fade-left, 0%), #000 calc(100% - var(--fade-right, 0%)), transparent); }
-/* The side where more cards wait fades out. */
-.certs.has-after { --fade-right: 6%; }
-.certs.has-before { --fade-left: 6%; }
-[dir='rtl'] .certs { --fade-right: 0%; --fade-left: 0%; }
-[dir='rtl'] .certs.has-after { --fade-left: 6%; }
-[dir='rtl'] .certs.has-before { --fade-right: 6%; }
-.certs::-webkit-scrollbar { display: none; }
-.cert { position: relative; display: flex; flex-direction: column; min-height: 11rem; padding: 1.25rem; padding-inline-end: 2.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); scroll-snap-align: start; transition: border-color .25s; }
+.certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); column-gap: clamp(1.5rem, 3vw, 2.5rem); }
+.cert { position: relative; display: flex; flex-direction: column; min-height: 8rem; padding-block: 1.1rem 1.35rem; padding-inline-end: 2rem; border-block-start: 1px solid var(--line); transition: border-color .25s; }
 .cert__type { color: var(--accent); font-size: var(--text-sm); font-weight: 500; }
 .cert:not([data-category='certs']) .cert__type { color: var(--text-3); }
 .cert__title { margin-block: .2rem .4rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
-.cert__by { margin-block-start: auto; color: var(--text-3); font-size: var(--text-sm); overflow-wrap: anywhere; }
-.cert .ext { position: absolute; inset-block-start: 1.35rem; inset-inline-end: 1.1rem; }
-.certs-empty { padding-block: 1.5rem; color: var(--text-2); }
+.cert__by { color: var(--text-3); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.cert .ext { position: absolute; inset-block-start: 1.2rem; inset-inline-end: .25rem; }
+.certs-empty { padding-block: 1.5rem; border-block-start: 1px solid var(--line); color: var(--text-2); }
 .certs-empty button { min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: .3em; }
-.certs-nav { display: flex; align-items: center; gap: .5rem; margin-block-start: 1.25rem; }
-.certs-nav__line { position: relative; flex: 1; height: 2px; margin-inline-end: 1rem; border-radius: 2px; background: var(--line); overflow: hidden; }
-.certs-nav__line::after { content: ''; position: absolute; inset: 0; background: var(--accent); transform: scaleX(var(--seen, 0)); transform-origin: left; }
-[dir='rtl'] .certs-nav__line::after { transform-origin: right; }
-.certs-nav__btn { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--control-line); border-radius: 50%; transition: border-color .2s, opacity .2s; }
-.certs-nav__btn[aria-disabled='true'] { opacity: .4; cursor: default; }
-[dir='rtl'] .certs-nav__btn svg { scale: -1 1; }
+.certs-more { display: grid; justify-items: start; margin-block-start: .75rem; }
+.js .certs.is-short .cert:not([data-featured]) { display: none; }
 
 /* ---------- Contact ---------- */
 .contact { overflow-x: clip; } /* the ring behind the form is wider than a phone */
@@ -632,7 +621,7 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
   .vendor:hover, .lab:hover, .cert:has(a):hover { border-color: var(--accent); }
   .cert__title a:hover, .edu__link:hover, .skill__proof a:hover, .repo-card__link:hover, .lab__links a:hover, .page__back a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
   .glance__list a:hover { text-decoration-color: currentColor; }
-  .glance__list div:hover, .certs-nav__btn:not([aria-disabled='true']):hover { border-color: var(--accent); }
+  .glance__list div:hover { border-color: var(--accent); }
   .vendor:hover { color: var(--text); }
   a:hover > .ext, .cert:hover .ext, .edu:hover .edu__ext { color: var(--accent); transform: translate(2px, -2px); }
   .next a:hover { border-color: var(--accent); }
@@ -654,6 +643,12 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
   .section:has(> .section__lead) > .section__lead { grid-column: 2; margin-block-end: clamp(1.75rem, 3vw, 2.5rem); }
   .section > .section__lead + .legend { margin-block-start: 0; }
 }
+/* Its title is long, so the explanation stands under it until the screen has room for both. */
+@media (min-width: 56.26em) and (max-width: 80em) {
+  .certifications:has(> .section__lead) > .section__title { grid-column: 1 / -1; margin-block-end: 1rem; }
+  .certifications:has(> .section__lead) > .section__lead { grid-column: 1 / -1; }
+}
+@media (min-width: 80.01em) { .certifications:has(> .section__lead) { grid-template-columns: max-content minmax(0, 1fr); } }
 @media (min-width: 67.51em) {
   .timeline-item__content { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; column-gap: clamp(2rem, 4vw, 4rem); align-items: start; }
   .timeline-item__content > * { grid-column: 1; }
@@ -739,10 +734,7 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
   .repo-card .tags, .repo-card__links { grid-area: auto; }
   .edu { grid-template-columns: 1fr; justify-items: start; padding-inline-end: 2rem; }
   .edu__ext { position: absolute; inset-block-start: 1.7rem; inset-inline-end: .25rem; }
-  /* The row runs to the edges of the screen. */
-  .certs { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); mask-image: none; }
-  /* The buttons stand at the start, out of the way of "Back to top". */
-  .certs-nav__line { order: 1; margin-inline: 1rem 0; }
+  .cert { min-height: 0; padding-block: .9rem 1rem; }
   .marquee--badges { margin-inline: calc(-1 * var(--gutter)); }
   .moves .marquee--badges.is-moving { mask-image: none; }
   .moves .vendor { width: clamp(8.5rem, 40vw, 11rem); }
@@ -842,15 +834,16 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 /* ---------- Print ---------- */
 @media print {
   :root, [data-theme] { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --text-2: #222; --text-3: #444; --accent: #0a5c3c; --deny: #a50d25; --line: #bbb; --line-2: #ccc; }
-  .nav, .hero__canvas, .hero__actions, .hero__socials, .hero__photo-col, .chart__tools, #localTime span, .sim__controls, .sim__verdict, .finder, .legend summary, .filters, .certs-nav, .marquee, .subhead:has(+ .marquee), .next, .footer__links, .to-top, .skip-link, .stage, .page__back, .page__actions { display: none !important; }
+  .nav, .hero__canvas, .hero__actions, .hero__socials, .hero__photo-col, .chart__tools, #localTime span, .sim__controls, .sim__verdict, .finder, .legend summary, .filters, .certs-more, .marquee, .subhead:has(+ .marquee), .next, .footer__links, .to-top, .skip-link, .stage, .page__back, .page__actions { display: none !important; }
   .hero__grid, .sim { display: block; min-height: 0; }
   .hero__name, .contact__headline { font-size: 3rem; }
   .projects { background: none; }
   .glance__list div, .glance__list div:first-child { background: none; color: #000; border-color: var(--line); }
   .section { padding-block: 1.25rem; }
   .js .will-rise { opacity: 1; transform: none; }
-  .certs { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: .5rem; overflow: visible; mask-image: none; }
-  .cert { min-height: 0; padding-block: .75rem; }
+  .js .certs.is-short .cert:not([data-featured]) { display: flex; }
+  .certs { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .cert { min-height: 0; }
   .page__title { font-size: 2rem; }
   /* A heading never stands alone at the end of a sheet, and contacts are words, not pictures. */
   .section__title, .section__lead, .subhead, .feature__head, .part > h2 { break-after: avoid; }

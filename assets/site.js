@@ -9,6 +9,7 @@ const isArabic = root.lang === 'ar';
 const TEXT = isArabic ? {
 toLight: 'التبديل إلى الوضع الفاتح', toDark: 'التبديل إلى الوضع الداكن',
 openMenu: 'فتح القائمة', closeMenu: 'إغلاق القائمة', top: 'العودة إلى الأعلى',
+featured: 'عرض أبرز ٦ فقط',
 close: 'إغلاق', open: 'فتح في تبويب جديد', copy: 'نسخ الرابط', copied: 'تم نسخ الرابط',
 copyFailed: 'تعذّر النسخ. افتح الرابط وانسخه من شريط العنوان.',
 loading: 'جارٍ تحميل المستند. إذا لم يظهر، فافتحه في تبويب جديد.',
@@ -24,6 +25,7 @@ noApp: 'إذا لم يُفتح تطبيق البريد، فأرسل رسالتك
 } : {
 toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
 openMenu: 'Open menu', closeMenu: 'Close menu', top: 'Back to top',
+featured: 'Show featured six only',
 close: 'Close', open: 'Open in new tab', copy: 'Copy link', copied: 'Link copied',
 copyFailed: 'Could not copy. Open the link and copy it from the address bar.',
 loading: 'Loading the document. If it does not appear, open it in a new tab.',
@@ -674,27 +676,18 @@ rest();
 }
 function setupCertificates() {
 const list = $('#certsList');
-const nav = $('#certsNav');
+const more = $('#certsMore');
 const search = $('#certSearch');
 const count = $('#certCount');
 const buttons = $$('#certFilters button');
-const steps = $$('button', nav);
 const cards = $$('.cert', list).map((node) => ({ node, text: node.textContent.toLowerCase() }));
+const showAll = more.textContent.trim();
 const emptyText = document.createTextNode('');
 const clear = el('button', { type: 'button' }, TEXT.clear);
 const empty = el('p', { class: 'certs-empty', hidden: '' }, emptyText, clear);
 let filter = 'all';
+let expanded = false;
 list.after(empty);
-const slid = () => Math.abs(list.scrollLeft);
-function place() {
-const end = list.scrollWidth - list.clientWidth;
-nav.hidden = end < 2;
-nav.firstElementChild.style.setProperty('--seen', ((slid() + list.clientWidth) / list.scrollWidth).toFixed(4));
-const before = slid() > 2, after = slid() < end - 2;
-list.classList.toggle('has-before', before);
-list.classList.toggle('has-after', after);
-steps.forEach((b) => b.setAttribute('aria-disabled', String(!(b.value < 0 ? before : after))));
-}
 function render() {
 const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
 const browsing = filter === 'all' && !words.length;
@@ -704,25 +697,23 @@ const match = (filter === 'all' || node.dataset.category === filter) && words.ev
 node.hidden = !match;
 if (match) shown++;
 });
+list.classList.toggle('is-short', browsing && !expanded);
 buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
 count.textContent = browsing ? '' : TEXT.count(shown, cards.length);
 empty.hidden = shown > 0;
 emptyText.textContent = TEXT.none(search.value.trim());
-list.scrollLeft = 0; // a new choice begins at its first card
-place();
+more.parentElement.hidden = !browsing;
+more.setAttribute('aria-expanded', String(expanded));
+more.textContent = expanded ? TEXT.featured : showAll;
 }
 buttons.forEach((b) => b.addEventListener('click', () => { filter = b.dataset.filter; render(); }));
 search.addEventListener('input', render);
 clear.addEventListener('click', () => { search.value = ''; filter = 'all'; render(); search.focus(); });
-steps.forEach((b) => b.addEventListener('click', () => { // as many cards as stand in view in full
-const first = cards.find(({ node }) => !node.hidden).node;
-const step = first.offsetWidth + parseFloat(getComputedStyle(list).columnGap);
-const forward = getComputedStyle(list).direction === 'rtl' ? -1 : 1;
-const by = Math.max(1, Math.floor((list.clientWidth + 1) / step)) * step;
-list.scrollBy({ left: b.value * forward * by, behavior: still ? 'auto' : 'smooth' });
-}));
-list.addEventListener('scroll', place, { passive: true });
-new ResizeObserver(place).observe(list);
+more.addEventListener('click', () => {
+expanded = !expanded;
+render();
+if (!expanded) $('#certFilters').scrollIntoView({ block: 'center' });
+});
 $$('a[data-find]').forEach((a) => a.addEventListener('click', () => {
 search.value = a.dataset.find;
 filter = 'all';
