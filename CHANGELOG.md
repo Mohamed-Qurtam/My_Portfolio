@@ -4,6 +4,35 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.7.1] - 2026-12-29
+
+- **Portrait:** the beard is the real one of the first photo again, trimmed and in the colour of the hair; in 5.7.0 it was drawn over and looked like a mask. The moustache ends above the lip, has no gap under the nose and runs down into the beard.
+- **Large text on narrow screens:** from 280 px and up to text at 200%, nothing leaves the screen and no title breaks inside a word. The bar, the firewall demo, the topology, the audit result and the CV have a layout for it.
+- "Simulated traffic" stands above its button when the two do not fit side by side. It was cut.
+
+---
+
+## [5.7.0] - 2026-12-29
+
+### Design
+- **Liquid glass:** the bar is a capsule of glass that floats over the page. A drop of glass lies behind the chosen section; it stretches and flows to the next one, and comes to the link under the mouse. The same drop is in the filters of the credentials and in the firewall demo. In Chrome and Edge the edge of the bar bends the page behind it.
+- The buttons, the search field, the blocks of "At a glance", the vendor badges, the certificate window and the phone menu are glass too, in both themes. A soft light stands behind every page, so the glass changes its colour while the page moves.
+- **Buttons answer:** they lean towards the mouse, a light follows it inside the glass, and a press squeezes them like a drop. On a touch screen the light starts under the finger.
+- The other theme spreads from its button in a circle.
+- **Portrait:** the beard and the moustache are trimmed and have the colour of the hair. The picture is about half the size it was.
+
+### Every screen
+- Checked at 29 widths from 280 to 3840 px and 5 phones and tablets lying on their side, in both languages, and with text at 150%. Also seen in Firefox and WebKit.
+- The page keeps clear of the notch and the round corners of phones.
+- Browsers without the newest features get a plain form of each effect. With reduced transparency the glass is solid, with reduced motion nothing moves.
+
+### Fixed
+- Between 912 and 975 px the contact form stood up to 53 px outside the screen.
+- "Send a test packet" stood partly outside the screen on phones lying on their side and on very narrow ones.
+- On phones the page under the firewall demo moved 33 px when the first answer came.
+
+---
+
 ## [5.6.1] - 2026-12-29
 
 - **Certifications & Training:** the title stands on one line on every screen. The credentials are back in the list they had before 5.6.0, with the featured six first and "Show all".

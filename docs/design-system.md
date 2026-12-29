@@ -1,6 +1,6 @@
 # Design system
 
-Applies to version 5.6.1 of every page. Every token lives at the top of `index.css`.
+Applies to version 5.7.1 of every page. Every token lives at the top of `index.css`.
 
 **Idea:** verify, don't trust. A claim on the page links to the certificate, job or project behind it.
 
@@ -20,6 +20,8 @@ Applies to version 5.6.1 of every page. Every token lives at the top of `index.c
 | `--deny-fill` | `#dc1f31` | `#c8102e` | Red areas with white text: a stopped packet, the "Blocked" tag |
 | `--line` | `#1f3a32` | `#cbdad3` | Dividers |
 | `--control-line` | `#587469` | `#748c83` | Button and field outlines |
+
+Glass has its own tokens, in both themes: `--glass` (the tint), `--glass-bar` and `--glass-sheet` (a stronger tint under words that stand over the page), `--glass-rim` (the light on the edge), `--glass-shade` (its shadow), `--drop` (the lens behind the chosen link), `--shine` (the light under the mouse). `--sky` is the soft light behind every page (`body::before`): it stands still, so the glass changes its colour while the page moves. It is a gradient, not a blur. The words in the bar were measured while the whole page passed behind it: 5.8 or more.
 
 The contact form is a sheet of clear glass. `.ask` brings its own values for it: `--sheet` (the tint, a little violet so that it reads as neutral grey over the green black), `--rim` (the light on the edge) and `--field`. Text on it was measured at every turn of the ring behind it: 4.9 or more.
 
@@ -49,7 +51,7 @@ White on `--deny-fill`: 4.90 / 5.88.
 ## Layout
 
 - The root size is 16px up to a 1500px window, then grows (about 20px at 2560px). Use `rem`, not `px`, for anything that should grow with it.
-- Breakpoints are in `em`, so a larger text size in the browser moves to the narrower layout in time: 67.5em (firewall demo and skills), 60em (menu button; the same number is in `setupMenu`), 56.25em (single-column features), 45em (phone hero, the portrait above the name), 30em, 22.45em, 19.95em, and landscape under 500px tall. At a normal text size, 1em is 16px.
+- Breakpoints are in `em`, so a larger text size in the browser moves to the narrower layout in time: 67.5em (firewall demo and skills), 71em (a tighter bar), 60em (menu button; the same number is in `setupMenu`), 56.25em (single-column features), 45em (phone hero, the portrait above the name), 36em (the bar of the project pages without its two links), 30em, 22.45em, 19.95em, 14.9em (a very narrow screen with large text: one column, and big words take their size from the screen), and landscape under 500px tall. At a normal text size, 1em is 16px.
 - A part that can stand in a narrow or a wide place (`.lab__figure`, `.figure`) asks for its own width with `@container`, not for the width of the screen.
 
 ## Components
@@ -57,8 +59,12 @@ White on `--deny-fill`: 4.90 / 5.88.
 | Component | Class | Notes |
 |---|---|---|
 | Buttons | `.btn--primary`, `.btn--ghost` | 48px tall. One filled button per group. |
+| Bar | `.nav__inner` | A capsule of glass. The glass is its `::before`, so that the phone menu inside it can have a glass of its own. In Chromium with a mouse `setupBarGlass` bends the page at its edge. |
+| Drop | `.drop`, `.drop--plate` | One lens for a group of choices, added by `setupDrops` (`GROUPS`). It lies behind the chosen one and flows to the next: the edge in front moves faster than the edge behind (`--tail`), so it stretches. `--tail` must not overshoot, or the drop closes on the way. `.drop--plate` is the quiet one under a row of a list, for the mouse only. |
+| Touch and mouse | `setupFeel` | One listener for the page. It gives `--x`, `--y` (the light) and `--mx`, `--my` (how far a button leans). A new kind of button goes into `LEAN` or `LIT` there and into the lists in "Liquid glass" and "Hover" of `index.css`. Do not register these names with `@property` and `inherits: false`: in Safari a `::after` then keeps the first value. |
+| Lens | `setupLens` | The SVG filter that bends what is behind an edge, for the bar and the contact form. Only Chromium can use it on a `backdrop-filter`. |
 | Portrait | `.guard` | The photo in a green disc, inside a ring of ports. `.guard` holds the shapes, `setupPerimeter` draws the ring and the packets on `#heroCanvas` behind them. The ring lets some packets through and stops the others: a stopped packet turns red, with a red arc where it hit. The colours of the canvas are in `PAINT` (`index.js`), not read from the CSS, because a browser can run the script before the stylesheet is ready and everything would be drawn in black. `npm test` compares them with the tokens. A click in the hero sends one from that place, "Send a test packet" does it from the keyboard. The figure is cut by the disc below and free above it, so the head stands out. |
-| Portrait files | `images/portrait-*` | 720 x 860 and 480 x 573, cut out, belt left out. The head starts 37px under the top edge; `.guard__figure` depends on these proportions. |
+| Portrait files | `images/portrait-*-v4` | 720 x 860 and 480 x 573, cut out, belt left out. Nothing inside the figure is see-through, or the green disc colours the beard. The beard comes from the first photo without compression (`git show d7f49e3:images/portrait-transparent.png`, 90px and 20px further in); change its light and colour, do not paint over it. The head starts 37px under the top edge; `.guard__figure` depends on these proportions. |
 | Firewall demo | `.sim` | Connections are in `CASES` (`index.js`), texts in `VERDICT`, rules in the HTML. `rule` is the rule that decides; 0 means DoS protection. |
 | Lab | `.lab` | Two projects side by side, each with a picture made from its own data: the log chart and the audit result. |
 | Log chart | `.chart` | Drawn by `scripts/build-pages.js` from `labs/fortigate-splunk-detections/samples/fortigate.log`. Never edit it in the HTML. `setupCharts` adds the line that reads a bar out and the buttons D1 to D6. The names of the attacks come from the table on the project page. |
