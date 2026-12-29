@@ -873,6 +873,7 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
   .hero__actions .btn { padding-inline: .6rem; }
   .guard__log { width: auto; padding-inline-end: .6rem; }
   .guard__log bdi { display: none; }
+  .guard__log:not(:has(strong)) { padding-inline-start: .8rem; }
   .guard__send { padding-inline: .75rem .9rem; }
   .nav__inner { gap: .25rem; padding-inline: .85rem .35rem; }
   .nav__actions { gap: .15rem; }
@@ -888,8 +889,42 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
   .facts { grid-template-columns: minmax(0, 1fr); }
   .section__title { font-size: 1.875rem; }
   .glance__list, .sim__list { grid-template-columns: 1fr; }
-  .guard__panel { font-size: var(--text-xs); }
-  .guard__send { padding-inline: .6rem .75rem; }
+  /* The answer stands above the button: side by side one of them was cut. */
+  .guard { margin-block-end: 5rem; }
+  .guard__panel { flex-direction: column; border-radius: 1.5rem; translate: -50% -1.5rem; }
+  .guard__panel .guard__log { justify-content: center; min-height: 2.25rem; padding-inline: .9rem; }
+  .guard__send { width: 100%; border-inline-start: 0; border-block-start: 1px solid var(--glass-line); border-radius: 0 0 1.5rem 1.5rem; }
+}
+/* A very narrow screen with large text (320px at 150%): two columns become one, and big words get
+   their size from the screen, so none of them breaks or leaves it. */
+@media (max-width: 14.9em) {
+  main { hyphens: auto; hyphenate-limit-chars: 9 3 3; overflow-wrap: anywhere; }
+  h1, h2, h3, h4, .sim__result, .rule strong { hyphens: manual; }
+  .section__title { font-size: min(1.875rem, 12.5vw); }
+  .page__title { font-size: min(1.875rem, 11.5vw); }
+  .feature__title { font-size: min(1.5rem, 9vw); }
+  .nav__inner { gap: 2px; padding-inline: min(.6rem, 4vw) 6px; }
+  .nav__actions { gap: 2px; }
+  .nav__wordmark { font-size: 5.8vw; }
+  .btn { padding-inline: 1rem; text-align: center; }
+  .guard__log, .guard__send { white-space: normal; text-align: center; }
+  :root:not(.moves) .ticker li { flex: 0 1 auto; padding-inline: .5rem; white-space: normal; }
+  /* The topology stands in one column: a line leads into the firewall and one leads out of it. */
+  .topo__row, .topo__row--3 { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .topo__row:not(.topo__row--3) .topo__node:not(:last-child)::before, .topo__row--3 .topo__node:not(:first-child)::before { display: none; }
+  .topo__leaf { width: 100%; min-width: 0; }
+  .sim > * { padding-inline: .8rem; }
+  .sim__result { font-size: min(1.5rem, 9vw); }
+  .net { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .net__node { padding-inline: .2rem; }
+  .net__node strong { font-size: .8125rem; }
+  .net__stages { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .9rem .25rem; }
+  .net__stages::before { display: none; }
+  .rule { grid-template-columns: 1.1rem minmax(0, 1fr); }
+  .rule em { grid-area: 3 / 2; }
+  .audit li { grid-template-columns: minmax(0, 1fr); }
+  .part :is(ul, ol) { grid-template-columns: minmax(0, 1fr); }
+  .cv__contact a { font-size: .875rem; }
 }
 
 /* Phones held sideways: a slim bar that scrolls away and a cropped portrait. */

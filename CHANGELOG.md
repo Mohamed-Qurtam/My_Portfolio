@@ -4,6 +4,14 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.7.1] - 2026-12-29
+
+- **Portrait:** the beard is the real one of the first photo again, trimmed and in the colour of the hair; in 5.7.0 it was drawn over and looked like a mask. The moustache ends above the lip, has no gap under the nose and runs down into the beard.
+- **Large text on narrow screens:** from 280 px and up to text at 200%, nothing leaves the screen and no title breaks inside a word. The bar, the firewall demo, the topology, the audit result and the CV have a layout for it.
+- "Simulated traffic" stands above its button when the two do not fit side by side. It was cut.
+
+---
+
 ## [5.7.0] - 2026-12-29
 
 ### Design
