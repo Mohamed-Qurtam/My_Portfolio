@@ -54,6 +54,16 @@
       "permanent": true
     },
     {
+      "source": "/images/og-card-v6.jpg",
+      "destination": "/images/og-card-v8.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/og-card-ar-v5.jpg",
+      "destination": "/images/og-card-ar-v7.jpg",
+      "permanent": true
+    },
+    {
       "source": "/images/og-card-v7.jpg",
       "destination": "/images/og-card-v8.jpg",
       "permanent": true
@@ -70,7 +80,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; frame-src 'self' https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'self' https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
         },
         {
           "key": "X-Content-Type-Options",
@@ -86,7 +96,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=()"
         },
         {
           "key": "Strict-Transport-Security",
@@ -141,11 +151,24 @@
         {
           "key": "Content-Type",
           "value": "application/speculationrules+json"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     },
     {
       "source": "/images/((?!.*-v\\d).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/favicon.svg",
       "headers": [
         {
           "key": "Cache-Control",

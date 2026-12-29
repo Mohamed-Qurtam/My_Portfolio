@@ -19,3 +19,8 @@ scratch/**
 lighthouserc.json
 scripts
 scripts/**
+# Sources: the pages load the small copies in assets/.
+/index.css
+/index.js
+/theme.js
+/fonts/arabic.css

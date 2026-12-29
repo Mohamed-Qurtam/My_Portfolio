@@ -106,7 +106,9 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 /* Same size up to 1500px, then everything grows with the screen (20px root at 2560px). */
-html { font-size: clamp(100%, calc(100% + (100vw - 1500px) * .004), 150%); scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 1rem); -webkit-text-size-adjust: 100%; scrollbar-color: var(--control-line) var(--bg); }
+html { font-size: clamp(100%, calc(100% + (100vw - 1500px) * .004), 150%); scroll-padding-top: calc(var(--nav-h) + 1rem); -webkit-text-size-adjust: 100%; scrollbar-color: var(--control-line) var(--bg); }
+/* Links inside the page glide. Not before it has loaded (theme.js): a page opened at a section would travel there from the top. */
+html.is-ready { scroll-behavior: smooth; }
 body { position: relative; font-family: var(--font); line-height: 1.65; color: var(--text); background: var(--bg); overflow-x: hidden; overflow-x: clip; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: var(--tint); }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
@@ -234,7 +236,8 @@ html:not(.js) :is(.nav__toggle, .nav__theme-btn, .guard__panel, .filters, .finde
 .hero__name { font-size: clamp(2.75rem, 7.5vw, 6.875rem); font-weight: 800; line-height: .94; letter-spacing: -.028em; margin-block: 0 1.75rem; margin-inline-start: -.04em; }
 .hero__role { position: relative; display: table; color: var(--accent); font-size: clamp(1.125rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: -.01em; cursor: pointer; }
 .hero__role span { display: block; }
-.hero__role::after { content: ''; position: absolute; inset-block: .22em; inset-inline-start: calc(100% + .3em); width: 2px; background: var(--accent); }
+/* As wide as the words, with the caret on its end: moved by its own width it follows the typing. */
+.hero__role::after { content: ''; position: absolute; inset-block: .22em; inset-inline: 0 calc(-.3em - 2px); border-inline-end: 2px solid var(--accent); pointer-events: none; }
 .hero__tagline { margin-block-start: .5rem; font-size: clamp(1.375rem, 2.7vw, 2.125rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.2; text-wrap: balance; }
 .hero__intro { max-width: 54ch; margin-block: 1.1rem 2rem; color: var(--text-2); font-size: 1.0625rem; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
@@ -536,7 +539,8 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 .certs-empty { padding-block: 1.5rem; border-block-start: 1px solid var(--line); color: var(--text-2); }
 .certs-empty button { min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: .3em; }
 .certs-more { display: grid; justify-items: start; margin-block-start: .75rem; }
-.js .certs.is-short .cert:not([data-featured]) { display: none; }
+/* The featured six from the first paint on; "Show all", a search or a filter opens the list (setupCertificates). */
+.js .certs:not(.is-open) .cert:not([data-featured]) { display: none; }
 
 /* ---------- Contact ---------- */
 .contact { overflow-x: hidden; overflow-x: clip; } /* the ring behind the form is wider than a phone */
@@ -604,7 +608,7 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 .footer { border-block-start: 1px solid var(--line-2); padding-block: 1.75rem; color: var(--text-2); font-size: var(--text-sm); }
 .footer__inner { display: flex; flex-wrap: wrap; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: .5rem 2rem; }
 .footer__links { display: flex; flex-wrap: wrap; gap: 0 .5rem; margin-inline: -.75rem; }
-.footer a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: .75rem; text-decoration-color: var(--control-line); text-underline-offset: .3em; }
+.footer__links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: .75rem; text-decoration-color: var(--control-line); text-underline-offset: .3em; }
 .to-top { position: fixed; z-index: 40; inset-block-end: calc(1.25rem + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(1.25rem, env(safe-area-inset-right, 0px)); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--glass), var(--glass-bar); box-shadow: var(--glass-shade); -webkit-backdrop-filter: blur(10px) saturate(1.6); backdrop-filter: blur(10px) saturate(1.6); opacity: 0; visibility: hidden; transform: translateY(12px) scale(.7); transition: opacity .25s, transform .5s var(--spring), visibility .25s, translate .7s var(--spring), scale .6s var(--spring); }
 .to-top.is-on { opacity: 1; visibility: visible; transform: none; }
 .to-top__ring { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; stroke-width: 3; }
@@ -777,7 +781,7 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
   .nav__menu.is-open { visibility: visible; opacity: 1; transform: none; }
   /* The dark layer lies on the page, not in the bar: Safari would cut it at its address bar (see body::before). */
   body::after { content: ''; position: absolute; inset: 0; z-index: 49; background: rgb(3 10 8 / .6); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
-  body:has(.nav__menu.is-open)::after { opacity: 1; visibility: visible; }
+  .dims body::after { opacity: 1; visibility: visible; }
   html:not(.js) .nav__menu { display: none; }
   .nav__menu .nav__links { flex-direction: column; gap: .15rem; }
   .nav__menu .nav__link { transition: none; min-height: 54px; padding-inline: 1.25rem; font-size: 1.25rem; }
@@ -965,7 +969,9 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 @media (prefers-reduced-motion: no-preference) {
   .hero__role span { animation: type 1s steps(27) .25s backwards; }
   [dir='rtl'] .hero__role span { animation-name: type-rtl; }
-  .hero__role::after { animation: blink 1s steps(2, jump-none) 6 forwards; }
+  .hero__role::after { animation: caret 1s steps(27) .25s backwards, blink 1s steps(2, jump-none) 1.25s 5 forwards; }
+  [dir='rtl'] .hero__role::after { animation-name: caret-rtl, blink; }
+  .hero__role.is-reset span, .hero__role.is-reset::after { animation: none; }
   .guard__disc { animation: disc .9s var(--ease) backwards; }
   .guard__photo { animation: stand 1s var(--ease) backwards; }
   .hero__name { animation: name .9s var(--ease) backwards; }
@@ -976,6 +982,8 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 }
 @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes type-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes caret { from { transform: translateX(-100%); } }
+@keyframes caret-rtl { from { transform: translateX(100%); } }
 @keyframes blink { from { opacity: 1; } to { opacity: 0; } }
 @keyframes disc { from { transform: scale(.82); } }
 @keyframes stand { from { transform: translateY(14%); } }
@@ -983,8 +991,8 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 @keyframes lamp { 0%, 15%, 100% { opacity: 1; transform: none; } 55%, 70% { opacity: 0; transform: scale(.6); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+  html.is-ready { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
   @view-transition { navigation: none; }
   .hero__role::after { display: none; }
 }
@@ -993,9 +1001,16 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 /* ---------- Print ---------- */
 @media print {
   :root, [data-theme] { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --text-2: #222; --text-3: #444; --accent: #0a5c3c; --deny: #a50d25; --line: #bbb; --line-2: #ccc; }
-  .nav, .hero__canvas, .hero__actions, .hero__socials, .hero__photo-col, .chart__tools, #localTime span, .sim__controls, .sim__verdict, .finder, .legend summary, .filters, .certs-more, .marquee, .subhead:has(+ .marquee), .next, .footer__links, .to-top, .skip-link, .stage, .page__back, .page__actions, .drop, body::before { display: none !important; }
+  html { font-size: 10pt; }
+  html[lang='ar'] { font-size: 11pt; }
+  .container { max-width: none; padding-inline: 2px; }
+  .page { padding-block: 0; }
+  .footer { padding-block: .75rem 0; }
+  .nav, .hero__canvas, .hero__actions, .hero__socials, .hero__photo-col, .chart__tools, #localTime span, .sim__controls, .sim__verdict, .finder, .legend summary, .filters, .certs-more, .marquee, .subhead:has(+ .marquee), .next, .footer__links, .to-top, .skip-link, .stage, .page__back, .page__actions, .drop, .hero__role::after, body::before { display: none !important; }
   .hero__grid, .sim { display: block; min-height: 0; }
-  .hero__name, .contact__headline { font-size: 3rem; }
+  .hero__name, .contact__headline { font-size: 3rem; animation: none; }
+  .hero__role span { animation: none; }
+  .timeline-item::before { box-shadow: none; animation: none; }
   .projects { background: none; }
   /* On paper there is no glass: a thin line, and no light on the edge (it printed over the words). */
   .glance__list div, .glance__list div:first-child { background: none; box-shadow: none; border: 1px solid var(--line); color: #000; }
@@ -1003,20 +1018,28 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
   .btn { background: none; box-shadow: none; }
   .section { padding-block: 1.25rem; }
   .js .will-rise { opacity: 1; transform: none; }
-  .js .certs.is-short .cert:not([data-featured]) { display: flex; }
+  .js .certs:not(.is-open) .cert:not([data-featured]) { display: flex; }
   .certs { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
   .cert { min-height: 0; }
   .page__title { font-size: 2rem; }
   /* A heading never stands alone at the end of a sheet, and contacts are words, not pictures. */
-  .section__title, .section__lead, .subhead, .feature__head, .part > h2 { break-after: avoid; }
-  .sim__stage, .rule, .feature__head { break-inside: avoid; }
+  .section__title, .section__lead, .subhead, .feature__head, .sim__title, .part > h2, .part h3, .part h3 + .part__small { break-after: avoid; }
+  .rule:last-child { break-before: avoid; }
+  .sim__stage, .rule, .feature__head, .section__lead, .knob-row, .repo-notes { break-inside: avoid; }
   .knob-row { display: block; padding-block-start: .75rem; }
   .knob { display: block; color: #000; }
   .knob > * { display: none; }
   .knob::after { content: attr(aria-label); }
   .earlier summary { display: none; }
   .earlier::details-content { content-visibility: visible; block-size: auto; }
-  .part { grid-template-columns: 9rem minmax(0, 1fr); padding-block: .6rem; }
+  /* Not a grid: a grid moves the whole part to the next sheet when a heading in it must not stand alone. */
+  .part { display: flow-root; padding-block: .75rem; }
+  .part > h2 { float: inline-start; inline-size: 9rem; }
+  .part > div { display: block; margin-inline-start: 10rem; }
+  .part > div > * + * { margin-block-start: .75rem; }
+  .part > div > h3:not(:first-child) { margin-block-start: 1.4rem; }
+  .part > div > h3 + .part__small { margin-block-start: .15rem; }
+  :is(.timeline-item__points, .part ul) li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .timeline-item, .skill, .repo-card, .cert, .edu, .lab { break-inside: avoid; }
   .repo-card__link::after { content: ' ' attr(href); font-weight: 400; }
 }

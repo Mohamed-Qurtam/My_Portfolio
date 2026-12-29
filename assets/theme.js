@@ -13,6 +13,10 @@ document.head.appendChild(meta);
 }
 tell('theme-color', theme === 'light' ? '#f6faf8' : '#06110e');
 tell('color-scheme', theme === 'light' ? 'only light' : 'dark');
+addEventListener('load', function () {
+if (!root.classList.contains('is-live')) root.classList.remove('js', 'moves');
+setTimeout(function () { root.classList.add('is-ready'); }, 100);
+});
 var visit = performance.getEntriesByType('navigation')[0];
 var reloaded = visit ? visit.type === 'reload' : performance.navigation && performance.navigation.type === 1;
 if (!reloaded) return;
