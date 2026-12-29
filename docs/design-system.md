@@ -1,6 +1,6 @@
 # Design system
 
-Applies to version 5.6.0 of every page. Every token lives at the top of `index.css`.
+Applies to version 5.6.1 of every page. Every token lives at the top of `index.css`.
 
 **Idea:** verify, don't trust. A claim on the page links to the certificate, job or project behind it.
 
@@ -72,10 +72,11 @@ White on `--deny-fill`: 4.90 / 5.88.
 | Glass | `.stage`, `.stage__ring`, `.ask__lens` | Glass needs something behind it: the ring of ports from the hero, half outside the sheet. It turns while the page scrolls, except on phones with the lens, where that would slow the scrolling. In Chromium `setupGlass` puts a copy of the ring inside the sheet and bends it at the edge with an SVG filter; other browsers get a `backdrop-filter` blur. Do not put the SVG filter into `backdrop-filter`: Chrome draws it wrong when a part of the sheet is outside the screen. Keep the thick arc in `--line`; a brighter one makes the text over it hard to read. |
 | At a glance | `.glance__list` | Four blocks, each a link to its proof. Only the first one is filled. |
 | Job of today | `.experience > .timeline > :first-child` | Its dot is a status light that goes on and off (`lamp`). With reduced motion it stays on. |
-| Lists | `.skill`, `.repo-card` | Rows with a line between them, not boxes. |
+| Lists | `.skill`, `.repo-card`, `.cert` | Rows with a line between them, not boxes. |
 | Proof link | `a[data-find]` | Opens the certificate list searched for that word. The number is checked by `npm test`. |
 | Moving strips | `[data-marquee]` | They move all the time, on every device (`setupStrips`). Every item has its own small animation and comes back at the end when it has left at the start. Do not animate the whole row instead: it is too large for the graphics memory of a phone, and badges go blank. A mouse over the strip, a finger on it or the keyboard focus holds it, and a finger can push it. `.moves` on `<html>` means motion is allowed; without it the items stand in a grid. |
-| Credential | `.cert` | A card in one row that slides sideways (`.certs`), by finger, trackpad, keyboard or the two buttons under it (`.certs-nav`). The row begins with the best six, in the order of the HTML. A plain link; JS opens it in the dialog. `data-category`, `data-links`. |
+| Title on one line | `.certifications .section__title` | "Certifications & Training" never breaks into two lines. Its size follows the width of the screen on phones. |
+| Credential | `.cert` | A plain link; JS opens it in the dialog. `data-category`, `data-featured`, `data-links`. |
 | Dialog | `.dlg` | Native `<dialog>`. Drive files are framed; issuer sites get an "open in new tab" card. |
 | Contact knobs | `.knob` | The notch turns on hover. |
 
