@@ -4,6 +4,16 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.6.0] - 2026-12-29
+
+### Design
+- **At a glance** is four separate blocks. It was one green rectangle with everything inside.
+- **Certifications & Training:** all 35 credentials stand side by side in one row that slides, with two buttons and a line that shows how far it has gone. The search and the filters work on the row. "Show all" is gone, because nothing is hidden any more.
+- **Contact:** the form is a sheet of clear glass, no longer a green square. The ring of ports from the top of the page stands behind it, turns while the page scrolls (on computers), and bends at the edge of the glass.
+- **Experience:** the dot of the current job goes on and off like a status light. With reduced motion it stays on.
+
+---
+
 ## [5.5.0] - 2026-12-29
 
 ### Arabic
