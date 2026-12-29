@@ -18,6 +18,13 @@
   // "only light" keeps the browser from darkening the light theme (Adaptive Dark Mode in Safari).
   tell('color-scheme', theme === 'light' ? 'only light' : 'dark');
 
+  addEventListener('load', function () {
+    // The main script did not arrive: the page as it is without JavaScript, with everything open.
+    if (!root.classList.contains('is-live')) root.classList.remove('js', 'moves');
+    // From now on links inside the page glide (index.css).
+    setTimeout(function () { root.classList.add('is-ready'); }, 100);
+  });
+
   // Reload: begin at the top, also when the address ends in a section. The Back button and
   // links to a section keep working as usual.
   var visit = performance.getEntriesByType('navigation')[0];

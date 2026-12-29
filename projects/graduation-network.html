@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <script src="/assets/theme.js?v=a275fc9fd9"></script>
+  <script src="/assets/theme.js?v=6501b33c54"></script>
   <link rel="preload" href="/fonts/qurtam-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=e5a6b44b52">
-  <script src="/assets/site.js?v=cf36a19d3d" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=325c005df1">
+  <script src="/assets/site.js?v=8c1b5870d6" defer></script>
   <title>Graduation project: Network Security Architecture — Mohamed Qurtam</title>
   <meta name="description" content="A segmented company network built in a virtual lab by six students: a Palo Alto firewall at the core, seven routers, and a website on AWS.">
   <meta name="author" content="Mohamed Ahmed Qurtam">
@@ -21,14 +21,14 @@
   <meta property="og:url" content="https://qurtamportfolio.vercel.app/projects/graduation-network">
   <meta property="og:site_name" content="Mohamed Qurtam — Portfolio">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-card-v8.jpg">
+  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-graduation-v1.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Graduation project: Network Security Architecture","author":{"@id":"https://qurtamportfolio.vercel.app/#person","@type":"Person","name":"Mohamed Qurtam","url":"https://qurtamportfolio.vercel.app/"},"description":"A segmented company network built in a virtual lab by six students: a Palo Alto firewall at the core, seven routers, and a website on AWS.","inLanguage":"en","url":"https://qurtamportfolio.vercel.app/projects/graduation-network"}</script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; frame-src 'self' https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'self' https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 </head>
 <body id="top">
   <a href="#main" class="skip-link">Skip to content</a>
@@ -43,6 +43,8 @@
         </ul>
       </nav>
       <div class="nav__actions">
+        <button type="button" class="nav__search" id="navSearch" aria-haspopup="dialog" data-search
+          data-module="/assets/palette.js?v=c7c1bf883b" data-list="/assets/search.json?v=e23c3d0211"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg><span class="sr-only">Search this site</span><kbd>Ctrl K</kbd></button>
         <a href="/cv" class="nav__cv">CV</a>
         <a href="/ar/projects/graduation-network" class="nav__lang-btn" lang="ar" hreflang="ar" aria-label="العربية"><span class="nav__lang-full">العربية</span><span class="nav__lang-short" aria-hidden="true">ع</span></a>
         <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="Toggle light and dark theme">
@@ -73,14 +75,14 @@
       </div>
       <figcaption>The topology, redrawn from chapter 1 of the project book.</figcaption>
     </figure>
-    <section class="part">
-      <h2>Problem</h2>
+    <section class="part" id="problem">
+      <h2><a href="#problem">Problem</a></h2>
       <div>
         <p>A new company needs a network its staff can rely on, and it is a target from the first day. The task was to design one that keeps departments apart, publishes servers safely and can be monitored, on a small budget.</p>
       </div>
     </section>
-    <section class="part">
-      <h2>Design</h2>
+    <section class="part" id="design">
+      <h2><a href="#design">Design</a></h2>
       <div>
         <ul>
           <li><strong>Core:</strong> the Palo Alto firewall. The zones meet there, so traffic between them has to pass a rule.</li>
@@ -91,15 +93,15 @@
         </ul>
       </div>
     </section>
-    <section class="part">
-      <h2>My part</h2>
+    <section class="part" id="my-part">
+      <h2><a href="#my-part">My part</a></h2>
       <div>
         <p>The firewall: security zones and virtual routers, NAT policies, application-based rules, QoS and DoS protection.</p>
         <p><a href="/#firewallDemo">Try the firewall demo</a> to see how rules like these decide.</p>
       </div>
     </section>
-    <section class="part">
-      <h2>Testing</h2>
+    <section class="part" id="testing">
+      <h2><a href="#testing">Testing</a></h2>
       <div>
         <p>Kali Linux machines attacked the network from outside and from inside. The design set out to stop these attacks:</p>
         <ul>
@@ -110,8 +112,8 @@
         </ul>
       </div>
     </section>
-    <section class="part">
-      <h2>Limits</h2>
+    <section class="part" id="limits">
+      <h2><a href="#limits">Limits</a></h2>
       <div>
         <p>Everything ran on the team’s own laptops, so the project shows the design and the policy, not the speed of real hardware. The cloud services cost about 100 US dollars.</p>
       </div>
@@ -128,6 +130,7 @@
           <li><a href="/notes">Notes</a></li>
           <li><a href="/cv">CV</a></li>
           <li><a href="/#contact">Get in touch</a></li>
+          <li><a href="https://github.com/Mohamed-Qurtam/My_Portfolio" target="_blank" rel="noopener noreferrer">Source code</a></li>
         </ul>
         <p class="footer__copy">&copy; 2026 Mohamed Qurtam · Network &amp; Security Engineer</p>
       </div>

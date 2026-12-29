@@ -4,10 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <script src="/assets/theme.js?v=a275fc9fd9"></script>
+  <script src="/assets/theme.js?v=6501b33c54"></script>
   <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site-ar.css?v=acd983d825">
-  <script src="/assets/site.js?v=cf36a19d3d" defer></script>
+  <link rel="preload" href="/fonts/qurtam-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site-ar.css?v=57aeadb18d">
+  <script src="/assets/site.js?v=8c1b5870d6" defer></script>
   <title>ست قواعد كشف في Splunk لسجلات FortiGate — محمد قرطام</title>
   <meta name="description" content="عمليات بحث في Splunk تكشف Port Scan، ومحاولات استكشاف من DMZ، وتخمين كلمة مرور admin، ورفع بيانات كبيرًا، وتغيير السياسات، واتصال Beacon، مع سجلات تجريبية واختبارات.">
   <meta name="author" content="Mohamed Ahmed Qurtam">
@@ -21,14 +22,14 @@
   <meta property="og:url" content="https://qurtamportfolio.vercel.app/ar/projects/fortigate-splunk-detections">
   <meta property="og:site_name" content="محمد قرطام — Portfolio">
   <meta property="og:locale" content="ar_EG">
-  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-card-ar-v7.jpg">
+  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-detections-ar-v1.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ست قواعد كشف في Splunk لسجلات FortiGate","author":{"@id":"https://qurtamportfolio.vercel.app/#person","@type":"Person","name":"Mohamed Qurtam","url":"https://qurtamportfolio.vercel.app/"},"description":"عمليات بحث في Splunk تكشف Port Scan، ومحاولات استكشاف من DMZ، وتخمين كلمة مرور admin، ورفع بيانات كبيرًا، وتغيير السياسات، واتصال Beacon، مع سجلات تجريبية واختبارات.","inLanguage":"ar","url":"https://qurtamportfolio.vercel.app/ar/projects/fortigate-splunk-detections"}</script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; frame-src 'self' https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'self' https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 </head>
 <body id="top">
   <a href="#main" class="skip-link">تخطَّ إلى المحتوى</a>
@@ -43,6 +44,8 @@
         </ul>
       </nav>
       <div class="nav__actions">
+        <button type="button" class="nav__search" id="navSearch" aria-haspopup="dialog" data-search
+          data-module="/assets/palette.js?v=c7c1bf883b" data-list="/assets/search-ar.json?v=5d71f41091"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg><span class="sr-only">البحث في الموقع</span><kbd dir="ltr">Ctrl K</kbd></button>
         <a href="/cv" class="nav__cv" hreflang="en">CV</a>
         <a href="/projects/fortigate-splunk-detections" class="nav__lang-btn" lang="en" hreflang="en" aria-label="EN, English"><span class="nav__lang-full">English</span><span class="nav__lang-short" aria-hidden="true">EN</span></a>
         <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="تبديل الوضع الفاتح والداكن">
@@ -68,45 +71,48 @@
       <svg class="chart chart--wide" viewBox="0 0 320 142" role="img" aria-label="عدد أحداث السجل كل ٣٠ دقيقة يوم ٢٠ ديسمبر ٢٠٢٦. الهجمات الستة مُعلّمة من D1 إلى D6."><path d="M0 64.5H320" /><text x="0" y="61.5">٥٠</text><path d="M0 122.5H320" /><rect x="1" y="114" width="4.7" height="8" rx="1"><title>٠٠:٠٠: ٧ أحداث</title></rect><rect x="7.7" y="115.1" width="4.7" height="6.9" rx="1"><title>٠٠:٣٠: ٦ أحداث</title></rect><rect x="14.3" y="107" width="4.7" height="15" rx="1"><title>٠١:٠٠: ١٣ حدثًا</title></rect><rect x="21" y="105.9" width="4.7" height="16.1" rx="1"><title>٠١:٣٠: ١٤ حدثًا</title></rect><rect class="is-alert" x="27.7" y="95.5" width="4.7" height="26.5" rx="1"><title>٠٢:٠٠: ٢٣ حدثًا. D3: تخمين كلمة مرور حساب admin. D5: تغيير في سياسات الجدار الناري</title></rect><rect x="34.3" y="111.7" width="4.7" height="10.3" rx="1"><title>٠٢:٣٠: ٩ أحداث</title></rect><rect class="is-alert" x="41" y="32.3" width="4.7" height="89.7" rx="1"><title>٠٣:٠٠: ٧٨ حدثًا. D1: عملية Port Scan من الإنترنت</title></rect><rect x="47.7" y="112.8" width="4.7" height="9.2" rx="1"><title>٠٣:٣٠: ٨ أحداث</title></rect><rect x="54.3" y="104.8" width="4.7" height="17.3" rx="1"><title>٠٤:٠٠: ١٥ حدثًا</title></rect><rect x="61" y="112.8" width="4.7" height="9.2" rx="1"><title>٠٤:٣٠: ٨ أحداث</title></rect><rect x="67.7" y="107" width="4.7" height="15" rx="1"><title>٠٥:٠٠: ١٣ حدثًا</title></rect><rect x="74.3" y="114" width="4.7" height="8" rx="1"><title>٠٥:٣٠: ٧ أحداث</title></rect><rect x="81" y="104.8" width="4.7" height="17.3" rx="1"><title>٠٦:٠٠: ١٥ حدثًا</title></rect><rect x="87.7" y="115.1" width="4.7" height="6.9" rx="1"><title>٠٦:٣٠: ٦ أحداث</title></rect><rect x="94.3" y="110.5" width="4.7" height="11.5" rx="1"><title>٠٧:٠٠: ١٠ أحداث</title></rect><rect x="101" y="109.3" width="4.7" height="12.7" rx="1"><title>٠٧:٣٠: ١١ حدثًا</title></rect><rect x="107.7" y="105.9" width="4.7" height="16.1" rx="1"><title>٠٨:٠٠: ١٤ حدثًا</title></rect><rect x="114.3" y="103.6" width="4.7" height="18.4" rx="1"><title>٠٨:٣٠: ١٦ حدثًا</title></rect><rect x="121" y="89.8" width="4.7" height="32.2" rx="1"><title>٠٩:٠٠: ٢٨ حدثًا</title></rect><rect x="127.7" y="79.4" width="4.7" height="42.6" rx="1"><title>٠٩:٣٠: ٣٧ حدثًا</title></rect><rect x="134.3" y="67.9" width="4.7" height="54.1" rx="1"><title>١٠:٠٠: ٤٧ حدثًا</title></rect><rect x="141" y="51.9" width="4.7" height="70.1" rx="1"><title>١٠:٣٠: ٦١ حدثًا</title></rect><rect x="147.7" y="30" width="4.7" height="92" rx="1"><title>١١:٠٠: ٨٠ حدثًا</title></rect><rect x="154.3" y="31.1" width="4.7" height="90.9" rx="1"><title>١١:٣٠: ٧٩ حدثًا</title></rect><rect x="161" y="32.3" width="4.7" height="89.7" rx="1"><title>١٢:٠٠: ٧٨ حدثًا</title></rect><rect x="167.7" y="48.4" width="4.7" height="73.6" rx="1"><title>١٢:٣٠: ٦٤ حدثًا</title></rect><rect x="174.3" y="33.5" width="4.7" height="88.5" rx="1"><title>١٣:٠٠: ٧٧ حدثًا</title></rect><rect x="181" y="76" width="4.7" height="46" rx="1"><title>١٣:٣٠: ٤٠ حدثًا</title></rect><rect x="187.7" y="62.2" width="4.7" height="59.8" rx="1"><title>١٤:٠٠: ٥٢ حدثًا</title></rect><rect class="is-alert" x="194.3" y="72.6" width="4.7" height="49.4" rx="1"><title>١٤:٣٠: ٤٣ حدثًا. D2: خادم في DMZ يستكشف شبكة المكتب</title></rect><rect class="is-alert" x="201" y="73.7" width="4.7" height="48.3" rx="1"><title>١٥:٠٠: ٤٢ حدثًا. D6: اتصال منتظم (Beacon) بعنوان خارجي واحد</title></rect><rect x="207.7" y="78.3" width="4.7" height="43.7" rx="1"><title>١٥:٣٠: ٣٨ حدثًا</title></rect><rect x="214.3" y="88.7" width="4.7" height="33.3" rx="1"><title>١٦:٠٠: ٢٩ حدثًا</title></rect><rect x="221" y="94.4" width="4.7" height="27.6" rx="1"><title>١٦:٣٠: ٢٤ حدثًا</title></rect><rect x="227.7" y="99" width="4.7" height="23" rx="1"><title>١٧:٠٠: ٢٠ حدثًا</title></rect><rect x="234.3" y="105.9" width="4.7" height="16.1" rx="1"><title>١٧:٣٠: ١٤ حدثًا</title></rect><rect x="241" y="109.3" width="4.7" height="12.7" rx="1"><title>١٨:٠٠: ١١ حدثًا</title></rect><rect x="247.7" y="104.8" width="4.7" height="17.3" rx="1"><title>١٨:٣٠: ١٥ حدثًا</title></rect><rect x="254.3" y="114" width="4.7" height="8" rx="1"><title>١٩:٠٠: ٧ أحداث</title></rect><rect x="261" y="109.3" width="4.7" height="12.7" rx="1"><title>١٩:٣٠: ١١ حدثًا</title></rect><rect x="267.7" y="110.5" width="4.7" height="11.5" rx="1"><title>٢٠:٠٠: ١٠ أحداث</title></rect><rect x="274.3" y="118.5" width="4.7" height="3.5" rx="1"><title>٢٠:٣٠: ٣ أحداث</title></rect><rect x="281" y="108.2" width="4.7" height="13.8" rx="1"><title>٢١:٠٠: ١٢ حدثًا</title></rect><rect x="287.7" y="112.8" width="4.7" height="9.2" rx="1"><title>٢١:٣٠: ٨ أحداث</title></rect><rect class="is-alert" x="294.3" y="109.3" width="4.7" height="12.7" rx="1"><title>٢٢:٠٠: ١١ حدثًا. D4: رفع كمية كبيرة من البيانات إلى عنوان خارجي واحد</title></rect><rect x="301" y="112.8" width="4.7" height="9.2" rx="1"><title>٢٢:٣٠: ٨ أحداث</title></rect><rect x="307.7" y="112.8" width="4.7" height="9.2" rx="1"><title>٢٣:٠٠: ٨ أحداث</title></rect><rect x="314.3" y="105.9" width="4.7" height="16.1" rx="1"><title>٢٣:٣٠: ١٤ حدثًا</title></rect><text class="chart__alert" x="30" y="91.5" text-anchor="middle">D3</text><text class="chart__alert" x="30" y="78.5" text-anchor="middle">D5</text><text class="chart__alert" x="43.3" y="28.3" text-anchor="middle">D1</text><text class="chart__alert" x="196.7" y="58.2" text-anchor="middle">D2</text><text class="chart__alert" x="196.7" y="45.2" text-anchor="middle">D6</text><text class="chart__alert" x="296.7" y="105.3" text-anchor="middle">D4</text><text x="0" y="138" text-anchor="start">٠٠:٠٠</text><text x="80" y="138" text-anchor="middle">٠٦:٠٠</text><text x="160" y="138" text-anchor="middle">١٢:٠٠</text><text x="240" y="138" text-anchor="middle">١٨:٠٠</text><text x="320" y="138" text-anchor="end">٢٤:٠٠</text></svg>
       <figcaption>عدد أحداث السجل كل ٣٠ دقيقة يوم ٢٠ ديسمبر ٢٠٢٦. الأعمدة المُعلّمة من D1 إلى D6 تحتوي على هجوم. وجميع الأحداث، وعددها ١٬٢٤٤، بيانات تجريبية غير حقيقية.</figcaption>
     </figure>
-    <section class="part">
-      <h2>المشكلة</h2>
+    <section class="part" id="problem">
+      <h2><a href="#problem">المشكلة</a></h2>
       <div>
         <p>يكتب الجدار الناري آلاف الأسطر يوميًا، ومعظمها نشاط طبيعي. ولا يفيد التنبيه إلا إذا التقط الأسطر القليلة المهمة دون سيل من الإنذارات الكاذبة (False Positives).</p>
       </div>
     </section>
-    <section class="part">
-      <h2>قواعد الكشف</h2>
+    <section class="part" id="detections">
+      <h2><a href="#detections">قواعد الكشف</a></h2>
       <div>
         <div class="scroll" role="region" aria-label="قواعد الكشف" tabindex="0">
           <table role="table">
             <thead role="rowgroup"><tr role="row"><th role="columnheader">الرمز</th><th role="columnheader">ما تكشفه</th><th role="columnheader">حد التنبيه</th><th role="columnheader">MITRE ATT&amp;CK</th></tr></thead>
             <tbody role="rowgroup">
-              <tr role="row"><td role="cell">D1</td><td role="cell">عملية Port Scan من الإنترنت</td><td role="cell">١٥ منفذًا خلال ٥ دقائق</td><td role="cell">T1595 Active Scanning</td></tr>
-              <tr role="row"><td role="cell">D2</td><td role="cell">خادم في DMZ يستكشف شبكة المكتب</td><td role="cell">٣ أهداف خلال ١٠ دقائق</td><td role="cell">T1046 Network Service Discovery</td></tr>
-              <tr role="row"><td role="cell">D3</td><td role="cell">تخمين كلمة مرور حساب admin</td><td role="cell">٥ محاولات فاشلة ثم دخول ناجح خلال ١٥ دقيقة</td><td role="cell">T1110 Brute Force</td></tr>
-              <tr role="row"><td role="cell">D4</td><td role="cell">رفع كمية كبيرة من البيانات إلى عنوان خارجي واحد</td><td role="cell">٥٠٠ ميجابايت خلال ساعة</td><td role="cell">T1048 Exfiltration Over Alternative Protocol</td></tr>
-              <tr role="row"><td role="cell">D5</td><td role="cell">تغيير في سياسات الجدار الناري</td><td role="cell">كل تغيير، وبخطورة عالية إذا سمح للكل (all)</td><td role="cell">T1686.002 Network Device Firewall</td></tr>
-              <tr role="row"><td role="cell">D6</td><td role="cell">اتصال منتظم (Beacon) بعنوان خارجي واحد</td><td role="cell">١٢ اتصالًا بتفاوت زمني (Jitter) قدره ١٠٪</td><td role="cell">T1071 Application Layer Protocol</td></tr>
+              <tr role="row"><td role="cell">D1</td><td role="cell">عملية Port Scan من الإنترنت</td><td role="cell">١٥ منفذًا خلال ٥ دقائق</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1595/" target="_blank" rel="noopener noreferrer">T1595 Active Scanning</a></td></tr>
+              <tr role="row"><td role="cell">D2</td><td role="cell">خادم في DMZ يستكشف شبكة المكتب</td><td role="cell">٣ أهداف خلال ١٠ دقائق</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1046/" target="_blank" rel="noopener noreferrer">T1046 Network Service Discovery</a></td></tr>
+              <tr role="row"><td role="cell">D3</td><td role="cell">تخمين كلمة مرور حساب admin</td><td role="cell">٥ محاولات فاشلة ثم دخول ناجح خلال ١٥ دقيقة</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1110/" target="_blank" rel="noopener noreferrer">T1110 Brute Force</a></td></tr>
+              <tr role="row"><td role="cell">D4</td><td role="cell">رفع كمية كبيرة من البيانات إلى عنوان خارجي واحد</td><td role="cell">٥٠٠ ميجابايت خلال ساعة</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1048/" target="_blank" rel="noopener noreferrer">T1048 Exfiltration Over Alternative Protocol</a></td></tr>
+              <tr role="row"><td role="cell">D5</td><td role="cell">تغيير في سياسات الجدار الناري</td><td role="cell">كل تغيير، وبخطورة عالية إذا سمح للكل (all)</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1686/002/" target="_blank" rel="noopener noreferrer">T1686.002 Network Device Firewall</a></td></tr>
+              <tr role="row"><td role="cell">D6</td><td role="cell">اتصال منتظم (Beacon) بعنوان خارجي واحد</td><td role="cell">١٢ اتصالًا بتفاوت زمني (Jitter) قدره ١٠٪</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1071/" target="_blank" rel="noopener noreferrer">T1071 Application Layer Protocol</a></td></tr>
             </tbody>
           </table>
         </div>
         <p class="part__small">رموز التقنيات من ATT&amp;CK الإصدار 20.2.</p>
       </div>
     </section>
-    <section class="part">
-      <h2>مثال: كيف يعمل البحث D3</h2>
+    <section class="part" id="search">
+      <h2><a href="#search">مثال: كيف يعمل البحث D3</a></h2>
       <div>
         <p>يحسب البحث D3 محاولات الدخول الفاشلة إلى حساب admin من كل عنوان خلال آخر ١٥ دقيقة، ثم لا يُبقي إلا الدخول الناجح الذي سبقته خمس محاولات فاشلة أو أكثر. المحاولات الفاشلة وحدها مجرد ضجيج، أما نجاح الدخول بعدها فيعني أن شخصًا ما قد دخل بالفعل.</p>
+        <div class="code-box">
+          <div class="code-box__bar"><span>SPL</span><button type="button" class="code__copy">نسخ</button></div>
         <pre class="code" dir="ltr" tabindex="0"><code>`fgt_logs` type="event" logid IN ("0100032001", "0100032002")
 | sort 0 _time
 | streamstats time_window=15m
     count(eval(logid="0100032002")) AS failures BY srcip
 | where logid="0100032001" AND failures &gt;= `admin_failures`
 | table _time, srcip, user, ui, failures</code></pre>
+        </div>
       </div>
     </section>
-    <section class="part">
-      <h2>الاختبار</h2>
+    <section class="part" id="testing">
+      <h2><a href="#testing">الاختبار</a></h2>
       <div>
         <ul>
           <li>كل هجوم يطلق التنبيه الخاص به فقط.</li>
@@ -117,8 +123,8 @@
         <p>يعمل المنطق نفسه في Python، ويقرأ الحدود من الملف الذي يستخدمه Splunk، لذلك تعمل الاختبارات دون الحاجة إلى Splunk.</p>
       </div>
     </section>
-    <section class="part">
-      <h2>حدود المشروع</h2>
+    <section class="part" id="limits">
+      <h2><a href="#limits">حدود المشروع</a></h2>
       <div>
         <ul>
           <li><strong>السجلات تجريبية.</strong> لم تُشغَّل عمليات البحث على سجلات شبكة حقيقية.</li>
@@ -139,6 +145,7 @@
           <li><a href="/ar/notes">ملاحظات تقنية</a></li>
           <li><a href="/cv" hreflang="en">السيرة الذاتية (بالإنجليزية)</a></li>
           <li><a href="/ar#contact">تواصل معي</a></li>
+          <li><a href="https://github.com/Mohamed-Qurtam/My_Portfolio" target="_blank" rel="noopener noreferrer">الكود المصدري</a></li>
         </ul>
         <p class="footer__copy">&copy; ٢٠٢٦ محمد قرطام · مهندس شبكات وأمن سيبراني</p>
       </div>

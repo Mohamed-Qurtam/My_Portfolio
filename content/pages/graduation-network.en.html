@@ -2,6 +2,7 @@
 title: Graduation project: Network Security Architecture
 description: A segmented company network built in a virtual lab by six students: a Palo Alto firewall at the core, seven routers, and a website on AWS.
 heading: Network Security Architecture
+picture: og-graduation-v1.jpg
 -->
     <p class="page__lead">A network for a new company, designed and built in a virtual lab: one Palo Alto firewall at the core, seven routers around it, and a website on AWS.</p>
     <dl class="facts">
@@ -19,13 +20,13 @@ heading: Network Security Architecture
       </div>
       <figcaption>The topology, redrawn from chapter 1 of the project book.</figcaption>
     </figure>
-    <section class="part">
+    <section class="part" id="problem">
       <h2>Problem</h2>
       <div>
         <p>A new company needs a network its staff can rely on, and it is a target from the first day. The task was to design one that keeps departments apart, publishes servers safely and can be monitored, on a small budget.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="design">
       <h2>Design</h2>
       <div>
         <ul>
@@ -37,14 +38,14 @@ heading: Network Security Architecture
         </ul>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="my-part">
       <h2>My part</h2>
       <div>
         <p>The firewall: security zones and virtual routers, NAT policies, application-based rules, QoS and DoS protection.</p>
         <p><a href="/#firewallDemo">Try the firewall demo</a> to see how rules like these decide.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="testing">
       <h2>Testing</h2>
       <div>
         <p>Kali Linux machines attacked the network from outside and from inside. The design set out to stop these attacks:</p>
@@ -56,7 +57,7 @@ heading: Network Security Architecture
         </ul>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="limits">
       <h2>Limits</h2>
       <div>
         <p>Everything ran on the team’s own laptops, so the project shows the design and the policy, not the speed of real hardware. The cloud services cost about 100 US dollars.</p>

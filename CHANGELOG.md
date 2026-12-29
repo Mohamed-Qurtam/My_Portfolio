@@ -4,6 +4,41 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.8.0] - 2026-12-29
+
+### New
+- **Search:** one window finds every section, project, note, job, skill and credential, and opens it. It also changes the theme or the language and downloads the CV. The button in the bar opens it, or Ctrl K (⌘ K on a Mac). On phones it is the first line of the menu. It is loaded when somebody reaches for it, not with the page.
+- **The audit tool runs on its page:** paste a FortiGate configuration or open a file, and the 12 checks run in the browser. Each finding marks its lines in the text. The text is not sent anywhere. The checks are a second copy of the Python tool in JavaScript, and a test compares the two on 400 generated configurations.
+- **Addresses:** every credential, job, note and part of a project page has its own address, the same in both languages, such as `/#cert-nse-4`.
+- **Notes:** a date, and an RSS feed in each language with the whole text.
+- The Splunk searches have a "Copy" button, and the techniques in the table of detections link to MITRE ATT&CK.
+- The project pages and the notes have share pictures of their own, made from the figure on the page.
+- The footer links to the source code of the site.
+
+### Fixed
+- Opening a section from another page, or with the language button, showed the top first and then glided through the whole page. Now the section is there from the first picture. In Firefox, Contact opened about 360 px too far down.
+- A press in the first half second after a change of theme, or after a new page came in, was lost. Now it counts.
+- On a busy browser the firewall demo sometimes did not start by itself when the page opened at it.
+- The certificate window closed when a selection of text ended outside it.
+- The search of the credentials missed "nse4", "دوره" and similar spellings.
+- Without the main script (blocked, or not loaded) the home page stayed half hidden.
+- Arabic project pages moved while they loaded, because the font of the English words came later. The error page did too.
+- The caret of the typed role moves with the letters.
+- On paper, headings stay with their text and nothing is cut at the edge. The CV takes two sheets instead of three, the home page 8 instead of 11.
+- Two older share pictures answered 404.
+- A dark rectangle stood behind the table of detections.
+- The link to the audit tool on the CV was only 26 px tall.
+- **Audit tool:** an open quote in a file of 20,000 lines took 15 seconds, now a moment. 1,000 policies take 1 second instead of 7. A damaged address or port is named with its line.
+
+### Faster
+- With the processor slowed down four times, the home page blocks the main thread for 208 ms while it loads. Before, it was 401 ms. On a slow line (1.6 Mbit/s) the same page is on the screen after 1.40 s instead of 1.54 s.
+- Scroll work reads the layout once per frame and writes only what changed.
+
+### Security
+- Fonts come only from this site, and more features of the browser are switched off for the page and its frames. The sources of the styles and scripts are not published next to the built files any more.
+
+---
+
 ## [5.7.2] - 2026-12-29
 
 - **Portrait:** the head no longer looks cut out of another picture. The haircut is the same, but its edge is now made of the single hairs of the first photo, and the flat black part on the left has hair in it. The light line around the ears, the neck and the suit is gone, the ears are not red any more, and the sun on the cheek is softer. The person throws a soft shadow on the green disc.

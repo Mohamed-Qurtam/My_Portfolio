@@ -1,6 +1,7 @@
 <!--
 title: ست قواعد كشف في Splunk لسجلات FortiGate
 description: عمليات بحث في Splunk تكشف Port Scan، ومحاولات استكشاف من DMZ، وتخمين كلمة مرور admin، ورفع بيانات كبيرًا، وتغيير السياسات، واتصال Beacon، مع سجلات تجريبية واختبارات.
+picture: og-detections-ar-v1.jpg
 -->
     <p class="page__lead">ست عمليات بحث (Searches) تحوّل سجلات FortiGate إلى تنبيهات، وسجلات تجريبية ليوم كامل أخفيتُ فيها ستة هجمات، واختبارات تثبت أن كل بحث يكشف الهجوم الخاص به ولا شيء غيره.</p>
     <dl class="facts">
@@ -13,32 +14,32 @@ description: عمليات بحث في Splunk تكشف Port Scan، ومحاولا
       {{chart}}
       <figcaption>عدد أحداث السجل كل ٣٠ دقيقة يوم ٢٠ ديسمبر ٢٠٢٦. الأعمدة المُعلّمة من D1 إلى D6 تحتوي على هجوم. وجميع الأحداث، وعددها ١٬٢٤٤، بيانات تجريبية غير حقيقية.</figcaption>
     </figure>
-    <section class="part">
+    <section class="part" id="problem">
       <h2>المشكلة</h2>
       <div>
         <p>يكتب الجدار الناري آلاف الأسطر يوميًا، ومعظمها نشاط طبيعي. ولا يفيد التنبيه إلا إذا التقط الأسطر القليلة المهمة دون سيل من الإنذارات الكاذبة (False Positives).</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="detections">
       <h2>قواعد الكشف</h2>
       <div>
         <div class="scroll" role="region" aria-label="قواعد الكشف" tabindex="0">
           <table role="table">
             <thead role="rowgroup"><tr role="row"><th role="columnheader">الرمز</th><th role="columnheader">ما تكشفه</th><th role="columnheader">حد التنبيه</th><th role="columnheader">MITRE ATT&amp;CK</th></tr></thead>
             <tbody role="rowgroup">
-              <tr role="row"><td role="cell">D1</td><td role="cell">عملية Port Scan من الإنترنت</td><td role="cell">١٥ منفذًا خلال ٥ دقائق</td><td role="cell">T1595 Active Scanning</td></tr>
-              <tr role="row"><td role="cell">D2</td><td role="cell">خادم في DMZ يستكشف شبكة المكتب</td><td role="cell">٣ أهداف خلال ١٠ دقائق</td><td role="cell">T1046 Network Service Discovery</td></tr>
-              <tr role="row"><td role="cell">D3</td><td role="cell">تخمين كلمة مرور حساب admin</td><td role="cell">٥ محاولات فاشلة ثم دخول ناجح خلال ١٥ دقيقة</td><td role="cell">T1110 Brute Force</td></tr>
-              <tr role="row"><td role="cell">D4</td><td role="cell">رفع كمية كبيرة من البيانات إلى عنوان خارجي واحد</td><td role="cell">٥٠٠ ميجابايت خلال ساعة</td><td role="cell">T1048 Exfiltration Over Alternative Protocol</td></tr>
-              <tr role="row"><td role="cell">D5</td><td role="cell">تغيير في سياسات الجدار الناري</td><td role="cell">كل تغيير، وبخطورة عالية إذا سمح للكل (all)</td><td role="cell">T1686.002 Network Device Firewall</td></tr>
-              <tr role="row"><td role="cell">D6</td><td role="cell">اتصال منتظم (Beacon) بعنوان خارجي واحد</td><td role="cell">١٢ اتصالًا بتفاوت زمني (Jitter) قدره ١٠٪</td><td role="cell">T1071 Application Layer Protocol</td></tr>
+              <tr role="row"><td role="cell">D1</td><td role="cell">عملية Port Scan من الإنترنت</td><td role="cell">١٥ منفذًا خلال ٥ دقائق</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1595/" target="_blank" rel="noopener noreferrer">T1595 Active Scanning</a></td></tr>
+              <tr role="row"><td role="cell">D2</td><td role="cell">خادم في DMZ يستكشف شبكة المكتب</td><td role="cell">٣ أهداف خلال ١٠ دقائق</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1046/" target="_blank" rel="noopener noreferrer">T1046 Network Service Discovery</a></td></tr>
+              <tr role="row"><td role="cell">D3</td><td role="cell">تخمين كلمة مرور حساب admin</td><td role="cell">٥ محاولات فاشلة ثم دخول ناجح خلال ١٥ دقيقة</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1110/" target="_blank" rel="noopener noreferrer">T1110 Brute Force</a></td></tr>
+              <tr role="row"><td role="cell">D4</td><td role="cell">رفع كمية كبيرة من البيانات إلى عنوان خارجي واحد</td><td role="cell">٥٠٠ ميجابايت خلال ساعة</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1048/" target="_blank" rel="noopener noreferrer">T1048 Exfiltration Over Alternative Protocol</a></td></tr>
+              <tr role="row"><td role="cell">D5</td><td role="cell">تغيير في سياسات الجدار الناري</td><td role="cell">كل تغيير، وبخطورة عالية إذا سمح للكل (all)</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1686/002/" target="_blank" rel="noopener noreferrer">T1686.002 Network Device Firewall</a></td></tr>
+              <tr role="row"><td role="cell">D6</td><td role="cell">اتصال منتظم (Beacon) بعنوان خارجي واحد</td><td role="cell">١٢ اتصالًا بتفاوت زمني (Jitter) قدره ١٠٪</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1071/" target="_blank" rel="noopener noreferrer">T1071 Application Layer Protocol</a></td></tr>
             </tbody>
           </table>
         </div>
         <p class="part__small">رموز التقنيات من ATT&amp;CK الإصدار 20.2.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="search">
       <h2>مثال: كيف يعمل البحث D3</h2>
       <div>
         <p>يحسب البحث D3 محاولات الدخول الفاشلة إلى حساب admin من كل عنوان خلال آخر ١٥ دقيقة، ثم لا يُبقي إلا الدخول الناجح الذي سبقته خمس محاولات فاشلة أو أكثر. المحاولات الفاشلة وحدها مجرد ضجيج، أما نجاح الدخول بعدها فيعني أن شخصًا ما قد دخل بالفعل.</p>
@@ -50,7 +51,7 @@ description: عمليات بحث في Splunk تكشف Port Scan، ومحاولا
 | table _time, srcip, user, ui, failures</code></pre>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="testing">
       <h2>الاختبار</h2>
       <div>
         <ul>
@@ -62,7 +63,7 @@ description: عمليات بحث في Splunk تكشف Port Scan، ومحاولا
         <p>يعمل المنطق نفسه في Python، ويقرأ الحدود من الملف الذي يستخدمه Splunk، لذلك تعمل الاختبارات دون الحاجة إلى Splunk.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="limits">
       <h2>حدود المشروع</h2>
       <div>
         <ul>

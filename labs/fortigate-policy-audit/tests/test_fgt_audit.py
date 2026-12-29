@@ -4,6 +4,7 @@ import io
 import json
 import pathlib
 import sys
+import tempfile
 import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -148,6 +149,10 @@ class Parsing(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit_tool.parse_config("config firewall policy\n    edit 1\n")
 
+    def test_open_quote_in_a_long_file_is_refused_at_once(self):
+        with self.assertRaises(ValueError):  # reading the open value again with every line took 15 seconds
+            audit_tool.parse_config('config x\n set y "\n' + " set a b\n" * 20000)
+
     def test_vdoms(self):
         text = ('config vdom\nedit root\nnext\nedit guest\nnext\nend\n'
                 'config global\nconfig system interface\nedit "wan1"\nset role wan\nset allowaccess ssh\nnext\n'
@@ -180,6 +185,15 @@ class CommandLine(unittest.TestCase):
     def test_exit_codes(self):
         self.assertEqual(self.call(str(SAMPLE), "--fail-on", "critical")[0], 1)
         self.assertEqual(self.call(str(HERE / "missing.conf"))[0], 2)
+
+    def test_damaged_port_is_refused_with_a_message(self):
+        custom = 'config firewall service custom\n    edit "apps"\n        set tcp-portrange 80x\n    next\nend\n'
+        with tempfile.TemporaryDirectory() as folder:
+            file = pathlib.Path(folder) / "damaged.conf"
+            file.write_text(custom + "config firewall policy\n" + policy(1, service="apps") + "\nend\n", encoding="utf-8")
+            code, out = self.call(str(file), "--fail-on", "low")
+        self.assertEqual(code, 2)  # not 1: a pipeline would read that as findings
+        self.assertIn("'80x' is not a port", out)
 
 
 if __name__ == "__main__":

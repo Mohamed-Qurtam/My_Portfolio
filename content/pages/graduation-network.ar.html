@@ -2,6 +2,7 @@
 title: مشروع التخرج: معمارية أمن الشبكات
 description: شبكة شركة مقسّمة بناها ستة طلاب في معمل افتراضي: جدار Palo Alto الناري في المركز، وسبعة أجهزة Router، وموقع إلكتروني على AWS.
 heading: معمارية أمن الشبكات
+picture: og-graduation-ar-v1.jpg
 -->
     <p class="page__lead">شبكة لشركة جديدة، صُمّمت وبُنيت في معمل افتراضي: جدار Palo Alto الناري في المركز، وحوله سبعة أجهزة Router، وموقع إلكتروني على AWS.</p>
     <dl class="facts">
@@ -19,13 +20,13 @@ heading: معمارية أمن الشبكات
       </div>
       <figcaption>مخطط الشبكة (Topology)، مُعاد رسمه من الفصل الأول في كتاب المشروع.</figcaption>
     </figure>
-    <section class="part">
+    <section class="part" id="problem">
       <h2>المشكلة</h2>
       <div>
         <p>تحتاج الشركة الجديدة إلى شبكة يعتمد عليها موظفوها، وهي هدف للمهاجمين منذ يومها الأول. كانت المهمة تصميم شبكة تفصل بين الأقسام، وتتيح الخوادم العامة بأمان، ويمكن مراقبتها، وكل ذلك بميزانية صغيرة.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="design">
       <h2>التصميم</h2>
       <div>
         <ul>
@@ -37,14 +38,14 @@ heading: معمارية أمن الشبكات
         </ul>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="my-part">
       <h2>دوري</h2>
       <div>
         <p>توليت الجدار الناري: إعداد Security Zones وVirtual Routers، وسياسات NAT، والقواعد المبنية على التطبيقات، وQoS، والحماية من هجمات DoS.</p>
         <p><a href="/ar#firewallDemo">جرّب محاكاة الجدار الناري</a> لترى كيف تعمل قواعد مثل هذه.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="testing">
       <h2>الاختبار</h2>
       <div>
         <p>هاجمنا الشبكة بأجهزة Kali Linux من الخارج ومن الداخل. وكان هدف التصميم إيقاف هذه الهجمات:</p>
@@ -56,7 +57,7 @@ heading: معمارية أمن الشبكات
         </ul>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="limits">
       <h2>حدود المشروع</h2>
       <div>
         <p>عمل المشروع بالكامل على أجهزة الكمبيوتر المحمولة الخاصة بالفريق، فهو يوضّح التصميم والسياسات، لا سرعة الأجهزة الحقيقية. وبلغت تكلفة الخدمات السحابية نحو ١٠٠ دولار أمريكي.</p>

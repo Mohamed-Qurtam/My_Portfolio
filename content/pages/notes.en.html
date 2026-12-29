@@ -1,9 +1,11 @@
 <!--
 title: Technical notes
 description: Four short notes on network security: rule order for a DMZ, App-ID, finding a port scan in FortiGate logs, and checking a rule base.
+picture: og-notes-v1.jpg
 -->
     <p class="page__lead">Four short notes on firewalls and logs. Addresses are examples.</p>
-    <section class="part" id="dmz">
+    <p class="page__meta"><time datetime="2026-12-28">28 December 2026</time><a href="/feed.xml">RSS feed</a></p>
+    <section class="part" id="dmz" data-date="2026-12-28">
       <h2>Segmenting a DMZ: the order of five rules</h2>
       <div>
         <p>A DMZ holds the servers strangers may reach. Assume one of them will be hacked one day, and write the rules so the damage stays there. A firewall reads from the top and stops at the first match, so the order carries as much weight as the rules.</p>
@@ -17,7 +19,7 @@ description: Four short notes on network security: rule order for a DMZ, App-ID,
         <p>If the website needs a database, put the database in its own zone and allow that one port. Opening the office network to the DMZ “just for SQL” undoes the design.</p>
       </div>
     </section>
-    <section class="part" id="app-id">
+    <section class="part" id="app-id" data-date="2026-12-28">
       <h2>Port 443 is not an application</h2>
       <div>
         <p>A classic firewall rule says “allow TCP 443”. It means HTTPS, but it allows anything that uses that port: a torrent client, a tunnel, a remote control tool.</p>
@@ -25,7 +27,7 @@ description: Four short notes on network security: rule order for a DMZ, App-ID,
         <p>Two things to watch. The firewall has to see a few packets before it knows the application, so the first packets of a session pass. And encrypted traffic shows less: without decryption, the firewall relies on the certificate, the server name and behaviour.</p>
       </div>
     </section>
-    <section class="part" id="port-scan">
+    <section class="part" id="port-scan" data-date="2026-12-28">
       <h2>Finding a port scan in FortiGate logs</h2>
       <div>
         <p>A scan is one address asking for many closed ports in a short time. Counting denied packets does not find it, because a broken client can retry one port all day. Count different ports instead.</p>
@@ -37,7 +39,7 @@ description: Four short notes on network security: rule order for a DMZ, App-ID,
         <p>A slow scan, one port an hour, stays under any limit like this. The full search and five others are in the <a href="/projects/fortigate-splunk-detections">detection lab</a>.</p>
       </div>
     </section>
-    <section class="part" id="rule-base">
+    <section class="part" id="rule-base" data-date="2026-12-28">
       <h2>Six checks before you trust a rule base</h2>
       <div>
         <ol>
