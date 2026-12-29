@@ -93,9 +93,10 @@ def tokenize(line: str) -> list[str]:
     return tokens
 
 
-def quotes_open(line: str) -> bool:
-    """True while a quoted value (a certificate, for example) continues on the next line."""
-    escaped = opened = False
+def quotes_open(line: str, opened: bool = False) -> bool:
+    """True while a quoted value (a certificate, for example) continues on the next line.
+    `opened` says that one is open where the line begins."""
+    escaped = False
     for char in line:
         if escaped:
             escaped = False
@@ -109,13 +110,13 @@ def quotes_open(line: str) -> bool:
 def parse_config(text: str) -> Node:
     root = Node()
     stack = [("root", root)]
-    pending = ""
+    pending: list[str] = []  # the lines of a quoted value that is still open
     for raw in text.splitlines():
-        line = f"{pending}\n{raw}" if pending else raw.strip()
-        if quotes_open(line):
-            pending = line
+        if quotes_open(raw, bool(pending)):
+            pending.append(raw)
             continue
-        pending = ""
+        line = "\n".join([*pending, raw]).strip()
+        pending = []
         if not line or line.startswith("#"):
             continue
         word, *rest = tokenize(line)
@@ -149,6 +150,7 @@ class Scope:
     def __init__(self, name: str, config: Node, shared: Node, roles: dict[str, str]):
         self.name = name
         self.config = config
+        self._known: dict[tuple[str, ...], dict] = {}  # answers of addresses() and ports()
         self.interfaces = {**shared.section("system interface").blocks, **config.section("system interface").blocks}
         self.roles = {i: n.get("role", "undefined") for i, n in self.interfaces.items()}
         self.roles["virtual-wan-link"] = "wan"
@@ -175,6 +177,8 @@ class Scope:
 
     def addresses(self, names: list[str]) -> dict[str, tuple[int, int] | None]:
         """Every address object by name, with its first and last IPv4 address when it has one."""
+        if (key := ("address", *names)) in self._known:
+            return self._known[key]
         objects = self.config.section("firewall address").blocks
         out: dict[str, tuple[int, int] | None] = {}
         for name in self._expand(names, "firewall addrgrp"):
@@ -187,10 +191,13 @@ class Scope:
                 out[name] = (int(net[0]), int(net[-1]))
             elif node and node.get("type") == "iprange":
                 out[name] = (int(ipaddress.ip_address(node.get("start-ip"))), int(ipaddress.ip_address(node.get("end-ip"))))
+        self._known[key] = out
         return out
 
     def ports(self, names: list[str]) -> dict[str, set[tuple[str, int, int]] | None]:
         """Every service by name, with its ports when they are known."""
+        if (key := ("service", *names)) in self._known:
+            return self._known[key]
         custom = self.config.section("firewall service custom").blocks
         out: dict[str, set[tuple[str, int, int]] | None] = {}
         for name in self._expand(names, "firewall service group"):
@@ -199,9 +206,16 @@ class Scope:
             for proto in ("tcp", "udp"):
                 for item in (node.settings.get(f"{proto}-portrange", []) if node else []):
                     first, _, last = item.split(":")[0].partition("-")  # "dst:src", the source part does not matter here
-                    ranges.add((proto, int(first), int(last or first)))
+                    ranges.add((proto, as_port(first), as_port(last or first)))
             out[name] = ranges or SERVICES.get(name)
+        self._known[key] = out
         return out
+
+
+def as_port(text: str) -> int:
+    if not (text.isascii() and text.isdigit()):
+        raise ValueError(f"'{text}' is not a port")
+    return int(text)
 
 
 def is_any(values: list[str]) -> bool:
@@ -337,11 +351,10 @@ def main(argv: list[str] | None = None) -> int:
     roles = {name: role for role in ("wan", "lan", "dmz") for name in getattr(args, role)}
     try:
         with open(args.config, encoding="utf-8", errors="replace") as handle:
-            root = parse_config(handle.read())
-    except (OSError, ValueError) as error:
+            findings = audit(parse_config(handle.read()), roles)
+    except (OSError, ValueError) as error:  # not readable, cut off, or an address or port that is none
         print(f"{args.config}: {error}", file=sys.stderr)
         return 2
-    findings = audit(root, roles)
     print(json.dumps([asdict(f) for f in findings], indent=2) if args.format == "json" else as_text(findings, args.config))
     if args.fail_on and any(SEVERITIES.index(f.severity) >= SEVERITIES.index(args.fail_on) for f in findings):
         return 1

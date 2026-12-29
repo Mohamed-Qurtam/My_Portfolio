@@ -6,8 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script src="/assets/theme.js?v=6501b33c54"></script>
   <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site-ar.css?v=a277d86848">
-  <script src="/assets/site.js?v=cd4b0a0043" defer></script>
+  <link rel="preload" href="/fonts/qurtam-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site-ar.css?v=57aeadb18d">
+  <script src="/assets/site.js?v=8c1b5870d6" defer></script>
   <title>مشروع التخرج: معمارية أمن الشبكات — محمد قرطام</title>
   <meta name="description" content="شبكة شركة مقسّمة بناها ستة طلاب في معمل افتراضي: جدار Palo Alto الناري في المركز، وسبعة أجهزة Router، وموقع إلكتروني على AWS.">
   <meta name="author" content="Mohamed Ahmed Qurtam">
@@ -21,7 +22,7 @@
   <meta property="og:url" content="https://qurtamportfolio.vercel.app/ar/projects/graduation-network">
   <meta property="og:site_name" content="محمد قرطام — Portfolio">
   <meta property="og:locale" content="ar_EG">
-  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-card-ar-v7.jpg">
+  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-graduation-ar-v1.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -43,6 +44,8 @@
         </ul>
       </nav>
       <div class="nav__actions">
+        <button type="button" class="nav__search" id="navSearch" aria-haspopup="dialog" data-search
+          data-module="/assets/palette.js?v=c7c1bf883b" data-list="/assets/search-ar.json?v=5d71f41091"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg><span class="sr-only">البحث في الموقع</span><kbd dir="ltr">Ctrl K</kbd></button>
         <a href="/cv" class="nav__cv" hreflang="en">CV</a>
         <a href="/projects/graduation-network" class="nav__lang-btn" lang="en" hreflang="en" aria-label="EN, English"><span class="nav__lang-full">English</span><span class="nav__lang-short" aria-hidden="true">EN</span></a>
         <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="تبديل الوضع الفاتح والداكن">
@@ -73,14 +76,14 @@
       </div>
       <figcaption>مخطط الشبكة (Topology)، مُعاد رسمه من الفصل الأول في كتاب المشروع.</figcaption>
     </figure>
-    <section class="part">
-      <h2>المشكلة</h2>
+    <section class="part" id="problem">
+      <h2><a href="#problem">المشكلة</a></h2>
       <div>
         <p>تحتاج الشركة الجديدة إلى شبكة يعتمد عليها موظفوها، وهي هدف للمهاجمين منذ يومها الأول. كانت المهمة تصميم شبكة تفصل بين الأقسام، وتتيح الخوادم العامة بأمان، ويمكن مراقبتها، وكل ذلك بميزانية صغيرة.</p>
       </div>
     </section>
-    <section class="part">
-      <h2>التصميم</h2>
+    <section class="part" id="design">
+      <h2><a href="#design">التصميم</a></h2>
       <div>
         <ul>
           <li><strong>طبقة Core:</strong> جدار Palo Alto الناري. تلتقي عنده كل المناطق (Zones)، فلا تنتقل البيانات بينها إلا وفق قاعدة تسمح بذلك.</li>
@@ -91,15 +94,15 @@
         </ul>
       </div>
     </section>
-    <section class="part">
-      <h2>دوري</h2>
+    <section class="part" id="my-part">
+      <h2><a href="#my-part">دوري</a></h2>
       <div>
         <p>توليت الجدار الناري: إعداد Security Zones وVirtual Routers، وسياسات NAT، والقواعد المبنية على التطبيقات، وQoS، والحماية من هجمات DoS.</p>
         <p><a href="/ar#firewallDemo">جرّب محاكاة الجدار الناري</a> لترى كيف تعمل قواعد مثل هذه.</p>
       </div>
     </section>
-    <section class="part">
-      <h2>الاختبار</h2>
+    <section class="part" id="testing">
+      <h2><a href="#testing">الاختبار</a></h2>
       <div>
         <p>هاجمنا الشبكة بأجهزة Kali Linux من الخارج ومن الداخل. وكان هدف التصميم إيقاف هذه الهجمات:</p>
         <ul>
@@ -110,8 +113,8 @@
         </ul>
       </div>
     </section>
-    <section class="part">
-      <h2>حدود المشروع</h2>
+    <section class="part" id="limits">
+      <h2><a href="#limits">حدود المشروع</a></h2>
       <div>
         <p>عمل المشروع بالكامل على أجهزة الكمبيوتر المحمولة الخاصة بالفريق، فهو يوضّح التصميم والسياسات، لا سرعة الأجهزة الحقيقية. وبلغت تكلفة الخدمات السحابية نحو ١٠٠ دولار أمريكي.</p>
       </div>
@@ -128,6 +131,7 @@
           <li><a href="/ar/notes">ملاحظات تقنية</a></li>
           <li><a href="/cv" hreflang="en">السيرة الذاتية (بالإنجليزية)</a></li>
           <li><a href="/ar#contact">تواصل معي</a></li>
+          <li><a href="https://github.com/Mohamed-Qurtam/My_Portfolio" target="_blank" rel="noopener noreferrer">الكود المصدري</a></li>
         </ul>
         <p class="footer__copy">&copy; ٢٠٢٦ محمد قرطام · مهندس شبكات وأمن سيبراني</p>
       </div>

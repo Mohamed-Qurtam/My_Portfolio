@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script src="/assets/theme.js?v=6501b33c54"></script>
   <link rel="preload" href="/fonts/qurtam-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=1693ca3756">
-  <script src="/assets/site.js?v=cd4b0a0043" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=325c005df1">
+  <script src="/assets/site.js?v=8c1b5870d6" defer></script>
   <title>FortiGate policy audit tool — Mohamed Qurtam</title>
   <meta name="description" content="A Python tool that reads a FortiGate configuration backup and reports 12 common firewall policy mistakes, including rules that can never match.">
   <meta name="author" content="Mohamed Ahmed Qurtam">
@@ -21,7 +21,7 @@
   <meta property="og:url" content="https://qurtamportfolio.vercel.app/projects/firewall-policy-audit">
   <meta property="og:site_name" content="Mohamed Qurtam — Portfolio">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-card-v8.jpg">
+  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-audit-v1.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -43,6 +43,8 @@
         </ul>
       </nav>
       <div class="nav__actions">
+        <button type="button" class="nav__search" id="navSearch" aria-haspopup="dialog" data-search
+          data-module="/assets/palette.js?v=c7c1bf883b" data-list="/assets/search.json?v=e23c3d0211"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg><span class="sr-only">Search this site</span><kbd>Ctrl K</kbd></button>
         <a href="/cv" class="nav__cv">CV</a>
         <a href="/ar/projects/firewall-policy-audit" class="nav__lang-btn" lang="ar" hreflang="ar" aria-label="العربية"><span class="nav__lang-full">العربية</span><span class="nav__lang-short" aria-hidden="true">ع</span></a>
         <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="Toggle light and dark theme">
@@ -57,13 +59,166 @@
   <main id="main" class="page page--firewall-policy-audit container">
     <p class="page__back"><a href="/#projects"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>All projects</a></p>
     <h1 class="page__title">FortiGate policy audit tool</h1>
-    <p class="page__lead">A Python tool that reads a FortiGate configuration backup and lists the policies that are too open, not logged or never used. It works on the file only and never connects to a firewall.</p>
+    <p class="page__lead">A Python tool that reads a FortiGate configuration backup and lists the policies that are too open, not logged or never used. It works on the file only and never connects to a firewall.<span class="with-js"> You can also use it on this page.</span></p>
     <dl class="facts">
-      <div><dt>What</dt><dd>Command-line tool</dd></div>
+      <div><dt>What</dt><dd>Command-line tool<span class="with-js">, and this page</span></dd></div>
       <div><dt>When</dt><dd>December 2026</dd></div>
-      <div><dt>Built with</dt><dd>Python, no packages to install</dd></div>
+      <div><dt>Built with</dt><dd>Python and JavaScript, no packages to install</dd></div>
       <div><dt>Licence</dt><dd>MIT, open source</dd></div>
     </dl>
+    <div id="bench" data-module="/assets/audit.js?v=405e46e2c2">
+    <section class="bench" aria-labelledby="benchTitle">
+      <div class="bench__head">
+        <h2 id="benchTitle">Try it here</h2>
+        <p>The same 12 checks run in this page. Change the sample, paste a backup or open one. The text stays on your device: it is never uploaded.</p>
+      </div>
+      <div class="bench__config">
+        <div class="bench__bar">
+          <label for="benchText">FortiGate configuration</label>
+          <button type="button" class="btn btn--ghost bench__reset" hidden>Back to the sample</button>
+          <label class="btn btn--ghost bench__file"><input type="file" class="sr-only" accept=".conf,.cfg,.txt,text/plain">Open a file</label>
+        </div>
+        <textarea class="bench__text" id="benchText" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off">#config-version=FGVM64-7.4.4-FW-build2662-240514:opmode=0:vdom=0:user=admin
+# Invented for this lab. Addresses are from the private and documentation ranges.
+config system global
+    set hostname "branch-fw"
+end
+config system interface
+    edit "port1"
+        set ip 203.0.113.2 255.255.255.248
+        set allowaccess ping https ssh
+        set role wan
+    next
+    edit "port2"
+        set ip 10.0.10.1 255.255.255.0
+        set allowaccess ping https ssh
+        set role lan
+    next
+    edit "port3"
+        set ip 10.0.20.1 255.255.255.0
+        set allowaccess ping
+        set role dmz
+    next
+end
+config firewall address
+    edit "office-lan"
+        set subnet 10.0.10.0 255.255.255.0
+    next
+    edit "finance-pcs"
+        set subnet 10.0.10.64 255.255.255.224
+    next
+    edit "file-server"
+        set subnet 10.0.10.25 255.255.255.255
+    next
+    edit "web-server"
+        set subnet 10.0.20.10 255.255.255.255
+    next
+end
+config firewall service custom
+    edit "backup-agent"
+        set tcp-portrange 9443
+    next
+end
+config firewall vip
+    edit "vip-web"
+        set extip 203.0.113.3
+        set mappedip "10.0.20.10"
+        set extintf "port1"
+    next
+end
+config log setting
+    set fwpolicy-implicit-log disable
+end
+config firewall policy
+    edit 1
+        set name "public-website"
+        set srcintf "port1"
+        set dstintf "port3"
+        set action accept
+        set srcaddr "all"
+        set dstaddr "vip-web"
+        set schedule "always"
+        set service "HTTPS" "HTTP"
+        set utm-status enable
+        set ssl-ssh-profile "certificate-inspection"
+        set ips-sensor "default"
+        set logtraffic all
+    next
+    edit 2
+        set name "vendor-support"
+        set srcintf "port1"
+        set dstintf "port3"
+        set action accept
+        set srcaddr "all"
+        set dstaddr "vip-web"
+        set schedule "always"
+        set service "RDP"
+        set logtraffic all
+    next
+    edit 3
+        set name "web-to-files"
+        set srcintf "port3"
+        set dstintf "port2"
+        set action accept
+        set srcaddr "web-server"
+        set dstaddr "file-server"
+        set schedule "always"
+        set service "SMB"
+        set logtraffic all
+    next
+    edit 4
+        set name "office-internet"
+        set srcintf "port2"
+        set dstintf "port1"
+        set action accept
+        set srcaddr "office-lan"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+        set utm-status enable
+        set ssl-ssh-profile "certificate-inspection"
+        set av-profile "default"
+        set application-list "default"
+        set logtraffic all
+        set nat enable
+    next
+    edit 5
+        set name "finance-bank-portal"
+        set srcintf "port2"
+        set dstintf "port1"
+        set action accept
+        set srcaddr "finance-pcs"
+        set dstaddr "all"
+        set schedule "always"
+        set service "HTTPS"
+        set logtraffic all
+        set nat enable
+    next
+    edit 6
+        set srcintf "port2"
+        set dstintf "port3"
+        set action accept
+        set srcaddr "office-lan"
+        set dstaddr "web-server"
+        set schedule "always"
+        set service "FTP" "backup-agent"
+    next
+    edit 7
+        set name "old-migration"
+        set status disable
+        set srcintf "any"
+        set dstintf "any"
+        set action accept
+        set srcaddr "all"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+        set logtraffic disable
+    next
+end</textarea>
+      </div>
+      <div class="bench__result"></div>
+    </section>
     <figure class="figure">
       <pre class="code" dir="ltr" tabindex="0"><code>$ python3 fgt_audit.py samples/branch-fw.conf
 12 findings (1 critical, 3 high, 6 medium, 2 low)
@@ -79,14 +234,15 @@ MEDIUM   FGT08  Policy can never match, an earlier one covers it
                 already matches all of this traffic</code></pre>
       <figcaption>Part of the result for the invented sample configuration.</figcaption>
     </figure>
-    <section class="part">
-      <h2>Problem</h2>
+    </div>
+    <section class="part" id="problem">
+      <h2><a href="#problem">Problem</a></h2>
       <div>
         <p>Rule bases grow. A vendor needs access for a week, a migration needs a wide rule for a night, and nobody removes them. Reading hundreds of policies by hand is slow, and the dangerous ones look like all the others.</p>
       </div>
     </section>
-    <section class="part">
-      <h2>The 12 checks</h2>
+    <section class="part" id="checks">
+      <h2><a href="#checks">The 12 checks</a></h2>
       <div>
         <ul>
           <li><strong>Critical:</strong> any source to any destination on any service; RDP, SSH, SMB or a database open to the whole internet.</li>
@@ -96,21 +252,22 @@ MEDIUM   FGT08  Policy can never match, an earlier one covers it
         </ul>
       </div>
     </section>
-    <section class="part">
-      <h2>The hard part</h2>
+    <section class="part" id="hard-part">
+      <h2><a href="#hard-part">The hard part</a></h2>
       <div>
         <p>A policy never matches when one above it already covers its interfaces, addresses and services. Names are not enough to see that. The tool expands address and service groups and compares the ranges, so it knows that the finance PCs in <code dir="ltr">10.0.10.64/27</code> on HTTPS are already inside the office network <code dir="ltr">10.0.10.0/24</code> on every service.</p>
         <p>In the sample, that hides a real problem: the stricter finance policy looks active, but its traffic always follows the wide one above it.</p>
       </div>
     </section>
-    <section class="part">
-      <h2>Testing</h2>
+    <section class="part" id="testing">
+      <h2><a href="#testing">Testing</a></h2>
       <div>
-        <p>25 automated tests cover each check on its own, the cases that must stay quiet, firewalls with several VDOMs, and damaged files. They run on every change.</p>
+        <p>29 automated tests cover each check on its own, the cases that must stay quiet, firewalls with several VDOMs, and damaged files. They run on every change.</p>
+        <p>The version on this page is the same tool written again in JavaScript. On 400 generated configurations, both give the same findings word for word.</p>
       </div>
     </section>
-    <section class="part">
-      <h2>Limits</h2>
+    <section class="part" id="limits">
+      <h2><a href="#limits">Limits</a></h2>
       <div>
         <ul>
           <li>It reads IPv4 policies. NAT, IPv6 and the content of security profiles are not checked.</li>
@@ -131,6 +288,7 @@ MEDIUM   FGT08  Policy can never match, an earlier one covers it
           <li><a href="/notes">Notes</a></li>
           <li><a href="/cv">CV</a></li>
           <li><a href="/#contact">Get in touch</a></li>
+          <li><a href="https://github.com/Mohamed-Qurtam/My_Portfolio" target="_blank" rel="noopener noreferrer">Source code</a></li>
         </ul>
         <p class="footer__copy">&copy; 2026 Mohamed Qurtam · Network &amp; Security Engineer</p>
       </div>

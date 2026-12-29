@@ -6,8 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script src="/assets/theme.js?v=6501b33c54"></script>
   <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site-ar.css?v=a277d86848">
-  <script src="/assets/site.js?v=cd4b0a0043" defer></script>
+  <link rel="preload" href="/fonts/qurtam-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site-ar.css?v=57aeadb18d">
+  <script src="/assets/site.js?v=8c1b5870d6" defer></script>
   <title>ملاحظات تقنية — محمد قرطام</title>
   <meta name="description" content="أربع ملاحظات قصيرة في أمن الشبكات: ترتيب قواعد DMZ، وApp-ID، وكشف Port Scan في سجلات FortiGate، ومراجعة قواعد الجدار الناري.">
   <meta name="author" content="Mohamed Ahmed Qurtam">
@@ -15,13 +16,14 @@
   <link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/notes">
   <link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/notes">
   <link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/notes">
+  <link rel="alternate" type="application/rss+xml" title="ملاحظات تقنية — محمد قرطام" href="/ar/feed.xml">
   <meta property="og:title" content="ملاحظات تقنية">
   <meta property="og:description" content="أربع ملاحظات قصيرة في أمن الشبكات: ترتيب قواعد DMZ، وApp-ID، وكشف Port Scan في سجلات FortiGate، ومراجعة قواعد الجدار الناري.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://qurtamportfolio.vercel.app/ar/notes">
   <meta property="og:site_name" content="محمد قرطام — Portfolio">
   <meta property="og:locale" content="ar_EG">
-  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-card-ar-v7.jpg">
+  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-notes-ar-v1.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -43,6 +45,8 @@
         </ul>
       </nav>
       <div class="nav__actions">
+        <button type="button" class="nav__search" id="navSearch" aria-haspopup="dialog" data-search
+          data-module="/assets/palette.js?v=c7c1bf883b" data-list="/assets/search-ar.json?v=5d71f41091"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg><span class="sr-only">البحث في الموقع</span><kbd dir="ltr">Ctrl K</kbd></button>
         <a href="/cv" class="nav__cv" hreflang="en">CV</a>
         <a href="/notes" class="nav__lang-btn" lang="en" hreflang="en" aria-label="EN, English"><span class="nav__lang-full">English</span><span class="nav__lang-short" aria-hidden="true">EN</span></a>
         <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="تبديل الوضع الفاتح والداكن">
@@ -58,8 +62,9 @@
     <p class="page__back"><a href="/ar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>الرئيسية</a></p>
     <h1 class="page__title">ملاحظات تقنية</h1>
     <p class="page__lead">أربع ملاحظات قصيرة عن الجدران النارية والسجلات. العناوين المذكورة مجرد أمثلة.</p>
-    <section class="part" id="dmz">
-      <h2>عزل منطقة DMZ: ترتيب القواعد الخمس</h2>
+    <p class="page__meta"><time datetime="2026-12-28">٢٨ ديسمبر ٢٠٢٦</time><a href="/ar/feed.xml">خلاصة RSS</a></p>
+    <section class="part" id="dmz" data-date="2026-12-28">
+      <h2><a href="#dmz">عزل منطقة DMZ: ترتيب القواعد الخمس</a></h2>
       <div>
         <p>تضم منطقة DMZ الخوادم التي يمكن لأي شخص على الإنترنت الوصول إليها. افترض أن أحدها سيُخترق يومًا ما، واكتب القواعد بحيث يبقى الضرر محصورًا داخلها. يقرأ الجدار الناري القواعد من الأعلى ويتوقف عند أول قاعدة مطابقة، لذلك لا يقل ترتيب القواعد أهمية عن القواعد نفسها.</p>
         <ol>
@@ -72,28 +77,31 @@
         <p>إذا احتاج الموقع إلى قاعدة بيانات، فضعها في منطقة خاصة بها، واسمح بالمنفذ الذي تستخدمه وحده. أما فتح شبكة المكتب أمام DMZ «من أجل SQL فقط» فيهدم التصميم كله.</p>
       </div>
     </section>
-    <section class="part" id="app-id">
-      <h2>المنفذ ٤٤٣ ليس تطبيقًا</h2>
+    <section class="part" id="app-id" data-date="2026-12-28">
+      <h2><a href="#app-id">المنفذ ٤٤٣ ليس تطبيقًا</a></h2>
       <div>
         <p>تقول القاعدة التقليدية: «اسمح بـ TCP 443». والمقصود HTTPS، لكنها تسمح بأي شيء يستخدم هذا المنفذ: برنامج Torrent، أو Tunnel، أو أداة تحكم عن بُعد.</p>
         <p>أما الجدار الناري من الجيل التالي (NGFW) فيفحص الاتصال نفسه. تسمّي Palo Alto هذه الميزة App-ID، وتسمّيها FortiGate باسم Application Control. فتصبح القاعدة: «اسمح بتصفّح الويب»، ولا ينطبق ذلك على برنامج Torrent يستخدم المنفذ ٤٤٣.</p>
         <p>انتبه إلى أمرين. الأول أن الجدار الناري يحتاج إلى رؤية بضع حزم (Packets) قبل أن يعرف التطبيق، لذلك تمر الحزم الأولى من كل جلسة. والثاني أن الاتصالات المشفّرة تكشف معلومات أقل: فدون فك التشفير، يعتمد الجدار الناري على الشهادة الرقمية واسم الخادم وسلوك الاتصال.</p>
       </div>
     </section>
-    <section class="part" id="port-scan">
-      <h2>كيف تكشف Port Scan في سجلات FortiGate</h2>
+    <section class="part" id="port-scan" data-date="2026-12-28">
+      <h2><a href="#port-scan">كيف تكشف Port Scan في سجلات FortiGate</a></h2>
       <div>
         <p>في هجوم Port Scan يحاول عنوان واحد الوصول إلى منافذ مغلقة كثيرة في وقت قصير. ولا يكفي عدّ الحزم الممنوعة لكشفه، لأن برنامجًا فيه خلل قد يعيد المحاولة على منفذ واحد طوال اليوم. لذلك عُدّ المنافذ المختلفة بدلًا من عدد المحاولات.</p>
+        <div class="code-box">
+          <div class="code-box__bar"><span>SPL</span><button type="button" class="code__copy">نسخ</button></div>
         <pre class="code" dir="ltr" tabindex="0"><code>type="traffic" srcintfrole="wan" action="deny"
 | bin _time span=5m
 | stats dc(dstport) AS ports, count AS attempts BY _time, srcip
 | where ports &gt;= 15</code></pre>
+        </div>
         <p>يحتاج هذا البحث إلى إعداد واحد أولًا. لا يسجّل FortiGate الاتصالات التي يمنعها Implicit Deny إلا إذا فعّلت ذلك، فدون الأمر <code dir="ltr">set fwpolicy-implicit-log enable</code> لن تجد في السجلات أي أثر للهجوم.</p>
         <p>أما الفحص البطيء، بمعدل منفذ واحد كل ساعة، فيبقى تحت أي حد من هذا النوع. ستجد البحث الكامل وخمس قواعد أخرى في <a href="/ar/projects/fortigate-splunk-detections">معمل كشف الهجمات</a>.</p>
       </div>
     </section>
-    <section class="part" id="rule-base">
-      <h2>ستة فحوص قبل أن تثق بقواعد الجدار الناري</h2>
+    <section class="part" id="rule-base" data-date="2026-12-28">
+      <h2><a href="#rule-base">ستة فحوص قبل أن تثق بقواعد الجدار الناري</a></h2>
       <div>
         <ol>
           <li>ابحث عن كلمة any في المصدر والوجهة والخدمة. كل واحدة منها تحتاج إلى سبب.</li>
@@ -116,6 +124,7 @@
           <li><a href="/ar/notes">ملاحظات تقنية</a></li>
           <li><a href="/cv" hreflang="en">السيرة الذاتية (بالإنجليزية)</a></li>
           <li><a href="/ar#contact">تواصل معي</a></li>
+          <li><a href="https://github.com/Mohamed-Qurtam/My_Portfolio" target="_blank" rel="noopener noreferrer">الكود المصدري</a></li>
         </ul>
         <p class="footer__copy">&copy; ٢٠٢٦ محمد قرطام · مهندس شبكات وأمن سيبراني</p>
       </div>

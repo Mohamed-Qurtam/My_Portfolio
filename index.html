@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script src="/assets/theme.js?v=6501b33c54"></script>
   <link rel="preload" href="fonts/qurtam-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=1693ca3756">
-  <script src="/assets/site.js?v=cd4b0a0043" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=325c005df1">
+  <script src="/assets/site.js?v=8c1b5870d6" defer></script>
   <title>Mohamed Qurtam — Network &amp; Security Engineer</title>
   <meta name="description"
     content="Network and security engineer in Egypt: Palo Alto and FortiGate firewalls, network segmentation and Splunk detections, with the proof linked.">
   <meta name="author" content="Mohamed Ahmed Qurtam">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://qurtamportfolio.vercel.app/">
+  <link rel="alternate" type="application/rss+xml" title="Technical notes by Mohamed Qurtam" href="/feed.xml">
   <meta property="og:title" content="Mohamed Qurtam — Network &amp; Security Engineer">
   <meta property="og:description" content="Firewalls, segmentation and SIEM detections, with a link to the proof behind each claim.">
   <meta property="og:type" content="website">
@@ -222,6 +223,7 @@
     <div class="nav__inner">
       <a href="#top" class="nav__wordmark" aria-label="MQurtam, home"><span>M</span>Qurtam</a>
       <nav class="nav__menu" id="navLinks" aria-label="Main navigation">
+        <button type="button" class="nav__find" data-search><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg>Search this site</button>
         <ul class="nav__links" role="list">
         <li><a href="#about" class="nav__link">About</a></li>
         <li><a href="#experience" class="nav__link">Experience</a></li>
@@ -232,6 +234,8 @@
       </ul>
       </nav>
       <div class="nav__actions">
+        <button type="button" class="nav__search" id="navSearch" aria-haspopup="dialog" data-search
+          data-module="/assets/palette.js?v=c7c1bf883b" data-list="/assets/search.json?v=e23c3d0211"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg><span class="sr-only">Search this site</span><kbd>Ctrl K</kbd></button>
         <a href="/cv" class="nav__cv">CV</a>
         <a href="/ar" class="nav__lang-btn" lang="ar" hreflang="ar" aria-label="العربية"><span class="nav__lang-full">العربية</span><span class="nav__lang-short" aria-hidden="true">ع</span></a>
         <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="Toggle light and dark theme">
@@ -397,7 +401,7 @@
             </ul>
           </div>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" id="job-ema">
           <p class="timeline-item__date">Apr 2025 – Jun 2026</p>
           <div class="timeline-item__content">
             <h3 class="timeline-item__role">IT Specialist</h3>
@@ -546,7 +550,7 @@
           <div class="lab__text">
             <h4 class="lab__title">Firewall policy audit tool</h4>
             <p class="lab__desc">Reads a FortiGate configuration backup and reports 12 common mistakes, including policies that can never match.</p>
-            <p class="lab__links"><a href="/projects/firewall-policy-audit" aria-label="See the checks: Firewall policy audit tool">See the checks</a><a href="https://github.com/Mohamed-Qurtam/My_Portfolio/tree/main/labs/fortigate-policy-audit" target="_blank" rel="noopener noreferrer" aria-label="Code on GitHub: Firewall policy audit tool">Code on GitHub<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
+            <p class="lab__links"><a href="/projects/firewall-policy-audit#bench" aria-label="Try it in your browser: Firewall policy audit tool">Try it in your browser</a><a href="https://github.com/Mohamed-Qurtam/My_Portfolio/tree/main/labs/fortigate-policy-audit" target="_blank" rel="noopener noreferrer" aria-label="Code on GitHub: Firewall policy audit tool">Code on GitHub<svg class="ext" width="16" height="16" aria-hidden="true"><use href="#i-ext" /></svg></a></p>
           </div>
         </article>
       </div>
@@ -711,202 +715,202 @@
         <button type="button" class="filters__btn" data-filter="fasttrack" aria-pressed="false">Fast track <span>1</span></button>
       </div>
       <ul class="certs" id="certsList" role="list">
-        <li class="cert" data-category="certs" data-featured>
+        <li class="cert" id="cert-nse-4" data-category="certs" data-featured>
           <p class="cert__type">Certified</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1EVPT_vLqbjV3Nx4u_JmcIQiecmXrWNZv/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate on Drive","url":"https://drive.google.com/file/d/1EVPT_vLqbjV3Nx4u_JmcIQiecmXrWNZv/view?usp=drive_link"},{"label":"Check at Fortinet","url":"https://training.fortinet.com/admin/tool/certificate/index.php","note":"number"}]'>Fortinet NSE 4</a></h3>
           <p class="cert__by">Fortinet · valid to Dec 2028</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs" data-featured>
+        <li class="cert" id="cert-black-belt-asa-stage-3" data-category="certs" data-featured>
           <p class="cert__type">Badge</p>
           <h3 class="cert__title"><a href="https://verification.mindtickle.com/01-D0ZgE6ukSRSWR4OYTNlUZg" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Black Belt ASA and Firewall Support Stage 3 (Jul 2025)</a></h3>
           <p class="cert__by">Cisco Black Belt Academy</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-ecir-prep" data-category="training">
           <p class="cert__type">Course</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1U3nc-dl__KVdkAw0PaqUIPF5vKrxSHwd/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">eCIR Prep course (52 hours)</a></h3>
           <p class="cert__by">Netriders Academy</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-cisco-summer-training" data-category="training">
           <p class="cert__type">Training</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/16mzr0Lk03SLLSQ0HiTNbxEDPSj6NuuA4/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Cisco Cybersecurity summer training (120 hours)</a></h3>
           <p class="cert__by">NTI and ITIDA</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs">
+        <li class="cert" id="cert-black-belt-firewall-stage-2" data-category="certs">
           <p class="cert__type">Badge</p>
           <h3 class="cert__title"><a href="https://verification.mindtickle.com/01-bhe9EWWyTPCdkHAv1QysoQ" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Black Belt Firewall Support Stage 2 (Jan 2026)</a></h3>
           <p class="cert__by">Cisco Black Belt Academy</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs">
+        <li class="cert" id="cert-nse-3" data-category="certs">
           <p class="cert__type">Certified</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1DiLk07fHYl5PI_iGY6O1MElSpWVvdUg-/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate on Drive","url":"https://drive.google.com/file/d/1DiLk07fHYl5PI_iGY6O1MElSpWVvdUg-/view?usp=drive_link"},{"label":"Check at Fortinet","url":"https://training.fortinet.com/admin/tool/certificate/index.php","note":"number"}]'>Fortinet NSE 3</a></h3>
           <p class="cert__by">Fortinet · valid to Nov 2028</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs">
+        <li class="cert" id="cert-nse-2" data-category="certs">
           <p class="cert__type">Certified</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1Ui8skz5i6TUpEWZVqttZzLvNLgC4G55t/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate on Drive","url":"https://drive.google.com/file/d/1Ui8skz5i6TUpEWZVqttZzLvNLgC4G55t/view?usp=drive_link"},{"label":"Check at Fortinet","url":"https://training.fortinet.com/admin/tool/certificate/index.php","note":"number"}]'>Fortinet NSE 2</a></h3>
           <p class="cert__by">Fortinet · valid to Nov 2028</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs">
+        <li class="cert" id="cert-nse-1" data-category="certs">
           <p class="cert__type">Certified</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1yKGISHdaqezAW8PbhkDEHyNET48Z5kYr/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate on Drive","url":"https://drive.google.com/file/d/1yKGISHdaqezAW8PbhkDEHyNET48Z5kYr/view?usp=drive_link"},{"label":"Check at Fortinet","url":"https://training.fortinet.com/admin/tool/certificate/index.php","note":"number"}]'>Fortinet NSE 1</a></h3>
           <p class="cert__by">Fortinet · valid to Nov 2028</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-ccnp-security-core" data-category="training">
           <p class="cert__type">Training</p>
           <h3 class="cert__title">CCNP Security Core course</h3>
           <p class="cert__by">Netriders Academy</p>
         </li>
-        <li class="cert" data-category="certs">
+        <li class="cert" id="cert-black-belt-nexus-stage-2" data-category="certs">
           <p class="cert__type">Badge</p>
           <h3 class="cert__title"><a href="https://verification.mindtickle.com/01-wLphz8Q-Q3CEC7_ZBRxJ3Q" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Verify Credential","url":"https://verification.mindtickle.com/01-wLphz8Q-Q3CEC7_ZBRxJ3Q"},{"label":"Certificate on Drive","url":"https://drive.google.com/file/d/12MUzHI3rhIbpCTJY-ODlew6hSAOvgiwn/view?usp=drive_link"}]'>Black Belt Nexus Support Stage 2 (Oct 2025)</a></h3>
           <p class="cert__by">Cisco Black Belt Academy</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs">
+        <li class="cert" id="cert-black-belt-nutanix-stage-2" data-category="certs">
           <p class="cert__type">Badge</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1TRm7XtIFRHn_vuidYIK__ZX9hvOuUUxI/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Black Belt Nutanix Support Stage 2 (Apr 2025)</a></h3>
           <p class="cert__by">Cisco Black Belt Academy</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs" data-featured>
+        <li class="cert" id="cert-rcna" data-category="certs" data-featured>
           <p class="cert__type">Certified</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/13qUudB4qcc1zqsOi3IRdZwo8PpN-u5eK/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">RCNA Routing &amp; Switching</a></h3>
           <p class="cert__by">Ruijie · valid to Sep 2028</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-ccna" data-category="training">
           <p class="cert__type">Training</p>
           <h3 class="cert__title">CCNA Routing &amp; Switching course</h3>
           <p class="cert__by">National Telecommunication Institute (NTI)</p>
         </li>
-        <li class="cert" data-category="certs">
+        <li class="cert" id="cert-black-belt-stage-1" data-category="certs">
           <p class="cert__type">Badge</p>
           <h3 class="cert__title"><a href="https://verification.mindtickle.com/01-S0EJ8dDXTLOg6QEJ3wGMDg" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Black Belt Support Stage 1 (Jun 2026)</a></h3>
           <p class="cert__by">Cisco Black Belt Academy</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs" data-featured>
+        <li class="cert" id="cert-kaspersky-endpoint-security-cloud" data-category="certs" data-featured>
           <p class="cert__type">Certified</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1Yc8eNZ4aZCBd61iHwf8hDb4DKBzqa-AY/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Certified Professional: Kaspersky Endpoint Security Cloud (040.16)</a></h3>
           <p class="cert__by">Kaspersky</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs">
+        <li class="cert" id="cert-kaspersky-next-optimum" data-category="certs">
           <p class="cert__type">Specialist</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1bYXSNl-WsSbDgFxuu3br72vQgtfU0uyh/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Sales Specialist: Kaspersky Next Optimum (S47.2)</a></h3>
           <p class="cert__by">Kaspersky</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs" data-featured>
+        <li class="cert" id="cert-black-belt-splunk-101" data-category="certs" data-featured>
           <p class="cert__type">Badge</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1g1K024Zq8ogsVw3EWJQ9XLH7pDshnxkX/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Black Belt Splunk 101 (Sep 2026)</a></h3>
           <p class="cert__by">Cisco Black Belt Academy</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-soc-analyst-foundation" data-category="training">
           <p class="cert__type">Course</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1q3H_YCJveJDsXrD3EGm3w5sclJfrkxZN/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">SOC Analyst Foundation</a></h3>
           <p class="cert__by">SIEM XPERT</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-blue-team-scholarship" data-category="training">
           <p class="cert__type">Course</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1XDtfgNCP-kV3xGv7v02Rk-qcBfgqLhKE/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Blue Team Scholarship</a></h3>
           <p class="cert__by">CyberTalents</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs" data-featured>
+        <li class="cert" id="cert-veeam-cybersecurity-dr" data-category="certs" data-featured>
           <p class="cert__type">Specialist</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1OAZGGe-uJesL7Z3RYi7WC4JeylzZLdAX/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Veeam Technical Specialist: Cybersecurity &amp; DR 2026</a></h3>
           <p class="cert__by">Veeam</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs">
+        <li class="cert" id="cert-veeam-public-cloud" data-category="certs">
           <p class="cert__type">Specialist</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1srajW_L45EJjD8sZ_VobSauNIyC--gKJ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Veeam Technical Specialist: Public Cloud 2026</a></h3>
           <p class="cert__by">Veeam</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs">
+        <li class="cert" id="cert-veeam-kubernetes" data-category="certs">
           <p class="cert__type">Specialist</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1ypiElK6-5Fkj4ZtmusBWqj3XXj4JQ_QH/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Veeam Technical Specialist: Kubernetes Data Protection 2026</a></h3>
           <p class="cert__by">Veeam</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="certs">
+        <li class="cert" id="cert-veeam-saas" data-category="certs">
           <p class="cert__type">Specialist</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1PSoYScC-jxMj7t3yfQy7BXFjGBh-sRq7/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Veeam Technical Specialist: SaaS Protection 2026</a></h3>
           <p class="cert__by">Veeam</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="fasttrack">
+        <li class="cert" id="cert-fortinet-modern-network" data-category="fasttrack">
           <p class="cert__type">Fast track</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1iEaCKJsy4R6mz3QLsaHioKnacQlvwk2d/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Deploying Security Strategies for the Modern Network</a></h3>
           <p class="cert__by">Fortinet</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-aws-cloud-foundations" data-category="training">
           <p class="cert__type">Training</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1L5qaQ-5jqh2WHwfdx1BRQFdgTmUx0pyt/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" data-links='[{"label":"Certificate 1","url":"https://drive.google.com/file/d/1L5qaQ-5jqh2WHwfdx1BRQFdgTmUx0pyt/view?usp=sharing"},{"label":"Certificate 2","url":"https://drive.google.com/file/d/1LFM7bOxht2R-7WVQeOsoydPG5IpV7FSb/view?usp=sharing"},{"label":"Check at Credly","url":"https://www.credly.com/go/jG4aVIqr"}]'>AWS Academy Cloud Foundations</a></h3>
           <p class="cert__by">National Telecommunication Institute (NTI)</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-red-hat-administration" data-category="training">
           <p class="cert__type">Training</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1QVTkQjwiuQtyfk7D3yP2wrJJm5zTYHYG/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Red Hat System Administration I 9.0</a></h3>
           <p class="cert__by">National Telecommunication Institute (NTI)</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-mcsa-core" data-category="training">
           <p class="cert__type">Training</p>
           <h3 class="cert__title">MCSA Core course</h3>
           <p class="cert__by">Netriders Academy</p>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-telecommunications-infrastructure" data-category="training">
           <p class="cert__type">Training</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/11nTpb6ZLxbLoDsn22s7zrZOvjgnRJ_vo/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Telecommunications and Network Infrastructure Training</a></h3>
           <p class="cert__by">Systel Telecom</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-cybersecurity-bootcamp" data-category="training">
           <p class="cert__type">Bootcamp</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1NzhskWHd4Wzg7T-h1Fpe7dPVV4Xbvg_i/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Introduction to Cybersecurity Bootcamp, Cohort 5</a></h3>
           <p class="cert__by">CyberTalents</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-computer-science-course" data-category="training">
           <p class="cert__type">Course</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1TZ4W4_Nx0efofgcNQplQ8invS4AfU8qg/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Computer Science Course (Cyber Security)</a></h3>
           <p class="cert__by">iSchool</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="training">
+        <li class="cert" id="cert-python-django" data-category="training">
           <p class="cert__type">Course</p>
           <h3 class="cert__title"><a href="https://drive.google.com/file/d/1zjSyNqXSZ-0-2d-u2HGU3gzBU_FDR7B3/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Python and Django Learning Guide</a></h3>
           <p class="cert__by">Udemy</p>
           <svg class="ext" width="18" height="18" aria-hidden="true"><use href="#i-ext" /></svg>
         </li>
-        <li class="cert" data-category="self">
+        <li class="cert" id="cert-palo-alto-self-study" data-category="self">
           <p class="cert__type">Self-study</p>
           <h3 class="cert__title">Palo Alto Firewall</h3>
         </li>
-        <li class="cert" data-category="self">
+        <li class="cert" id="cert-security-plus-prep" data-category="self">
           <p class="cert__type">Self-study</p>
           <h3 class="cert__title">CompTIA Security+ (exam prep)</h3>
         </li>
-        <li class="cert" data-category="self">
+        <li class="cert" id="cert-windows-endpoint-investigation" data-category="self">
           <p class="cert__type">Self-study</p>
           <h3 class="cert__title">Windows Endpoint Investigation</h3>
         </li>
-        <li class="cert" data-category="self">
+        <li class="cert" id="cert-sans-sec450" data-category="self">
           <p class="cert__type">Self-study</p>
           <h3 class="cert__title">SANS SEC450: Blue Team Fundamentals (course material)</h3>
         </li>
@@ -1037,6 +1041,7 @@
           <li><a href="/notes">Notes</a></li>
           <li><a href="/cv">CV</a></li>
           <li><a href="https://wa.me/201015220163" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href="https://github.com/Mohamed-Qurtam/My_Portfolio" target="_blank" rel="noopener noreferrer">Source code</a></li>
         </ul>
         <p class="footer__copy">&copy; 2026 Mohamed Qurtam · Network &amp; Security Engineer</p>
       </div>

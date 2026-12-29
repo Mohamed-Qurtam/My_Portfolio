@@ -6,6 +6,7 @@ const root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const isArabic = root.lang === 'ar';
+const home = !!$('#hero');
 root.classList.add('is-live'); // theme.js looks for it when the page has loaded
 const TEXT = isArabic ? {
 toLight: 'التبديل إلى الوضع الفاتح', toDark: 'التبديل إلى الوضع الداكن',
@@ -19,7 +20,8 @@ count: (n, all) => `${number(n)} من ${number(all)}`,
 none: (q) => `لا توجد نتائج مطابقة لعبارة «${q}». `, clear: 'مسح البحث',
 links: { 'Verify Credential': 'التحقق من الشهادة', 'Certificate on Drive': 'الشهادة على Drive', 'Certificate 1': 'الشهادة ١', 'Certificate 2': 'الشهادة ٢', 'Check at Fortinet': 'التحقق على موقع Fortinet', 'Check at Credly': 'التحقق على موقع Credly' },
 number: 'افتح صفحة التحقق على موقع Fortinet، ثم أدخل رقم التحقق المطبوع على الشهادة.',
-from: (name) => `رسالة من ${name}`,
+from: (name) => `رسالة من ${name}`, copiedCode: 'تم النسخ',
+noSearch: 'تعذّر تحميل البحث. تحقّق من الاتصال، ثم حاول مرة أخرى.',
 time: (now) => `، الساعة الآن ${now}`,
 chart: mouse ? 'مرّر المؤشر فوق أي عمود لعرض تفاصيله، أو اختر هجومًا.' : 'المس أي عمود لعرض تفاصيله، أو اختر هجومًا.', attacks: 'الهجمات في السجل',
 noApp: 'إذا لم يُفتح تطبيق البريد، فأرسل رسالتك إلى moqurtam@gmail.com.'
@@ -34,7 +36,8 @@ external: 'This credential is shown on the issuer’s own site. Open it in a new
 count: (n, all) => `${n} of ${all}`, none: (q) => `No credential matches “${q}”. `, clear: 'Clear the search',
 links: {},
 number: 'Open Fortinet’s verification page and enter the validation number printed on the certificate.',
-from: (name) => `Message from ${name}`,
+from: (name) => `Message from ${name}`, copiedCode: 'Copied',
+noSearch: 'The search could not load. Check the connection and try again.',
 time: (now) => `, ${now} right now`,
 chart: mouse ? 'Point at a bar to read it, or pick an attack.' : 'Tap a bar to read it, or pick an attack.', attacks: 'Attacks in the log',
 noApp: 'If your email app did not open, send your message to moqurtam@gmail.com.'
@@ -83,6 +86,16 @@ shape.setAttribute('d', path);
 svg.append(shape);
 return svg;
 }
+function watch(node, act, options) {
+new IntersectionObserver((entries, observer) => act(entries.at(-1), observer), options).observe(node);
+}
+function whenSeen(node, act, options) {
+watch(node, (entry, observer) => {
+if (!entry.isIntersecting) return;
+observer.disconnect();
+act();
+}, options);
+}
 const fold = (text) => text.toLowerCase().normalize('NFKD')
 .replace(/[\u0300-\u036f\u0610-\u061a\u0640\u064b-\u065f\u0670]/g, '')
 .replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -102,11 +115,29 @@ if (started && beside(e)) dialog.close();
 started = false;
 });
 }
+let note = null, noteTimer = 0;
+function say(text) {
+note = note || document.body.appendChild(el('p', { class: 'toast', role: 'status' }));
+clearTimeout(noteTimer);
+setTimeout(() => { note.textContent = text; }, 50); // screen readers only tell a change of what is already there
+noteTimer = setTimeout(() => { note.textContent = ''; }, 6000);
+}
+let spreading = null; // the change of theme that is running
+function setupPresses() {
+let change = null; // what was running when the press began
+document.addEventListener('pointerdown', () => { change = document.activeViewTransition || spreading; }, true);
+document.addEventListener('click', (e) => {
+if (e.target !== root || !change) return;
+e.stopImmediatePropagation(); // a press on the page as a whole also closes the menu (setupMenu)
+change.skipTransition();
+const under = document.elementFromPoint(e.clientX, e.clientY);
+if (under && under !== root) under.dispatchEvent(new MouseEvent('click', e)); // with Ctrl, Shift and the rest as they were
+});
+}
 function setupTheme() {
 const button = $('#navThemeToggle');
 const color = $('meta[name="theme-color"]');
 const scheme = $('meta[name="color-scheme"]');
-let last = null; // the newest change of theme
 function sync() {
 const light = root.dataset.theme === 'light';
 button.title = light ? TEXT.toDark : TEXT.toLight;
@@ -130,8 +161,12 @@ change.ready.then(() => {
 root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
 { duration: 550, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' });
 }, () => {}); // a second quick click skips the first animation, which rejects its promise
-last = change;
-change.finished.finally(() => { if (last === change) root.classList.remove('flips'); });
+spreading = change;
+change.finished.finally(() => {
+if (spreading !== change) return; // a newer one is running
+spreading = null;
+root.classList.remove('flips');
+});
 });
 addEventListener('pageshow', (e) => {
 const saved = store.get('qt-theme');
@@ -142,6 +177,7 @@ if (e.key === 'qt-theme' && e.newValue) { root.dataset.theme = e.newValue === 'l
 });
 sync();
 }
+let closeMenu = () => {}; // for the search, which opens over the menu of phones
 function setupMenu() {
 const toggle = $('#navToggle');
 const menu = $('#navLinks');
@@ -154,14 +190,51 @@ toggle.setAttribute('aria-label', open ? TEXT.closeMenu : TEXT.openMenu);
 $$('main, footer').forEach((node) => { node.inert = open; }); // everything under the menu
 }
 const isOpen = () => menu.classList.contains('is-open');
+closeMenu = () => { if (isOpen()) { setOpen(false); toggle.focus(); } };
 toggle.addEventListener('click', () => setOpen(!isOpen()));
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
 $('.nav__wordmark').addEventListener('click', () => setOpen(false));
 document.addEventListener('keydown', (e) => {
-if (e.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); }
+if (e.key === 'Escape') closeMenu();
 });
 document.addEventListener('click', (e) => { if (isOpen() && !e.target.closest('.nav')) setOpen(false); });
 matchMedia('(min-width: 60.01em)').addEventListener('change', () => setOpen(false));
+}
+function setupSearch() {
+const button = $('#navSearch');
+const { module, list } = button.dataset;
+const mac = /mac|iphone|ipad/i.test(navigator.platform);
+let toggle = null, coming = null, tries = 0, waiting = false;
+if (mac) $('kbd', button).textContent = '⌘ K';
+function load() {
+coming = coming || import(tries++ ? `${module}&again=${tries}` : module) // a browser remembers that an address failed
+.then(({ default: palette }) => palette({ el, icon, fold, finder, number, closeFromBeside, root, list }))
+.then((ready) => {
+toggle = ready;
+if (!home) setupCredentials(); // certificates open from every page now
+});
+coming.catch(() => { coming = null; });
+return coming;
+}
+async function open() {
+closeMenu();
+if (toggle) { toggle(); return; } // at once: a phone shows its keyboard only within the tap
+if (waiting) return;
+waiting = true;
+try { await load(); toggle(); } catch { say(TEXT.noSearch); } finally { waiting = false; }
+}
+const early = () => { load().catch(() => {}); };
+$$('[data-search]').forEach((node) => {
+node.addEventListener('click', open);
+['pointerenter', 'pointerdown', 'focus'].forEach((type) => node.addEventListener(type, early, { once: true }));
+});
+if (home) $('#navToggle').addEventListener('click', early, { once: true }); // on phones the search stands in the menu
+document.addEventListener('keydown', (e) => {
+const key = /^[a-z]$/i.test(e.key) ? e.key : (e.code || '').slice(-1);
+if (key.toLowerCase() !== 'k' || e.altKey || e.shiftKey || e.repeat || (mac ? !e.metaKey || e.ctrlKey : !e.ctrlKey || e.metaKey)) return;
+e.preventDefault();
+open();
+});
 }
 const looks = [];
 const lookAround = () => looks.map((look) => look()).forEach((change) => { if (change) change(); });
@@ -270,7 +343,7 @@ $$(kind.group).forEach((group) => pour(group, kind));
 });
 }
 function setupFeel() {
-const LEAN = '.btn, .nav__cv, .nav__lang-btn, .nav__theme-btn, .nav__toggle, .to-top, .dlg__close';
+const LEAN = '.btn, .nav__search, .nav__cv, .nav__lang-btn, .nav__theme-btn, .nav__toggle, .to-top, .dlg__close';
 const LIT = `${LEAN}, .filters__btn, .sim__case, .chart__pick, .guard__send, .glance__list div, .vendor, .lab, .next a`;
 let node = null, box = null, leans = false, x = 0, y = 0, queued = false;
 function leave() {
@@ -470,7 +543,7 @@ turn = requestAnimationFrame(step);
 document.fonts.load("600 12px 'Martian Mono'").then(() => { letter(); draw(); }, () => {});
 const sizes = new ResizeObserver(measure);
 [canvas, guard].forEach((node) => sizes.observe(node));
-new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(canvas);
+watch(canvas, (entry) => { visible = entry.isIntersecting; refresh(); });
 new MutationObserver(draw).observe(root, { attributeFilter: ['data-theme'] });
 document.addEventListener('visibilitychange', refresh);
 $('#guardSend').addEventListener('click', () => ask());
@@ -566,7 +639,7 @@ layout();
 calm.addEventListener('change', layout);
 const sizes = new ResizeObserver(layout);
 [strip, ...items].forEach((node) => sizes.observe(node));
-new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }, { rootMargin: '100px' }).observe(strip);
+watch(strip, (entry) => { visible = entry.isIntersecting; update(); }, { rootMargin: '100px' });
 strip.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovered = true; update(); } });
 strip.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovered = false; update(); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Tab') pressed = false; });
@@ -649,7 +722,7 @@ function setupCounters() {
 if (still) return;
 const list = $('.glance__list');
 let early = true;
-new IntersectionObserver(([entry], observer) => {
+watch(list, (entry, observer) => {
 const there = early && entry.boundingClientRect.top < entry.rootBounds.bottom; // on the first screen the numbers stand still
 early = false;
 if (!there && !entry.isIntersecting) return;
@@ -667,7 +740,7 @@ node.data = t < 1 ? final.replace(/[\d٠-٩]+/, number(Math.round(target * (1 - 
 if (t < 1) requestAnimationFrame(step);
 })(start);
 });
-}, { threshold: 0.4 }).observe(list);
+}, { threshold: 0.4 });
 }
 function setupFirewall() {
 const sim = $('#firewallDemo');
@@ -774,11 +847,7 @@ play(b.dataset.case);
 $('.sim__stage', sim).scrollIntoView({ block: 'nearest' }); // on a phone the network is below the buttons
 }));
 if (still) { play('web'); return; }
-new IntersectionObserver(([entry], observer) => {
-if (!entry.isIntersecting) return;
-observer.disconnect();
-if (!run) play('web');
-}, { threshold: 0.35 }).observe($('.sim__stage', sim));
+whenSeen($('.sim__stage', sim), () => { if (!run) play('web'); }, { threshold: 0.35 });
 }
 function setupCharts() {
 $$('svg.chart').forEach((chart) => {
@@ -873,7 +942,51 @@ $('#certFinder').scrollIntoView();
 count.focus({ preventScroll: true });
 });
 }));
+addEventListener('hashchange', () => {
+const card = cards.find(({ node }) => `#${node.id}` === location.hash);
+if (!card || !card.node.hidden) return;
+search.value = '';
+filter = 'all';
 render();
+card.node.scrollIntoView();
+});
+render();
+}
+function setupFolds() {
+const visit = () => {
+const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+const fold = target && target.closest('details:not([open])');
+if (!fold) return;
+fold.open = true;
+target.scrollIntoView();
+};
+addEventListener('hashchange', visit);
+visit();
+}
+function setupCopies() {
+$$('.code__copy').forEach((button) => {
+const code = $('pre', button.closest('.code-box'));
+const usual = button.textContent;
+const spoken = el('span', { class: 'sr-only', role: 'status' });
+let timer = 0;
+button.after(spoken);
+button.addEventListener('click', async () => {
+clearTimeout(timer);
+try {
+await navigator.clipboard.writeText(code.textContent);
+button.textContent = spoken.textContent = TEXT.copiedCode;
+timer = setTimeout(() => { button.textContent = usual; spoken.textContent = ''; }, 2000);
+} catch { getSelection().selectAllChildren(code); } // not allowed to copy: the text is ready for Ctrl+C
+});
+});
+}
+function setupBench() {
+const place = $('#bench');
+if (!place) return;
+whenSeen(place, () => {
+import(place.dataset.module).then(({ default: bench }) => bench($('.bench', place), { el, number, isArabic, still }))
+.catch((error) => { console.error('[portfolio]', error); $('.bench', place).remove(); });
+}, { rootMargin: '800px' });
 }
 function setupCredentials() {
 const title = el('h2', { class: 'dlg__title', id: 'dlgTitle' });
@@ -925,14 +1038,14 @@ try { await navigator.clipboard.writeText(open.href); status.textContent = TEXT.
 catch { status.textContent = TEXT.copyFailed; }
 });
 document.addEventListener('click', (e) => {
-const a = e.target.closest('a[aria-haspopup="dialog"]');
+const a = e.target.closest('a[aria-haspopup="dialog"], a[data-by]'); // the second kind is a result of the search
 if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 e.preventDefault();
 const card = a.closest('.cert, .edu');
 const image = $('img', a);
 present({
-name: a.textContent.trim(),
-by: card ? $('.cert__by, .edu__uni', card).textContent.trim() : '',
+name: a.dataset.name || a.textContent.trim(),
+by: a.dataset.by || (card ? $('.cert__by, .edu__uni', card).textContent.trim() : ''),
 links: a.dataset.links ? JSON.parse(a.dataset.links) : [{ url: a.href }],
 image: image && image.src.replace(/\.webp$/, '.png')
 });
@@ -1020,21 +1133,31 @@ if (bottom < -200 || top > innerHeight + 200) return null;
 return () => stage.style.setProperty('--turn', `${(top / 9).toFixed(2)}deg`);
 });
 if (!lensed) return;
-new IntersectionObserver(([entry], observer) => {
-if (!entry.isIntersecting) return;
-observer.disconnect();
+whenSeen(stage, () => {
 const scene = el('div', { class: 'ask__scene' }, $('.stage__ring').cloneNode(true));
 sheet.prepend(el('div', { class: 'ask__lens', 'aria-hidden': 'true' }, scene));
 sheet.classList.add('has-lens');
 setupLens('glassLens', sheet, 26, 44, () => { scene.style.filter = 'blur(2.5px) url(#glassLens)'; });
-}, { rootMargin: '1500px' }).observe(stage);
+}, { rootMargin: '1500px' });
 }
 function setupVisitorCounter() {
 document.head.append(el('script', { src: '/_vercel/insights/script.js', defer: '' }));
 }
+function setupArrival() {
+const [visit] = performance.getEntriesByType('navigation');
+const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+if (!goal || !visit || visit.type !== 'navigate') return;
+let place = scrollY;
+const hold = new ResizeObserver(() => { // before the first picture, and whenever the page changes its height
+if (Math.abs(scrollY - place) > 1) { hold.disconnect(); return; } // the browser or the visitor went on
+goal.scrollIntoView({ behavior: 'instant' });
+place = scrollY;
+});
+hold.observe(document.body);
+addEventListener('load', () => setTimeout(() => hold.disconnect(), 1000), { once: true });
+}
 const run = (setup) => { try { setup(); } catch (error) { console.error('[portfolio]', error); } };
-const home = !!$('#hero');
-[setupTheme, ...(home ? [setupMenu, setupScrollSpy, setupPerimeter, setupRole, setupStrips] : []), setupCharts, setupProgress, setupDrops, setupFeel, setupBarGlass].forEach(run);
-[...(home ? [setupCertificates, setupCredentials, setupContactForm, setupGlass, setupFirewall, setupReveal, setupCounters] : []), setupVisitorCounter].forEach((setup) => setTimeout(run, 0, setup));
+[setupPresses, setupArrival, setupTheme, ...(home ? [setupMenu, setupScrollSpy, setupPerimeter, setupRole, setupStrips] : []), setupSearch, setupCharts, setupProgress, setupDrops, setupFeel, setupBarGlass].forEach(run);
+[...(home ? [setupCertificates, setupCredentials, setupFolds, setupContactForm, setupGlass, setupFirewall, setupReveal, setupCounters] : [setupCopies, setupBench]), setupVisitorCounter].forEach((setup) => setTimeout(run, 0, setup));
 if (home) (window.requestIdleCallback || setTimeout)(() => run(setupLocalTime));
 })();

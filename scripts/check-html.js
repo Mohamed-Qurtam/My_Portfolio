@@ -49,13 +49,13 @@ for (const file of files) {
 }
 
 // Local files and in-page anchors must exist, and both languages must stay in step.
-const counts = {};
+const counts = {}, addresses = {};
 for (const file of files) {
   const html = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const problems = ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `duplicate id "${id}"`);
 
-  for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+  for (const [, url] of html.matchAll(/\s(?:href|src|data-module|data-list)="([^"]+)"/g)) {
     if (/^(?:[a-z]+:|\/\/)/i.test(url)) continue;
     if (url.startsWith('#')) {
       if (!ids.includes(url.slice(1))) problems.push(`broken anchor ${url}`);
@@ -69,6 +69,7 @@ for (const file of files) {
   for (const [, set] of html.matchAll(/\ssrcset="([^"]+)"/g)) {
     for (const url of set.split(',').map((part) => part.trim().split(/\s+/)[0])) if (!fs.existsSync(url.replace(/^\//, ''))) problems.push(`missing file ${url}`);
   }
+  for (const [, picture] of html.matchAll(/(?:og|twitter):image" content="https:\/\/[^/]+\/([^"]+)"/g)) if (!fs.existsSync(picture)) problems.push(`missing share picture ${picture}`);
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(json); } catch (error) { problems.push(`invalid JSON-LD: ${error.message}`); }
   }
@@ -83,6 +84,7 @@ for (const file of files) {
   if (unbalanced(html)) problems.push(`tags do not match near ${unbalanced(html)}`);
   problems.forEach((p) => console.error(`Error in ${file}: ${p}`));
   if (problems.length) failed = true;
+  addresses[file] = ids.filter((id) => /^(?:cert|job)-/.test(id)).join(' ');
 
   counts[file] = {
     credentials: (html.match(/<li class="cert"/g) || []).length,
@@ -99,8 +101,28 @@ for (const file of files) {
 }
 for (const file of files.filter((f) => !/^(?:ar[./]|404|cv)/.test(f))) {
   const arabic = file === 'index.html' ? 'ar.html' : `ar/${file}`;
-  if (JSON.stringify(counts[file]) === JSON.stringify(counts[arabic])) continue;
-  console.error(`Error: ${file} and ${arabic} differ:`, counts[file], counts[arabic]);
+  if (JSON.stringify(counts[file]) !== JSON.stringify(counts[arabic])) {
+    console.error(`Error: ${file} and ${arabic} differ:`, counts[file], counts[arabic]);
+    failed = true;
+  }
+  // The language button keeps the address, so a credential or a job has the same one in both.
+  if (addresses[file] !== addresses[arabic]) {
+    console.error(`Error: the credentials or jobs of ${file} and ${arabic} have different ids or another order`);
+    failed = true;
+  }
+}
+// Everything the search can open must exist, and both languages must find the same.
+const found = ['assets/search.json', 'assets/search-ar.json'].map((file) => JSON.parse(fs.readFileSync(file, 'utf8')).entries.map(({ k, u }) => {
+  const [path, id] = u.split('#');
+  const target = path === '/' || (!path && file.endsWith('search.json')) ? 'index.html' : !path ? 'ar.html' : fs.existsSync(`.${path}.html`) ? `.${path}.html` : `.${path}`;
+  if (/^[/#]/.test(u) && (!fs.existsSync(target) || (id && !fs.readFileSync(target, 'utf8').includes(` id="${id}"`)))) {
+    console.error(`Error: ${file} leads to ${u}, which does not exist`);
+    failed = true;
+  }
+  return `${k} ${u.replace(/^\/ar(?=$|[/#])/, '').replace(/^\/(?=#|$)/, '')}`;
+}));
+if (found[0].join() !== found[1].join()) {
+  console.error('Error: the search lists of the two languages differ:', found[0].filter((one) => !found[1].includes(one)), found[1].filter((one) => !found[0].includes(one)));
   failed = true;
 }
 const sitemap = fs.readFileSync('sitemap.xml', 'utf8');

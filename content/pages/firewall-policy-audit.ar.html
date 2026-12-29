@@ -1,14 +1,31 @@
 <!--
 title: أداة تدقيق سياسات FortiGate
 description: أداة Python تقرأ النسخة الاحتياطية لإعدادات FortiGate، وتكشف ١٢ خطأً شائعًا في سياسات الجدار الناري، منها سياسات لا تُطبَّق أبدًا.
+picture: og-audit-ar-v1.jpg
 -->
-    <p class="page__lead">أداة Python تقرأ النسخة الاحتياطية لإعدادات FortiGate، وتعرض السياسات المفتوحة أكثر من اللازم، أو التي لا تُسجَّل في السجلات (Logs)، أو التي لا تُطبَّق أبدًا. تعمل على الملف وحده، ولا تتصل بأي جدار ناري.</p>
+    <p class="page__lead">أداة Python تقرأ النسخة الاحتياطية لإعدادات FortiGate، وتعرض السياسات المفتوحة أكثر من اللازم، أو التي لا تُسجَّل في السجلات (Logs)، أو التي لا تُطبَّق أبدًا. تعمل على الملف وحده، ولا تتصل بأي جدار ناري.<span class="with-js"> ويمكنك استخدامها في هذه الصفحة أيضًا.</span></p>
     <dl class="facts">
-      <div><dt>النوع</dt><dd>أداة سطر أوامر (CLI)</dd></div>
+      <div><dt>النوع</dt><dd>أداة سطر أوامر (CLI)<span class="with-js">، وهذه الصفحة</span></dd></div>
       <div><dt>التاريخ</dt><dd>ديسمبر ٢٠٢٦</dd></div>
-      <div><dt>الأدوات</dt><dd>Python دون مكتبات إضافية</dd></div>
+      <div><dt>الأدوات</dt><dd>Python وJavaScript دون مكتبات إضافية</dd></div>
       <div><dt>الترخيص</dt><dd>MIT، مفتوح المصدر</dd></div>
     </dl>
+    <div id="bench" data-module="/assets/audit.js?v=">
+    <section class="bench" aria-labelledby="benchTitle">
+      <div class="bench__head">
+        <h2 id="benchTitle">جرّبها هنا</h2>
+        <p>تعمل الفحوص الاثنا عشر نفسها داخل هذه الصفحة. عدّل الملف التجريبي، أو ألصق نسخة احتياطية، أو افتح ملفًا. يبقى النص على جهازك ولا يُرفع إلى أي مكان.</p>
+      </div>
+      <div class="bench__config">
+        <div class="bench__bar">
+          <label for="benchText">إعدادات FortiGate</label>
+          <button type="button" class="btn btn--ghost bench__reset" hidden>العودة إلى الملف التجريبي</button>
+          <label class="btn btn--ghost bench__file"><input type="file" class="sr-only" accept=".conf,.cfg,.txt,text/plain">فتح ملف</label>
+        </div>
+        <textarea class="bench__text" id="benchText" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off">{{sample}}</textarea>
+      </div>
+      <div class="bench__result"></div>
+    </section>
     <figure class="figure">
       <pre class="code" dir="ltr" tabindex="0"><code>$ python3 fgt_audit.py samples/branch-fw.conf
 12 findings (1 critical, 3 high, 6 medium, 2 low)
@@ -24,13 +41,14 @@ MEDIUM   FGT08  Policy can never match, an earlier one covers it
                 already matches all of this traffic</code></pre>
       <figcaption>جزء من نتيجة الأداة على ملف إعدادات تجريبي.</figcaption>
     </figure>
-    <section class="part">
+    </div>
+    <section class="part" id="problem">
       <h2>المشكلة</h2>
       <div>
         <p>تتراكم قواعد الجدار الناري مع الوقت: مورّد يحتاج إلى الوصول لمدة أسبوع، ونقل أنظمة يحتاج إلى قاعدة واسعة لليلة واحدة، ثم لا يحذفها أحد. ومراجعة مئات السياسات يدويًا بطيئة، والسياسات الخطيرة تبدو مثل غيرها.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="checks">
       <h2>الفحوص الاثنا عشر</h2>
       <div>
         <ul>
@@ -41,20 +59,21 @@ MEDIUM   FGT08  Policy can never match, an earlier one covers it
         </ul>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="hard-part">
       <h2>الجزء الأصعب</h2>
       <div>
         <p>لا تُطبَّق السياسة أبدًا إذا سبقتها سياسة تغطي كل ما فيها من Interfaces وعناوين وخدمات. والأسماء وحدها لا تكفي لاكتشاف ذلك، لذلك تفكّ الأداة مجموعات العناوين والخدمات وتقارن النطاقات. وهكذا تعرف أن أجهزة قسم المالية في <code dir="ltr">10.0.10.64/27</code> على HTTPS تقع أصلًا داخل شبكة المكتب <code dir="ltr">10.0.10.0/24</code> على كل الخدمات.</p>
         <p>وفي الملف التجريبي يُخفي ذلك مشكلة حقيقية: تبدو سياسة قسم المالية الأكثر تشددًا فعّالة، لكن اتصالات القسم تمر دائمًا عبر السياسة الأوسع التي تسبقها.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="testing">
       <h2>الاختبار</h2>
       <div>
-        <p>تغطي الاختبارات الآلية، وعددها ٢٥، كل فحص على حدة، والحالات السليمة التي يجب ألا تُظهر أي مشكلة، والأجهزة التي تضم أكثر من VDOM، والملفات التالفة. وتُشغَّل مع كل تعديل على الكود.</p>
+        <p>تغطي الاختبارات الآلية، وعددها ٢٩، كل فحص على حدة، والحالات السليمة التي يجب ألا تُظهر أي مشكلة، والأجهزة التي تضم أكثر من VDOM، والملفات التالفة. وتُشغَّل مع كل تعديل على الكود.</p>
+        <p>أما النسخة التي تعمل في هذه الصفحة فهي الأداة نفسها مكتوبة بلغة JavaScript. وعلى ٤٠٠ ملف إعدادات مولَّد آليًا، تعطي النسختان النتائج نفسها حرفيًا.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="limits">
       <h2>حدود الأداة</h2>
       <div>
         <ul>

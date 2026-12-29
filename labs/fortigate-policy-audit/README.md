@@ -2,6 +2,8 @@
 
 Reads a FortiGate configuration backup and lists risky or useless firewall policies. It works on the text file only: it never connects to a firewall and never changes anything.
 
+You can also [try it in your browser](https://qurtamportfolio.vercel.app/projects/firewall-policy-audit#bench). The text you paste there stays on your device.
+
 ```console
 $ python3 fgt_audit.py samples/branch-fw.conf
 samples/branch-fw.conf: 12 findings (1 critical, 3 high, 6 medium, 2 low)
@@ -43,6 +45,17 @@ python3 fgt_audit.py --list-checks
 
 A backup holds password hashes and addresses. Keep real ones out of this repository.
 
+It ends with exit code 2 and one line of text when it cannot read the file: a block that is not closed, or a wrong address, mask or port in a policy that it has to compare with another one.
+
+## Two copies
+
+| File | Used by |
+|---|---|
+| `fgt_audit.py` | The command line. This is the reference. |
+| `fgt_audit.mjs` | The project page. The same checks in the same order, with the lines of each finding. |
+
+A change goes into both. `tests/test_browser_copy.py` runs both on every configuration of the tests and on 400 generated ones, and fails when a finding differs or when only one of them can read a file.
+
 ## Limits
 
 - IPv4 policies only. NAT, IPv6 policies and the content of security profiles are not checked.
@@ -56,4 +69,4 @@ A backup holds password hashes and addresses. Keep real ones out of this reposit
 python3 -m unittest discover -s tests
 ```
 
-25 tests: each check on its own, the cases that must stay quiet, multi-VDOM backups, and damaged files.
+29 tests: each check on its own, the cases that must stay quiet, multi-VDOM backups, damaged files, and the two copies against each other. The last one needs Node.js and is skipped without it.

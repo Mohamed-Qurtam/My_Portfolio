@@ -9,6 +9,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const isArabic = root.lang === 'ar';
+  const home = !!$('#hero');
   root.classList.add('is-live'); // theme.js looks for it when the page has loaded
 
   const TEXT = isArabic ? {
@@ -23,7 +24,8 @@
     none: (q) => `لا توجد نتائج مطابقة لعبارة «${q}». `, clear: 'مسح البحث',
     links: { 'Verify Credential': 'التحقق من الشهادة', 'Certificate on Drive': 'الشهادة على Drive', 'Certificate 1': 'الشهادة ١', 'Certificate 2': 'الشهادة ٢', 'Check at Fortinet': 'التحقق على موقع Fortinet', 'Check at Credly': 'التحقق على موقع Credly' },
     number: 'افتح صفحة التحقق على موقع Fortinet، ثم أدخل رقم التحقق المطبوع على الشهادة.',
-    from: (name) => `رسالة من ${name}`,
+    from: (name) => `رسالة من ${name}`, copiedCode: 'تم النسخ',
+    noSearch: 'تعذّر تحميل البحث. تحقّق من الاتصال، ثم حاول مرة أخرى.',
     time: (now) => `، الساعة الآن ${now}`,
     chart: mouse ? 'مرّر المؤشر فوق أي عمود لعرض تفاصيله، أو اختر هجومًا.' : 'المس أي عمود لعرض تفاصيله، أو اختر هجومًا.', attacks: 'الهجمات في السجل',
     noApp: 'إذا لم يُفتح تطبيق البريد، فأرسل رسالتك إلى moqurtam@gmail.com.'
@@ -38,7 +40,8 @@
     count: (n, all) => `${n} of ${all}`, none: (q) => `No credential matches “${q}”. `, clear: 'Clear the search',
     links: {},
     number: 'Open Fortinet’s verification page and enter the validation number printed on the certificate.',
-    from: (name) => `Message from ${name}`,
+    from: (name) => `Message from ${name}`, copiedCode: 'Copied',
+    noSearch: 'The search could not load. Check the connection and try again.',
     time: (now) => `, ${now} right now`,
     chart: mouse ? 'Point at a bar to read it, or pick an attack.' : 'Tap a bar to read it, or pick an attack.', attacks: 'Attacks in the log',
     noApp: 'If your email app did not open, send your message to moqurtam@gmail.com.'
@@ -96,6 +99,20 @@
     return svg;
   }
 
+  /** Calls `act` when `node` comes into view or leaves it. A busy browser may report two changes at
+      once: only the last one is true now. */
+  function watch(node, act, options) {
+    new IntersectionObserver((entries, observer) => act(entries.at(-1), observer), options).observe(node);
+  }
+  /** Calls `act` once, when `node` comes into view. */
+  function whenSeen(node, act, options) {
+    watch(node, (entry, observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      act();
+    }, options);
+  }
+
   /** Text as people type it: no capitals, no tashkeel, one form for أ إ آ ا, for ة ه and for ى ي,
       and Latin digits. "nse4" and "دوره" find what "NSE 4" and "دورة" say. */
   const fold = (text) => text.toLowerCase().normalize('NFKD')
@@ -122,12 +139,35 @@
     });
   }
 
+  /** A short message at the foot of the screen, also read out. */
+  let note = null, noteTimer = 0;
+  function say(text) {
+    note = note || document.body.appendChild(el('p', { class: 'toast', role: 'status' }));
+    clearTimeout(noteTimer);
+    setTimeout(() => { note.textContent = text; }, 50); // screen readers only tell a change of what is already there
+    noteTimer = setTimeout(() => { note.textContent = ''; }, 6000);
+  }
+
+  /** While a new page comes in, or the other theme spreads, browsers give every press to the page as a
+      whole. Such a press ends the change and is passed on to what stands under it, so none is lost. */
+  let spreading = null; // the change of theme that is running
+  function setupPresses() {
+    let change = null; // what was running when the press began
+    document.addEventListener('pointerdown', () => { change = document.activeViewTransition || spreading; }, true);
+    document.addEventListener('click', (e) => {
+      if (e.target !== root || !change) return;
+      e.stopImmediatePropagation(); // a press on the page as a whole also closes the menu (setupMenu)
+      change.skipTransition();
+      const under = document.elementFromPoint(e.clientX, e.clientY);
+      if (under && under !== root) under.dispatchEvent(new MouseEvent('click', e)); // with Ctrl, Shift and the rest as they were
+    });
+  }
+
   /* ---------- Theme ---------- */
   function setupTheme() {
     const button = $('#navThemeToggle');
     const color = $('meta[name="theme-color"]');
     const scheme = $('meta[name="color-scheme"]');
-    let last = null; // the newest change of theme
 
     function sync() {
       const light = root.dataset.theme === 'light';
@@ -153,8 +193,12 @@
         root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
           { duration: 550, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' });
       }, () => {}); // a second quick click skips the first animation, which rejects its promise
-      last = change;
-      change.finished.finally(() => { if (last === change) root.classList.remove('flips'); });
+      spreading = change;
+      change.finished.finally(() => {
+        if (spreading !== change) return; // a newer one is running
+        spreading = null;
+        root.classList.remove('flips');
+      });
     });
     // Back brings this page as it was left; the theme may have changed on another page since.
     addEventListener('pageshow', (e) => {
@@ -169,6 +213,7 @@
   }
 
   /* ---------- Navigation ---------- */
+  let closeMenu = () => {}; // for the search, which opens over the menu of phones
   function setupMenu() {
     const toggle = $('#navToggle');
     const menu = $('#navLinks');
@@ -182,16 +227,59 @@
       $$('main, footer').forEach((node) => { node.inert = open; }); // everything under the menu
     }
     const isOpen = () => menu.classList.contains('is-open');
+    closeMenu = () => { if (isOpen()) { setOpen(false); toggle.focus(); } };
 
     toggle.addEventListener('click', () => setOpen(!isOpen()));
     menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
     $('.nav__wordmark').addEventListener('click', () => setOpen(false));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); }
+      if (e.key === 'Escape') closeMenu();
     });
     // The sheet does not fill the screen: a press beside it closes it.
     document.addEventListener('click', (e) => { if (isOpen() && !e.target.closest('.nav')) setOpen(false); });
     matchMedia('(min-width: 60.01em)').addEventListener('change', () => setOpen(false));
+  }
+
+  /* ---------- Search: one window for everything on the site (palette.js) ----------
+     The module and its list are fetched when somebody reaches for the search, so nobody else waits
+     for them. Their addresses stand on the button, where the build keeps them up to date. */
+  function setupSearch() {
+    const button = $('#navSearch');
+    const { module, list } = button.dataset;
+    const mac = /mac|iphone|ipad/i.test(navigator.platform);
+    let toggle = null, coming = null, tries = 0, waiting = false;
+    if (mac) $('kbd', button).textContent = '⌘ K';
+
+    function load() {
+      coming = coming || import(tries++ ? `${module}&again=${tries}` : module) // a browser remembers that an address failed
+        .then(({ default: palette }) => palette({ el, icon, fold, finder, number, closeFromBeside, root, list }))
+        .then((ready) => {
+          toggle = ready;
+          if (!home) setupCredentials(); // certificates open from every page now
+        });
+      coming.catch(() => { coming = null; });
+      return coming;
+    }
+    async function open() {
+      closeMenu();
+      if (toggle) { toggle(); return; } // at once: a phone shows its keyboard only within the tap
+      if (waiting) return;
+      waiting = true;
+      try { await load(); toggle(); } catch { say(TEXT.noSearch); } finally { waiting = false; }
+    }
+    const early = () => { load().catch(() => {}); };
+    $$('[data-search]').forEach((node) => {
+      node.addEventListener('click', open);
+      ['pointerenter', 'pointerdown', 'focus'].forEach((type) => node.addEventListener(type, early, { once: true }));
+    });
+    if (home) $('#navToggle').addEventListener('click', early, { once: true }); // on phones the search stands in the menu
+    document.addEventListener('keydown', (e) => {
+      // By the place of the key when the keyboard has other letters: on an Arabic one it types "ن".
+      const key = /^[a-z]$/i.test(e.key) ? e.key : (e.code || '').slice(-1);
+      if (key.toLowerCase() !== 'k' || e.altKey || e.shiftKey || e.repeat || (mac ? !e.metaKey || e.ctrlKey : !e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      open();
+    });
   }
 
   /** Calls `look` when the page scrolls or changes its size. `look` only reads the page and returns
@@ -322,7 +410,7 @@
   /** Buttons and blocks answer the pointer: the CSS gets the place of the light (--x, --y) and,
       for buttons, how far to lean towards the pointer (--mx, --my). One listener for the page. */
   function setupFeel() {
-    const LEAN = '.btn, .nav__cv, .nav__lang-btn, .nav__theme-btn, .nav__toggle, .to-top, .dlg__close';
+    const LEAN = '.btn, .nav__search, .nav__cv, .nav__lang-btn, .nav__theme-btn, .nav__toggle, .to-top, .dlg__close';
     const LIT = `${LEAN}, .filters__btn, .sim__case, .chart__pick, .guard__send, .glance__list div, .vendor, .lab, .next a`;
     let node = null, box = null, leans = false, x = 0, y = 0, queued = false;
 
@@ -546,7 +634,7 @@
     document.fonts.load("600 12px 'Martian Mono'").then(() => { letter(); draw(); }, () => {});
     const sizes = new ResizeObserver(measure);
     [canvas, guard].forEach((node) => sizes.observe(node));
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(canvas);
+    watch(canvas, (entry) => { visible = entry.isIntersecting; refresh(); });
     new MutationObserver(draw).observe(root, { attributeFilter: ['data-theme'] });
     document.addEventListener('visibilitychange', refresh);
     $('#guardSend').addEventListener('click', () => ask());
@@ -662,7 +750,7 @@
       calm.addEventListener('change', layout);
       const sizes = new ResizeObserver(layout);
       [strip, ...items].forEach((node) => sizes.observe(node));
-      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }, { rootMargin: '100px' }).observe(strip);
+      watch(strip, (entry) => { visible = entry.isIntersecting; update(); }, { rootMargin: '100px' });
 
       // Mouse: stop under the pointer, so a badge can be read and clicked. A tap must not count as hover.
       strip.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovered = true; update(); } });
@@ -758,7 +846,7 @@
     if (still) return;
     const list = $('.glance__list');
     let early = true;
-    new IntersectionObserver(([entry], observer) => {
+    watch(list, (entry, observer) => {
       const there = early && entry.boundingClientRect.top < entry.rootBounds.bottom; // on the first screen the numbers stand still
       early = false;
       if (!there && !entry.isIntersecting) return;
@@ -777,7 +865,7 @@
           if (t < 1) requestAnimationFrame(step);
         })(start);
       });
-    }, { threshold: 0.4 }).observe(list);
+    }, { threshold: 0.4 });
   }
 
   /* ---------- Firewall demo ---------- */
@@ -891,11 +979,7 @@
       $('.sim__stage', sim).scrollIntoView({ block: 'nearest' }); // on a phone the network is below the buttons
     }));
     if (still) { play('web'); return; }
-    new IntersectionObserver(([entry], observer) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      if (!run) play('web');
-    }, { threshold: 0.35 }).observe($('.sim__stage', sim));
+    whenSeen($('.sim__stage', sim), () => { if (!run) play('web'); }, { threshold: 0.35 });
   }
 
   /* ---------- Log chart: point at a bar, or press an attack, to read it ---------- */
@@ -997,7 +1081,59 @@
         count.focus({ preventScroll: true });
       });
     }));
+    // The address of one credential (index.css shows it in the short list too): a filter must not hide it.
+    addEventListener('hashchange', () => {
+      const card = cards.find(({ node }) => `#${node.id}` === location.hash);
+      if (!card || !card.node.hidden) return;
+      search.value = '';
+      filter = 'all';
+      render();
+      card.node.scrollIntoView();
+    });
     render();
+  }
+
+  /** The address of an earlier job: the fold around it opens. Some browsers do this themselves. */
+  function setupFolds() {
+    const visit = () => {
+      const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      const fold = target && target.closest('details:not([open])');
+      if (!fold) return;
+      fold.open = true;
+      target.scrollIntoView();
+    };
+    addEventListener('hashchange', visit);
+    visit();
+  }
+
+  /* ---------- Project pages: copy a search, and the audit tool ---------- */
+  function setupCopies() {
+    $$('.code__copy').forEach((button) => {
+      const code = $('pre', button.closest('.code-box'));
+      const usual = button.textContent;
+      const spoken = el('span', { class: 'sr-only', role: 'status' });
+      let timer = 0;
+      button.after(spoken);
+      button.addEventListener('click', async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          button.textContent = spoken.textContent = TEXT.copiedCode;
+          timer = setTimeout(() => { button.textContent = usual; spoken.textContent = ''; }, 2000);
+        } catch { getSelection().selectAllChildren(code); } // not allowed to copy: the text is ready for Ctrl+C
+      });
+    });
+  }
+
+  /** The audit tool runs on its own page (audit-page.js). When it cannot load, the picture of its
+      output takes its place, as without JavaScript (index.css). */
+  function setupBench() {
+    const place = $('#bench');
+    if (!place) return;
+    whenSeen(place, () => {
+      import(place.dataset.module).then(({ default: bench }) => bench($('.bench', place), { el, number, isArabic, still }))
+        .catch((error) => { console.error('[portfolio]', error); $('.bench', place).remove(); });
+    }, { rootMargin: '800px' });
   }
 
   /* ---------- Credential dialog (native <dialog>: focus is trapped and restored) ---------- */
@@ -1056,14 +1192,14 @@
 
     // One listener for every credential. Modified clicks keep the browser's own behaviour.
     document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[aria-haspopup="dialog"]');
+      const a = e.target.closest('a[aria-haspopup="dialog"], a[data-by]'); // the second kind is a result of the search
       if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       const card = a.closest('.cert, .edu');
       const image = $('img', a);
       present({
-        name: a.textContent.trim(),
-        by: card ? $('.cert__by, .edu__uni', card).textContent.trim() : '',
+        name: a.dataset.name || a.textContent.trim(),
+        by: a.dataset.by || (card ? $('.cert__by, .edu__uni', card).textContent.trim() : ''),
         links: a.dataset.links ? JSON.parse(a.dataset.links) : [{ url: a.href }],
         image: image && image.src.replace(/\.webp$/, '.png')
       });
@@ -1172,14 +1308,12 @@
 
     if (!lensed) return;
     // The lens takes some work, so it is ground when the visitor comes near and not on load.
-    new IntersectionObserver(([entry], observer) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
+    whenSeen(stage, () => {
       const scene = el('div', { class: 'ask__scene' }, $('.stage__ring').cloneNode(true));
       sheet.prepend(el('div', { class: 'ask__lens', 'aria-hidden': 'true' }, scene));
       sheet.classList.add('has-lens');
       setupLens('glassLens', sheet, 26, 44, () => { scene.style.filter = 'blur(2.5px) url(#glassLens)'; });
-    }, { rootMargin: '1500px' }).observe(stage);
+    }, { rootMargin: '1500px' });
   }
 
   /* ---------- Visitor counter: Vercel Web Analytics, no cookies ----------
@@ -1188,13 +1322,29 @@
     document.head.append(el('script', { src: '/_vercel/insights/script.js', defer: '' }));
   }
 
+  /** A page opened at one of its sections stands there in its first picture. Safari goes there later:
+      it shows the top before, and moves on when the fonts come and the text above gets shorter.
+      Back and forward stay with the browser, which knows the old place. */
+  function setupArrival() {
+    const [visit] = performance.getEntriesByType('navigation');
+    const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!goal || !visit || visit.type !== 'navigate') return;
+    let place = scrollY;
+    const hold = new ResizeObserver(() => { // before the first picture, and whenever the page changes its height
+      if (Math.abs(scrollY - place) > 1) { hold.disconnect(); return; } // the browser or the visitor went on
+      goal.scrollIntoView({ behavior: 'instant' });
+      place = scrollY;
+    });
+    hold.observe(document.body);
+    addEventListener('load', () => setTimeout(() => hold.disconnect(), 1000), { once: true });
+  }
+
   /* ---------- Start: one failing feature must not stop the others ---------- */
   const run = (setup) => { try { setup(); } catch (error) { console.error('[portfolio]', error); } };
-  const home = !!$('#hero');
   // The bar and the first screen.
-  [setupTheme, ...(home ? [setupMenu, setupScrollSpy, setupPerimeter, setupRole, setupStrips] : []), setupCharts, setupProgress, setupDrops, setupFeel, setupBarGlass].forEach(run);
+  [setupPresses, setupArrival, setupTheme, ...(home ? [setupMenu, setupScrollSpy, setupPerimeter, setupRole, setupStrips] : []), setupSearch, setupCharts, setupProgress, setupDrops, setupFeel, setupBarGlass].forEach(run);
   // What stands further down follows in steps of its own, so the browser can paint and answer in between.
-  [...(home ? [setupCertificates, setupCredentials, setupContactForm, setupGlass, setupFirewall, setupReveal, setupCounters] : []), setupVisitorCounter].forEach((setup) => setTimeout(run, 0, setup));
+  [...(home ? [setupCertificates, setupCredentials, setupFolds, setupContactForm, setupGlass, setupFirewall, setupReveal, setupCounters] : [setupCopies, setupBench]), setupVisitorCounter].forEach((setup) => setTimeout(run, 0, setup));
   // The clock needs the time zones of the world, which takes the browser a moment.
   if (home) (window.requestIdleCallback || setTimeout)(() => run(setupLocalTime));
 })();

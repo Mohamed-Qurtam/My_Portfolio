@@ -1,6 +1,7 @@
 <!--
 title: Six Splunk detections for FortiGate logs
 description: Splunk searches for a port scan, a DMZ probe, a guessed admin password, a large upload, a changed policy and a beacon, with sample logs and tests.
+picture: og-detections-v1.jpg
 -->
     <p class="page__lead">Six searches that turn FortiGate logs into alerts, a day of sample logs with six attacks hidden in it, and tests that show each search finds its attack and nothing else.</p>
     <dl class="facts">
@@ -13,32 +14,32 @@ description: Splunk searches for a port scan, a DMZ probe, a guessed admin passw
       {{chart}}
       <figcaption>Log events every 30 minutes on 20 December 2026. The bars marked D1 to D6 contain an attack. All 1,244 events are invented.</figcaption>
     </figure>
-    <section class="part">
+    <section class="part" id="problem">
       <h2>Problem</h2>
       <div>
         <p>A firewall writes thousands of lines a day, and almost all of them are normal. An alert is only useful if it finds the few lines that matter without a pile of false alarms.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="detections">
       <h2>Detections</h2>
       <div>
         <div class="scroll" role="region" aria-label="Detections" tabindex="0">
           <table role="table">
             <thead role="rowgroup"><tr role="row"><th role="columnheader">ID</th><th role="columnheader">Finds</th><th role="columnheader">Limit</th><th role="columnheader">MITRE ATT&amp;CK</th></tr></thead>
             <tbody role="rowgroup">
-              <tr role="row"><td role="cell">D1</td><td role="cell">Port scan from the internet</td><td role="cell">15 ports in 5 minutes</td><td role="cell">T1595 Active Scanning</td></tr>
-              <tr role="row"><td role="cell">D2</td><td role="cell">DMZ server probes the office network</td><td role="cell">3 targets in 10 minutes</td><td role="cell">T1046 Network Service Discovery</td></tr>
-              <tr role="row"><td role="cell">D3</td><td role="cell">Admin password guessed</td><td role="cell">5 failures, then a login, in 15 minutes</td><td role="cell">T1110 Brute Force</td></tr>
-              <tr role="row"><td role="cell">D4</td><td role="cell">Large upload to one outside address</td><td role="cell">500 MB in an hour</td><td role="cell">T1048 Exfiltration Over Alternative Protocol</td></tr>
-              <tr role="row"><td role="cell">D5</td><td role="cell">Firewall policy changed</td><td role="cell">Every change; high if it opens “all”</td><td role="cell">T1686.002 Network Device Firewall</td></tr>
-              <tr role="row"><td role="cell">D6</td><td role="cell">Beacon to one outside address</td><td role="cell">12 connections, 10% jitter</td><td role="cell">T1071 Application Layer Protocol</td></tr>
+              <tr role="row"><td role="cell">D1</td><td role="cell">Port scan from the internet</td><td role="cell">15 ports in 5 minutes</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1595/" target="_blank" rel="noopener noreferrer">T1595 Active Scanning</a></td></tr>
+              <tr role="row"><td role="cell">D2</td><td role="cell">DMZ server probes the office network</td><td role="cell">3 targets in 10 minutes</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1046/" target="_blank" rel="noopener noreferrer">T1046 Network Service Discovery</a></td></tr>
+              <tr role="row"><td role="cell">D3</td><td role="cell">Admin password guessed</td><td role="cell">5 failures, then a login, in 15 minutes</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1110/" target="_blank" rel="noopener noreferrer">T1110 Brute Force</a></td></tr>
+              <tr role="row"><td role="cell">D4</td><td role="cell">Large upload to one outside address</td><td role="cell">500 MB in an hour</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1048/" target="_blank" rel="noopener noreferrer">T1048 Exfiltration Over Alternative Protocol</a></td></tr>
+              <tr role="row"><td role="cell">D5</td><td role="cell">Firewall policy changed</td><td role="cell">Every change; high if it opens “all”</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1686/002/" target="_blank" rel="noopener noreferrer">T1686.002 Network Device Firewall</a></td></tr>
+              <tr role="row"><td role="cell">D6</td><td role="cell">Beacon to one outside address</td><td role="cell">12 connections, 10% jitter</td><td role="cell"><a href="https://attack.mitre.org/techniques/T1071/" target="_blank" rel="noopener noreferrer">T1071 Application Layer Protocol</a></td></tr>
             </tbody>
           </table>
         </div>
         <p class="part__small">Technique IDs are from ATT&amp;CK v20.2.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="search">
       <h2>One search, explained</h2>
       <div>
         <p>D3 counts failed admin logins per address over the last 15 minutes, then keeps only a successful login that follows five or more of them. Failures alone are noise. Failures followed by a success mean someone is in.</p>
@@ -50,7 +51,7 @@ description: Splunk searches for a port scan, a DMZ probe, a guessed admin passw
 | table _time, srcip, user, ui, failures</code></pre>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="testing">
       <h2>Testing</h2>
       <div>
         <ul>
@@ -62,7 +63,7 @@ description: Splunk searches for a port scan, a DMZ probe, a guessed admin passw
         <p>The same logic runs in Python, which reads its limits from the file Splunk uses, so the tests run without Splunk.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="limits">
       <h2>Limits</h2>
       <div>
         <ul>

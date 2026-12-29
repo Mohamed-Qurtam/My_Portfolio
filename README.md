@@ -7,7 +7,7 @@ The source of [qurtamportfolio.vercel.app](https://qurtamportfolio.vercel.app), 
 | Lab | What it does |
 |---|---|
 | [FortiGate to Splunk detections](labs/fortigate-splunk-detections) | Six Splunk searches that find attacks in FortiGate logs, with sample logs, tests and MITRE ATT&CK mapping |
-| [FortiGate policy audit](labs/fortigate-policy-audit) | A Python tool that reports 12 common mistakes in a FortiGate configuration backup |
+| [FortiGate policy audit](labs/fortigate-policy-audit) | A Python tool that reports 12 common mistakes in a FortiGate configuration backup. [Try it in your browser](https://qurtamportfolio.vercel.app/projects/firewall-policy-audit#bench) |
 
 Both run with Python 3 alone. All logs, addresses and configurations in them are invented.
 
@@ -19,13 +19,14 @@ Plain HTML, CSS and JavaScript, with no framework and no packages. Every page wo
 |---|---|
 | `index.html`, `ar.html` | The home page in each language |
 | `content/pages/` | Source of the project pages, the notes and the CV |
-| `projects/`, `ar/`, `notes.html`, `cv.html` | Built from `content/pages/`. Do not edit these. |
+| `projects/`, `ar/`, `notes.html`, `cv.html`, `feed.xml` | Built from `content/pages/`. Do not edit these. |
 | `index.css`, `index.js`, `theme.js` | Styles and behaviour for every page |
-| `assets/` | Small copies of those files, which the pages load. Built, do not edit. |
+| `palette.js`, `audit-page.js` | The search window and the audit tool on its page. Loaded only when somebody uses them. |
+| `assets/` | Small copies of those files, which the pages load, and the lists of the search. Built, do not edit. |
 | `docs/design-system.md` | Colours, type, components and rules |
 
 ```sh
-npm run build   # rebuild after changing content/pages, the styles or the scripts
+npm run build   # rebuild after changing the home pages, content/pages, the styles or the scripts
 npm test        # check links, anchors, both languages and the built pages
 ```
 

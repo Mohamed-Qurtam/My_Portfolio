@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+<title>Technical notes by Mohamed Qurtam</title>
+<link>https://qurtamportfolio.vercel.app/notes</link>
+<atom:link href="https://qurtamportfolio.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
+<description>Four short notes on network security: rule order for a DMZ, App-ID, finding a port scan in FortiGate logs, and checking a rule base.</description>
+<language>en</language>
+<lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+<title>Segmenting a DMZ: the order of five rules</title>
+<link>https://qurtamportfolio.vercel.app/notes#dmz</link>
+<guid>https://qurtamportfolio.vercel.app/notes#dmz</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<description>A DMZ holds the servers strangers may reach. Assume one of them will be hacked one day, and write the rules so the damage stays there. A firewall reads from the top and stops at the first match, so the order carries as much weight as the rules.</description>
+<content:encoded><![CDATA[<p>A DMZ holds the servers strangers may reach. Assume one of them will be hacked one day, and write the rules so the damage stays there. A firewall reads from the top and stops at the first match, so the order carries as much weight as the rules.</p>
+<ol>
+  <li><strong>Internet to DMZ:</strong> allow only the published service, such as HTTPS to one server.</li>
+  <li><strong>DMZ to office:</strong> deny everything, and log it. A server that tries this is worth a phone call.</li>
+  <li><strong>DMZ to internet:</strong> allow only what the servers need, such as updates and DNS.</li>
+  <li><strong>Office to DMZ:</strong> allow administration from a few named machines only.</li>
+  <li><strong>Everything else:</strong> deny and log.</li>
+</ol>
+<p>If the website needs a database, put the database in its own zone and allow that one port. Opening the office network to the DMZ “just for SQL” undoes the design.</p>]]></content:encoded>
+</item>
+<item>
+<title>Port 443 is not an application</title>
+<link>https://qurtamportfolio.vercel.app/notes#app-id</link>
+<guid>https://qurtamportfolio.vercel.app/notes#app-id</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<description>A classic firewall rule says “allow TCP 443”. It means HTTPS, but it allows anything that uses that port: a torrent client, a tunnel, a remote control tool.</description>
+<content:encoded><![CDATA[<p>A classic firewall rule says “allow TCP 443”. It means HTTPS, but it allows anything that uses that port: a torrent client, a tunnel, a remote control tool.</p>
+<p>A next-generation firewall looks at the traffic itself. Palo Alto calls this App-ID, and FortiGate calls it application control. The rule then says “allow web browsing”, and a torrent on port 443 does not match.</p>
+<p>Two things to watch. The firewall has to see a few packets before it knows the application, so the first packets of a session pass. And encrypted traffic shows less: without decryption, the firewall relies on the certificate, the server name and behaviour.</p>]]></content:encoded>
+</item>
+<item>
+<title>Finding a port scan in FortiGate logs</title>
+<link>https://qurtamportfolio.vercel.app/notes#port-scan</link>
+<guid>https://qurtamportfolio.vercel.app/notes#port-scan</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<description>A scan is one address asking for many closed ports in a short time. Counting denied packets does not find it, because a broken client can retry one port all day. Count different ports instead.</description>
+<content:encoded><![CDATA[<p>A scan is one address asking for many closed ports in a short time. Counting denied packets does not find it, because a broken client can retry one port all day. Count different ports instead.</p>
+<pre class="code" dir="ltr" tabindex="0"><code>type="traffic" srcintfrole="wan" action="deny"
+| bin _time span=5m
+| stats dc(dstport) AS ports, count AS attempts BY _time, srcip
+| where ports &gt;= 15</code></pre>
+<p>This needs one setting first. FortiGate does not log traffic dropped by the implicit deny unless you turn it on, so without <code dir="ltr">set fwpolicy-implicit-log enable</code> the scan leaves nothing to search.</p>
+<p>A slow scan, one port an hour, stays under any limit like this. The full search and five others are in the <a href="https://qurtamportfolio.vercel.app/projects/fortigate-splunk-detections">detection lab</a>.</p>]]></content:encoded>
+</item>
+<item>
+<title>Six checks before you trust a rule base</title>
+<link>https://qurtamportfolio.vercel.app/notes#rule-base</link>
+<guid>https://qurtamportfolio.vercel.app/notes#rule-base</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<description>The policy audit tool covers most of this list on a FortiGate backup. The last check takes a conversation.</description>
+<content:encoded><![CDATA[<ol>
+  <li>Search for “any” in source, destination and service. Each one needs a reason.</li>
+  <li>List what the internet can reach. RDP, SSH and databases should not be on the list.</li>
+  <li>Check that the DMZ cannot open connections to the inside.</li>
+  <li>Look for rules that never match because a wider one sits above them.</li>
+  <li>Check that allowed and denied traffic is logged, or there is nothing to investigate later.</li>
+  <li>Ask who owns each rule. A rule without a name or an owner is the first to remove.</li>
+</ol>
+<p>The <a href="https://qurtamportfolio.vercel.app/projects/firewall-policy-audit">policy audit tool</a> covers most of this list on a FortiGate backup. The last check takes a conversation.</p>]]></content:encoded>
+</item>
+</channel>
+</rss>

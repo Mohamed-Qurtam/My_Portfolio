@@ -1,14 +1,31 @@
 <!--
 title: FortiGate policy audit tool
 description: A Python tool that reads a FortiGate configuration backup and reports 12 common firewall policy mistakes, including rules that can never match.
+picture: og-audit-v1.jpg
 -->
-    <p class="page__lead">A Python tool that reads a FortiGate configuration backup and lists the policies that are too open, not logged or never used. It works on the file only and never connects to a firewall.</p>
+    <p class="page__lead">A Python tool that reads a FortiGate configuration backup and lists the policies that are too open, not logged or never used. It works on the file only and never connects to a firewall.<span class="with-js"> You can also use it on this page.</span></p>
     <dl class="facts">
-      <div><dt>What</dt><dd>Command-line tool</dd></div>
+      <div><dt>What</dt><dd>Command-line tool<span class="with-js">, and this page</span></dd></div>
       <div><dt>When</dt><dd>December 2026</dd></div>
-      <div><dt>Built with</dt><dd>Python, no packages to install</dd></div>
+      <div><dt>Built with</dt><dd>Python and JavaScript, no packages to install</dd></div>
       <div><dt>Licence</dt><dd>MIT, open source</dd></div>
     </dl>
+    <div id="bench" data-module="/assets/audit.js?v=">
+    <section class="bench" aria-labelledby="benchTitle">
+      <div class="bench__head">
+        <h2 id="benchTitle">Try it here</h2>
+        <p>The same 12 checks run in this page. Change the sample, paste a backup or open one. The text stays on your device: it is never uploaded.</p>
+      </div>
+      <div class="bench__config">
+        <div class="bench__bar">
+          <label for="benchText">FortiGate configuration</label>
+          <button type="button" class="btn btn--ghost bench__reset" hidden>Back to the sample</button>
+          <label class="btn btn--ghost bench__file"><input type="file" class="sr-only" accept=".conf,.cfg,.txt,text/plain">Open a file</label>
+        </div>
+        <textarea class="bench__text" id="benchText" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off">{{sample}}</textarea>
+      </div>
+      <div class="bench__result"></div>
+    </section>
     <figure class="figure">
       <pre class="code" dir="ltr" tabindex="0"><code>$ python3 fgt_audit.py samples/branch-fw.conf
 12 findings (1 critical, 3 high, 6 medium, 2 low)
@@ -24,13 +41,14 @@ MEDIUM   FGT08  Policy can never match, an earlier one covers it
                 already matches all of this traffic</code></pre>
       <figcaption>Part of the result for the invented sample configuration.</figcaption>
     </figure>
-    <section class="part">
+    </div>
+    <section class="part" id="problem">
       <h2>Problem</h2>
       <div>
         <p>Rule bases grow. A vendor needs access for a week, a migration needs a wide rule for a night, and nobody removes them. Reading hundreds of policies by hand is slow, and the dangerous ones look like all the others.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="checks">
       <h2>The 12 checks</h2>
       <div>
         <ul>
@@ -41,20 +59,21 @@ MEDIUM   FGT08  Policy can never match, an earlier one covers it
         </ul>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="hard-part">
       <h2>The hard part</h2>
       <div>
         <p>A policy never matches when one above it already covers its interfaces, addresses and services. Names are not enough to see that. The tool expands address and service groups and compares the ranges, so it knows that the finance PCs in <code dir="ltr">10.0.10.64/27</code> on HTTPS are already inside the office network <code dir="ltr">10.0.10.0/24</code> on every service.</p>
         <p>In the sample, that hides a real problem: the stricter finance policy looks active, but its traffic always follows the wide one above it.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="testing">
       <h2>Testing</h2>
       <div>
-        <p>25 automated tests cover each check on its own, the cases that must stay quiet, firewalls with several VDOMs, and damaged files. They run on every change.</p>
+        <p>29 automated tests cover each check on its own, the cases that must stay quiet, firewalls with several VDOMs, and damaged files. They run on every change.</p>
+        <p>The version on this page is the same tool written again in JavaScript. On 400 generated configurations, both give the same findings word for word.</p>
       </div>
     </section>
-    <section class="part">
+    <section class="part" id="limits">
       <h2>Limits</h2>
       <div>
         <ul>

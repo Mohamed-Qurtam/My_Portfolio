@@ -6,8 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script src="/assets/theme.js?v=6501b33c54"></script>
   <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site-ar.css?v=a277d86848">
-  <script src="/assets/site.js?v=cd4b0a0043" defer></script>
+  <link rel="preload" href="/fonts/qurtam-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site-ar.css?v=57aeadb18d">
+  <script src="/assets/site.js?v=8c1b5870d6" defer></script>
   <title>أداة تدقيق سياسات FortiGate — محمد قرطام</title>
   <meta name="description" content="أداة Python تقرأ النسخة الاحتياطية لإعدادات FortiGate، وتكشف ١٢ خطأً شائعًا في سياسات الجدار الناري، منها سياسات لا تُطبَّق أبدًا.">
   <meta name="author" content="Mohamed Ahmed Qurtam">
@@ -21,7 +22,7 @@
   <meta property="og:url" content="https://qurtamportfolio.vercel.app/ar/projects/firewall-policy-audit">
   <meta property="og:site_name" content="محمد قرطام — Portfolio">
   <meta property="og:locale" content="ar_EG">
-  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-card-ar-v7.jpg">
+  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-audit-ar-v1.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -43,6 +44,8 @@
         </ul>
       </nav>
       <div class="nav__actions">
+        <button type="button" class="nav__search" id="navSearch" aria-haspopup="dialog" data-search
+          data-module="/assets/palette.js?v=c7c1bf883b" data-list="/assets/search-ar.json?v=5d71f41091"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg><span class="sr-only">البحث في الموقع</span><kbd dir="ltr">Ctrl K</kbd></button>
         <a href="/cv" class="nav__cv" hreflang="en">CV</a>
         <a href="/projects/firewall-policy-audit" class="nav__lang-btn" lang="en" hreflang="en" aria-label="EN, English"><span class="nav__lang-full">English</span><span class="nav__lang-short" aria-hidden="true">EN</span></a>
         <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="تبديل الوضع الفاتح والداكن">
@@ -57,13 +60,166 @@
   <main id="main" class="page page--firewall-policy-audit container">
     <p class="page__back"><a href="/ar#projects"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>كل المشاريع</a></p>
     <h1 class="page__title">أداة تدقيق سياسات FortiGate</h1>
-    <p class="page__lead">أداة Python تقرأ النسخة الاحتياطية لإعدادات FortiGate، وتعرض السياسات المفتوحة أكثر من اللازم، أو التي لا تُسجَّل في السجلات (Logs)، أو التي لا تُطبَّق أبدًا. تعمل على الملف وحده، ولا تتصل بأي جدار ناري.</p>
+    <p class="page__lead">أداة Python تقرأ النسخة الاحتياطية لإعدادات FortiGate، وتعرض السياسات المفتوحة أكثر من اللازم، أو التي لا تُسجَّل في السجلات (Logs)، أو التي لا تُطبَّق أبدًا. تعمل على الملف وحده، ولا تتصل بأي جدار ناري.<span class="with-js"> ويمكنك استخدامها في هذه الصفحة أيضًا.</span></p>
     <dl class="facts">
-      <div><dt>النوع</dt><dd>أداة سطر أوامر (CLI)</dd></div>
+      <div><dt>النوع</dt><dd>أداة سطر أوامر (CLI)<span class="with-js">، وهذه الصفحة</span></dd></div>
       <div><dt>التاريخ</dt><dd>ديسمبر ٢٠٢٦</dd></div>
-      <div><dt>الأدوات</dt><dd>Python دون مكتبات إضافية</dd></div>
+      <div><dt>الأدوات</dt><dd>Python وJavaScript دون مكتبات إضافية</dd></div>
       <div><dt>الترخيص</dt><dd>MIT، مفتوح المصدر</dd></div>
     </dl>
+    <div id="bench" data-module="/assets/audit.js?v=405e46e2c2">
+    <section class="bench" aria-labelledby="benchTitle">
+      <div class="bench__head">
+        <h2 id="benchTitle">جرّبها هنا</h2>
+        <p>تعمل الفحوص الاثنا عشر نفسها داخل هذه الصفحة. عدّل الملف التجريبي، أو ألصق نسخة احتياطية، أو افتح ملفًا. يبقى النص على جهازك ولا يُرفع إلى أي مكان.</p>
+      </div>
+      <div class="bench__config">
+        <div class="bench__bar">
+          <label for="benchText">إعدادات FortiGate</label>
+          <button type="button" class="btn btn--ghost bench__reset" hidden>العودة إلى الملف التجريبي</button>
+          <label class="btn btn--ghost bench__file"><input type="file" class="sr-only" accept=".conf,.cfg,.txt,text/plain">فتح ملف</label>
+        </div>
+        <textarea class="bench__text" id="benchText" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off">#config-version=FGVM64-7.4.4-FW-build2662-240514:opmode=0:vdom=0:user=admin
+# Invented for this lab. Addresses are from the private and documentation ranges.
+config system global
+    set hostname "branch-fw"
+end
+config system interface
+    edit "port1"
+        set ip 203.0.113.2 255.255.255.248
+        set allowaccess ping https ssh
+        set role wan
+    next
+    edit "port2"
+        set ip 10.0.10.1 255.255.255.0
+        set allowaccess ping https ssh
+        set role lan
+    next
+    edit "port3"
+        set ip 10.0.20.1 255.255.255.0
+        set allowaccess ping
+        set role dmz
+    next
+end
+config firewall address
+    edit "office-lan"
+        set subnet 10.0.10.0 255.255.255.0
+    next
+    edit "finance-pcs"
+        set subnet 10.0.10.64 255.255.255.224
+    next
+    edit "file-server"
+        set subnet 10.0.10.25 255.255.255.255
+    next
+    edit "web-server"
+        set subnet 10.0.20.10 255.255.255.255
+    next
+end
+config firewall service custom
+    edit "backup-agent"
+        set tcp-portrange 9443
+    next
+end
+config firewall vip
+    edit "vip-web"
+        set extip 203.0.113.3
+        set mappedip "10.0.20.10"
+        set extintf "port1"
+    next
+end
+config log setting
+    set fwpolicy-implicit-log disable
+end
+config firewall policy
+    edit 1
+        set name "public-website"
+        set srcintf "port1"
+        set dstintf "port3"
+        set action accept
+        set srcaddr "all"
+        set dstaddr "vip-web"
+        set schedule "always"
+        set service "HTTPS" "HTTP"
+        set utm-status enable
+        set ssl-ssh-profile "certificate-inspection"
+        set ips-sensor "default"
+        set logtraffic all
+    next
+    edit 2
+        set name "vendor-support"
+        set srcintf "port1"
+        set dstintf "port3"
+        set action accept
+        set srcaddr "all"
+        set dstaddr "vip-web"
+        set schedule "always"
+        set service "RDP"
+        set logtraffic all
+    next
+    edit 3
+        set name "web-to-files"
+        set srcintf "port3"
+        set dstintf "port2"
+        set action accept
+        set srcaddr "web-server"
+        set dstaddr "file-server"
+        set schedule "always"
+        set service "SMB"
+        set logtraffic all
+    next
+    edit 4
+        set name "office-internet"
+        set srcintf "port2"
+        set dstintf "port1"
+        set action accept
+        set srcaddr "office-lan"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+        set utm-status enable
+        set ssl-ssh-profile "certificate-inspection"
+        set av-profile "default"
+        set application-list "default"
+        set logtraffic all
+        set nat enable
+    next
+    edit 5
+        set name "finance-bank-portal"
+        set srcintf "port2"
+        set dstintf "port1"
+        set action accept
+        set srcaddr "finance-pcs"
+        set dstaddr "all"
+        set schedule "always"
+        set service "HTTPS"
+        set logtraffic all
+        set nat enable
+    next
+    edit 6
+        set srcintf "port2"
+        set dstintf "port3"
+        set action accept
+        set srcaddr "office-lan"
+        set dstaddr "web-server"
+        set schedule "always"
+        set service "FTP" "backup-agent"
+    next
+    edit 7
+        set name "old-migration"
+        set status disable
+        set srcintf "any"
+        set dstintf "any"
+        set action accept
+        set srcaddr "all"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+        set logtraffic disable
+    next
+end</textarea>
+      </div>
+      <div class="bench__result"></div>
+    </section>
     <figure class="figure">
       <pre class="code" dir="ltr" tabindex="0"><code>$ python3 fgt_audit.py samples/branch-fw.conf
 12 findings (1 critical, 3 high, 6 medium, 2 low)
@@ -79,14 +235,15 @@ MEDIUM   FGT08  Policy can never match, an earlier one covers it
                 already matches all of this traffic</code></pre>
       <figcaption>جزء من نتيجة الأداة على ملف إعدادات تجريبي.</figcaption>
     </figure>
-    <section class="part">
-      <h2>المشكلة</h2>
+    </div>
+    <section class="part" id="problem">
+      <h2><a href="#problem">المشكلة</a></h2>
       <div>
         <p>تتراكم قواعد الجدار الناري مع الوقت: مورّد يحتاج إلى الوصول لمدة أسبوع، ونقل أنظمة يحتاج إلى قاعدة واسعة لليلة واحدة، ثم لا يحذفها أحد. ومراجعة مئات السياسات يدويًا بطيئة، والسياسات الخطيرة تبدو مثل غيرها.</p>
       </div>
     </section>
-    <section class="part">
-      <h2>الفحوص الاثنا عشر</h2>
+    <section class="part" id="checks">
+      <h2><a href="#checks">الفحوص الاثنا عشر</a></h2>
       <div>
         <ul>
           <li><strong>حرجة:</strong> السماح لأي مصدر بالوصول إلى أي وجهة بأي خدمة؛ أو فتح RDP أو SSH أو SMB أو قاعدة بيانات للإنترنت بالكامل.</li>
@@ -96,21 +253,22 @@ MEDIUM   FGT08  Policy can never match, an earlier one covers it
         </ul>
       </div>
     </section>
-    <section class="part">
-      <h2>الجزء الأصعب</h2>
+    <section class="part" id="hard-part">
+      <h2><a href="#hard-part">الجزء الأصعب</a></h2>
       <div>
         <p>لا تُطبَّق السياسة أبدًا إذا سبقتها سياسة تغطي كل ما فيها من Interfaces وعناوين وخدمات. والأسماء وحدها لا تكفي لاكتشاف ذلك، لذلك تفكّ الأداة مجموعات العناوين والخدمات وتقارن النطاقات. وهكذا تعرف أن أجهزة قسم المالية في <code dir="ltr">10.0.10.64/27</code> على HTTPS تقع أصلًا داخل شبكة المكتب <code dir="ltr">10.0.10.0/24</code> على كل الخدمات.</p>
         <p>وفي الملف التجريبي يُخفي ذلك مشكلة حقيقية: تبدو سياسة قسم المالية الأكثر تشددًا فعّالة، لكن اتصالات القسم تمر دائمًا عبر السياسة الأوسع التي تسبقها.</p>
       </div>
     </section>
-    <section class="part">
-      <h2>الاختبار</h2>
+    <section class="part" id="testing">
+      <h2><a href="#testing">الاختبار</a></h2>
       <div>
-        <p>تغطي الاختبارات الآلية، وعددها ٢٥، كل فحص على حدة، والحالات السليمة التي يجب ألا تُظهر أي مشكلة، والأجهزة التي تضم أكثر من VDOM، والملفات التالفة. وتُشغَّل مع كل تعديل على الكود.</p>
+        <p>تغطي الاختبارات الآلية، وعددها ٢٩، كل فحص على حدة، والحالات السليمة التي يجب ألا تُظهر أي مشكلة، والأجهزة التي تضم أكثر من VDOM، والملفات التالفة. وتُشغَّل مع كل تعديل على الكود.</p>
+        <p>أما النسخة التي تعمل في هذه الصفحة فهي الأداة نفسها مكتوبة بلغة JavaScript. وعلى ٤٠٠ ملف إعدادات مولَّد آليًا، تعطي النسختان النتائج نفسها حرفيًا.</p>
       </div>
     </section>
-    <section class="part">
-      <h2>حدود الأداة</h2>
+    <section class="part" id="limits">
+      <h2><a href="#limits">حدود الأداة</a></h2>
       <div>
         <ul>
           <li>تقرأ سياسات IPv4 فقط، ولا تفحص NAT ولا IPv6 ولا محتوى Security Profiles.</li>
@@ -131,6 +289,7 @@ MEDIUM   FGT08  Policy can never match, an earlier one covers it
           <li><a href="/ar/notes">ملاحظات تقنية</a></li>
           <li><a href="/cv" hreflang="en">السيرة الذاتية (بالإنجليزية)</a></li>
           <li><a href="/ar#contact">تواصل معي</a></li>
+          <li><a href="https://github.com/Mohamed-Qurtam/My_Portfolio" target="_blank" rel="noopener noreferrer">الكود المصدري</a></li>
         </ul>
         <p class="footer__copy">&copy; ٢٠٢٦ محمد قرطام · مهندس شبكات وأمن سيبراني</p>
       </div>

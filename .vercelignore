@@ -23,4 +23,6 @@ scripts/**
 /index.css
 /index.js
 /theme.js
+/palette.js
+/audit-page.js
 /fonts/arabic.css
