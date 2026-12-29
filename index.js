@@ -97,6 +97,7 @@
     const button = $('#navThemeToggle');
     const color = $('meta[name="theme-color"]');
     const scheme = $('meta[name="color-scheme"]');
+    let last = null; // the newest change of theme
 
     function sync() {
       const light = root.dataset.theme === 'light';
@@ -112,8 +113,18 @@
     }
     button.addEventListener('click', () => {
       if (!document.startViewTransition || still) { flip(); return; }
-      // A second quick click skips the first animation, which rejects its promise.
-      document.startViewTransition(flip).ready.catch(() => {});
+      // The other theme spreads from the button like a drop of ink.
+      const box = button.getBoundingClientRect();
+      const x = box.left + box.width / 2, y = box.top + box.height / 2;
+      const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add('flips');
+      const change = document.startViewTransition(flip);
+      change.ready.then(() => {
+        root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+          { duration: 550, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' });
+      }, () => {}); // a second quick click skips the first animation, which rejects its promise
+      last = change;
+      change.finished.finally(() => { if (last === change) root.classList.remove('flips'); });
     });
     // Back brings this page as it was left; the theme may have changed on another page since.
     addEventListener('pageshow', (e) => {
@@ -148,6 +159,8 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); }
     });
+    // The sheet does not fill the screen: a press beside it closes it.
+    document.addEventListener('click', (e) => { if (isOpen() && !e.target.closest('.nav')) setOpen(false); });
     matchMedia('(min-width: 60.01em)').addEventListener('change', () => setOpen(false));
   }
 
@@ -173,7 +186,7 @@
     onScroll(() => {
       const line = innerHeight * 0.4;
       const atEnd = innerHeight + scrollY >= root.scrollHeight - 4;
-      const current = atEnd ? sections.at(-1) : sections.findLast((s) => s.getBoundingClientRect().top <= line);
+      const current = atEnd ? sections[sections.length - 1] : sections.filter((s) => s.getBoundingClientRect().top <= line).pop();
       if (current === known) return;
       known = current;
       links.forEach((a, id) => {
@@ -212,6 +225,95 @@
       const boxes = rails.map((rail) => rail.getBoundingClientRect());
       rails.forEach((rail, i) => rail.style.setProperty('--read', part((reading - boxes[i].top) / boxes[i].height).toFixed(4)));
     });
+  }
+
+  /* ---------- The drop: one lens of glass for a group of choices ----------
+     It lies behind the chosen one and flows to the next. In the bar it also comes to the link under
+     the mouse and goes home afterwards. In lists it is only a quiet plate under the mouse. The CSS
+     (.drop) lets the edge in front leave first, so the drop stretches on the way. */
+  function setupDrops() {
+    const GROUPS = [
+      { group: '.nav__menu, .nav__pages', item: '.nav__link', chosen: '[aria-current]', follows: true },
+      { group: '.filters', item: '.filters__btn', chosen: '[aria-pressed="true"]' },
+      { group: '.sim__list', item: '.sim__case', chosen: '[aria-pressed="true"]' },
+      { group: '.certs', item: '.cert', follows: true },
+      { group: '.hero__socials, .repo-notes', item: 'a', follows: true },
+      { group: '.footer__links', item: 'a', follows: true }
+    ];
+    function pour(group, { item, chosen, follows }) {
+      const drop = el(group.matches('ul') ? 'li' : 'span', { class: `drop${chosen ? '' : ' drop--plate'}`, 'aria-hidden': 'true' });
+      let at = null, under = null;
+      group.append(drop);
+      group.classList.add('has-drop');
+
+      function flow(calm) {
+        const to = under || (chosen && $(item + chosen, group));
+        drop.classList.toggle('is-on', !!to);
+        if (!to) { at = null; return; }
+        const next = { l: to.offsetLeft, t: to.offsetTop, w: to.offsetWidth, h: to.offsetHeight };
+        if (!next.w) return; // not on the screen
+        const put = calm === true || !at || getComputedStyle(group).visibility === 'hidden'; // a closed menu needs no show
+        if (at && at.l === next.l && at.t === next.t && at.w === next.w && at.h === next.h && !calm) return;
+        drop.classList.toggle('is-put', put);
+        drop.classList.toggle('is-back', !put && next.l < at.l);
+        drop.classList.toggle('is-up', !put && next.t < at.t);
+        const edges = { l: next.l, r: group.clientWidth - next.l - next.w, t: next.t, b: group.clientHeight - next.t - next.h };
+        for (const [edge, value] of Object.entries(edges)) drop.style.setProperty(`--${edge}`, `${value}px`);
+        if (!put && chosen && !still && drop.animate) drop.animate({ scale: ['1 1', '1 .8', '1.03 1.07', '.99 .98', '1 1'], offset: [0, 0.35, 0.72, 0.88, 1] }, { duration: 720, easing: 'ease-in-out' });
+        at = next;
+      }
+      if (chosen) new MutationObserver(flow).observe(group, { subtree: true, attributeFilter: ['aria-current', 'aria-pressed'] });
+      new ResizeObserver(() => flow(true)).observe(group);
+      if (!follows) return;
+      const come = (node) => { if (node !== under) { under = node; flow(); } };
+      group.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && e.target.closest(item)) come(e.target.closest(item)); });
+      group.addEventListener('pointerleave', () => come(null));
+      group.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) come(e.target.closest(item)); });
+      group.addEventListener('focusout', () => come(null));
+    }
+    GROUPS.forEach((kind) => {
+      if (!kind.chosen && !mouse) return;
+      $$(kind.group).forEach((group) => pour(group, kind));
+    });
+  }
+
+  /** Buttons and blocks answer the pointer: the CSS gets the place of the light (--x, --y) and,
+      for buttons, how far to lean towards the pointer (--mx, --my). One listener for the page. */
+  function setupFeel() {
+    const LEAN = '.btn, .nav__cv, .nav__lang-btn, .nav__theme-btn, .nav__toggle, .to-top, .dlg__close';
+    const LIT = `${LEAN}, .filters__btn, .sim__case, .chart__pick, .guard__send, .glance__list div, .vendor, .lab, .next a`;
+    let node = null, box = null, leans = false, x = 0, y = 0, queued = false;
+
+    function leave() {
+      if (node && leans) ['--mx', '--my'].forEach((name) => node.style.removeProperty(name)); // the spring takes it back
+      node = null;
+    }
+    function shine() {
+      queued = false;
+      if (!node) return;
+      const px = x - box.left, py = y - box.top;
+      node.style.setProperty('--x', `${px.toFixed(1)}px`);
+      node.style.setProperty('--y', `${py.toFixed(1)}px`);
+      if (!leans) return;
+      node.style.setProperty('--mx', `${((px / box.width - 0.5) * 12).toFixed(1)}px`);
+      node.style.setProperty('--my', `${((py / box.height - 0.5) * 9).toFixed(1)}px`);
+    }
+    function point(e) {
+      const next = e.target instanceof Element ? e.target.closest(LIT) : null;
+      if (next !== node || !box) {
+        if (next !== node) leave();
+        node = next;
+        if (!node) return;
+        box = node.getBoundingClientRect(); // before it moves, so it never runs after itself
+        leans = !still && e.pointerType === 'mouse' && node.matches(LEAN);
+      }
+      x = e.clientX; y = e.clientY;
+      if (!queued) { queued = true; requestAnimationFrame(shine); }
+    }
+    document.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') point(e); }, { passive: true });
+    document.addEventListener('pointerdown', point, { passive: true }); // a finger: the light starts under it
+    root.addEventListener('pointerleave', leave);
+    addEventListener('scroll', () => { leave(); box = null; }, { passive: true });
   }
 
   /* ---------- Hero: the portrait inside its perimeter ----------
@@ -277,7 +379,7 @@
       const [app, allowed] = TRAFFIC[sent++ % TRAFFIC.length];
       packets.push({ app, allowed: !!allowed, angle, at: start, state: 'in', life: 0, asked: false });
       if (packets.length > 12) packets.shift();
-      return packets.at(-1);
+      return packets[packets.length - 1];
     }
     function decide(p) {
       waves.push({ port: ((p.angle / TURN) * PORTS + PORTS) % PORTS, t: 0, ok: p.allowed });
@@ -661,7 +763,7 @@
       let at = from;
       async function move(points, ms, dot = packet) {
         const anim = dot.animate([at, ...points].map((p) => ({ transform: place(p) })), { duration: ms, easing: 'cubic-bezier(.45, 0, .3, 1)', fill: 'forwards' });
-        at = points.at(-1);
+        at = points[points.length - 1];
         await anim.finished.catch(() => {});
       }
 
@@ -799,7 +901,11 @@
       more.setAttribute('aria-expanded', String(expanded));
       more.textContent = expanded ? TEXT.featured : showAll;
     }
-    buttons.forEach((b) => b.addEventListener('click', () => { filter = b.dataset.filter; render(); }));
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      filter = b.dataset.filter;
+      render();
+      b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: still ? 'auto' : 'smooth' }); // the bar slides on phones
+    }));
     search.addEventListener('input', render);
     clear.addEventListener('click', () => { search.value = ''; filter = 'all'; render(); search.focus(); });
     more.addEventListener('click', () => {
@@ -915,48 +1021,32 @@
     });
   }
 
-  /* ---------- Contact: the sheet of glass around the form ----------
-     The ring behind it turns while the page scrolls. The edge of the sheet bends what is behind
-     it, as a lens does: a picture of the slope of the edge (red: left or right, green: up or
-     down) tells an SVG filter how far to move each point. The filter works on a copy of the ring
-     inside the sheet, not as a backdrop-filter: Chrome draws that one wrong as soon as a part of
-     the sheet is outside the screen. Tested in Chromium only, so Safari and Firefox keep the
-     blur of the CSS. */
-  function setupGlass() {
-    const sheet = $('#contactForm');
-    const stage = $('.stage');
-    const lensed = navigator.userAgentData && !matchMedia('(prefers-reduced-transparency: reduce)').matches; // Chromium only
-    // On a phone the lens would be worked out again for every step of the ring, which slows the scrolling.
-    if (!still && (mouse || !lensed)) onScroll(() => {
-      const { top, bottom } = stage.getBoundingClientRect();
-      if (bottom > -200 && top < innerHeight + 200) stage.style.setProperty('--turn', `${(top / 9).toFixed(2)}deg`);
-    });
-
-    if (!lensed) return;
-    const EDGE = 26, PULL = 44; // px: how wide the bent edge is, and how far it moves a point
+  /* ---------- Glass that bends what is behind it ----------
+     A picture of the slope of the edge (red: left or right, green: up or down) tells an SVG filter
+     how far to move each point. Tested in Chromium only, so Safari and Firefox keep the blur of
+     the CSS. `done` runs when the filter fits the size of the sheet. */
+  const bends = () => navigator.userAgentData && !matchMedia('(prefers-reduced-transparency: reduce)').matches;
+  function setupLens(id, sheet, edge, pull, done) {
     const shape = (name, set) => {
       const node = document.createElementNS('http://www.w3.org/2000/svg', name);
       for (const [k, v] of Object.entries(set)) node.setAttribute(k, v);
       return node;
     };
     const map = shape('feImage', { x: 0, y: 0, preserveAspectRatio: 'none', result: 'slope' });
-    const lens = shape('filter', { id: 'glassLens', x: 0, y: 0, filterUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' });
+    const lens = shape('filter', { id, x: 0, y: 0, filterUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' });
     const box = shape('svg', { class: 'sprite', 'aria-hidden': 'true' });
-    lens.append(map, shape('feDisplacementMap', { in: 'SourceGraphic', in2: 'slope', scale: PULL, xChannelSelector: 'R', yChannelSelector: 'G' }));
+    lens.append(map, shape('feDisplacementMap', { in: 'SourceGraphic', in2: 'slope', scale: pull, xChannelSelector: 'R', yChannelSelector: 'G' }));
     box.append(lens);
     document.body.append(box);
-    const scene = el('div', { class: 'ask__scene' }, $('.stage__ring').cloneNode(true));
-    sheet.prepend(el('div', { class: 'ask__lens', 'aria-hidden': 'true' }, scene));
-    sheet.classList.add('has-lens');
     const canvas = document.createElement('canvas');
 
     function grind() {
       const width = sheet.offsetWidth, height = sheet.offsetHeight;
-      if (!width || !height) return;
+      if (!width || !height || (canvas.width === width && canvas.height === height)) return;
       canvas.width = width; canvas.height = height;
       const ctx = canvas.getContext('2d');
       const picture = ctx.createImageData(width, height);
-      const radius = parseFloat(getComputedStyle(sheet).borderTopLeftRadius);
+      const radius = Math.min(parseFloat(getComputedStyle(sheet).borderTopLeftRadius), width / 2, height / 2);
       for (let y = 0, i = 0; y < height; y++) {
         for (let x = 0; x < width; x++, i += 4) {
           // The way from the middle to this point, and how deep inside the edge it lies.
@@ -964,7 +1054,7 @@
           const qx = Math.abs(px) - width / 2 + radius, qy = Math.abs(py) - height / 2 + radius;
           const corner = qx > 0 && qy > 0;
           const far = corner ? Math.hypot(qx, qy) : Math.max(qx, qy);
-          const bend = Math.min(Math.max(1 - (radius - far) / EDGE, 0), 1) ** 2;
+          const bend = Math.min(Math.max(1 - (radius - far) / edge, 0), 1) ** 2;
           const nx = corner ? qx / far : qx > qy ? 1 : 0, ny = corner ? qy / far : qx > qy ? 0 : 1;
           picture.data[i] = 128 - Math.sign(px) * nx * bend * 127;
           picture.data[i + 1] = 128 - Math.sign(py) * ny * bend * 127;
@@ -975,9 +1065,37 @@
       ctx.putImageData(picture, 0, 0);
       [lens, map].forEach((node) => { node.setAttribute('width', width); node.setAttribute('height', height); });
       map.setAttribute('href', canvas.toDataURL());
-      scene.style.filter = 'blur(2.5px) url(#glassLens)';
+      done();
     }
     new ResizeObserver(grind).observe(sheet);
+  }
+
+  /** The bar bends the page that passes behind it. It is always whole on the screen, so the filter
+      can work as a backdrop-filter here. With a mouse only: a phone needs its power for scrolling. */
+  function setupBarGlass() {
+    if (!mouse || !bends()) return;
+    setupLens('barLens', $('.nav__inner'), 20, 34, () => $('.nav').classList.add('has-lens'));
+  }
+
+  /** Contact: the sheet of glass around the form. The ring behind it turns while the page scrolls,
+      and the edge of the sheet bends it. The filter works on a copy of the ring inside the sheet, not
+      as a backdrop-filter: Chrome draws that one wrong as soon as a part of the sheet is outside the
+      screen. */
+  function setupGlass() {
+    const sheet = $('#contactForm');
+    const stage = $('.stage');
+    const lensed = bends();
+    // On a phone the lens would be worked out again for every step of the ring, which slows the scrolling.
+    if (!still && (mouse || !lensed)) onScroll(() => {
+      const { top, bottom } = stage.getBoundingClientRect();
+      if (bottom > -200 && top < innerHeight + 200) stage.style.setProperty('--turn', `${(top / 9).toFixed(2)}deg`);
+    });
+
+    if (!lensed) return;
+    const scene = el('div', { class: 'ask__scene' }, $('.stage__ring').cloneNode(true));
+    sheet.prepend(el('div', { class: 'ask__lens', 'aria-hidden': 'true' }, scene));
+    sheet.classList.add('has-lens');
+    setupLens('glassLens', sheet, 26, 44, () => { scene.style.filter = 'blur(2.5px) url(#glassLens)'; });
   }
 
   /* ---------- Visitor counter: Vercel Web Analytics, no cookies ----------
@@ -987,7 +1105,7 @@
   }
 
   /* ---------- Start: one failing feature must not stop the others ---------- */
-  const everywhere = [setupTheme, setupVisitorCounter, setupCharts, setupProgress];
+  const everywhere = [setupTheme, setupVisitorCounter, setupCharts, setupProgress, setupDrops, setupFeel, setupBarGlass];
   const homeOnly = [
     setupMenu, setupContactForm, setupGlass, setupCertificates, setupCredentials, setupFirewall,
     setupPerimeter, setupRole, setupLocalTime, setupStrips, setupReveal, setupCounters, setupScrollSpy
