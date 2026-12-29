@@ -1,37 +1,37 @@
 <!--
-title: ستة اكتشافات في Splunk لسجلات FortiGate
-description: عمليات بحث في Splunk تكشف مسح المنافذ، ومحاولات من DMZ، وتخمين كلمة مرور المدير، ورفع بيانات كبير، وتغيير سياسة، واتصالًا منتظمًا، مع سجلات واختبارات.
+title: ست قواعد كشف في Splunk لسجلات FortiGate
+description: عمليات بحث في Splunk تكشف Port Scan، ومحاولات استكشاف من DMZ، وتخمين كلمة مرور admin، ورفع بيانات كبيرًا، وتغيير السياسات، واتصال Beacon، مع سجلات تجريبية واختبارات.
 -->
-    <p class="page__lead">ست عمليات بحث تحوّل سجلات FortiGate إلى تنبيهات، ويوم من السجلات فيه ستة هجمات مخفية، واختبارات تثبت أن كل بحث يجد هجومه ولا شيء غيره.</p>
+    <p class="page__lead">ست عمليات بحث (Searches) تحوّل سجلات FortiGate إلى تنبيهات، وسجلات تجريبية ليوم كامل أخفيتُ فيها ستة هجمات، واختبارات تثبت أن كل بحث يكشف الهجوم الخاص به ولا شيء غيره.</p>
     <dl class="facts">
-      <div><dt>ما هو</dt><dd>معمل اكتشاف</dd></div>
-      <div><dt>متى</dt><dd>ديسمبر ٢٠٢٦</dd></div>
+      <div><dt>النوع</dt><dd>معمل لكشف الهجمات</dd></div>
+      <div><dt>التاريخ</dt><dd>ديسمبر ٢٠٢٦</dd></div>
       <div><dt>الأدوات</dt><dd>Splunk SPL وPython وصيغة سجلات FortiGate</dd></div>
       <div><dt>الترخيص</dt><dd>MIT، مفتوح المصدر</dd></div>
     </dl>
     <figure class="figure">
       {{chart}}
-      <figcaption>عدد أحداث السجل كل ٣٠ دقيقة يوم ٢٠ ديسمبر ٢٠٢٦. الأعمدة من D1 إلى D6 فيها هجوم. وكل الأحداث، وعددها ١٬٢٤٤، مُختلقة.</figcaption>
+      <figcaption>عدد أحداث السجل كل ٣٠ دقيقة يوم ٢٠ ديسمبر ٢٠٢٦. الأعمدة المُعلّمة من D1 إلى D6 تحتوي على هجوم. وجميع الأحداث، وعددها ١٬٢٤٤، بيانات تجريبية غير حقيقية.</figcaption>
     </figure>
     <section class="part">
       <h2>المشكلة</h2>
       <div>
-        <p>يكتب الجدار الناري آلاف الأسطر يوميًا، وكلها تقريبًا طبيعية. ولا يفيد التنبيه إلا إذا وجد الأسطر القليلة المهمة دون سيل من الإنذارات الكاذبة.</p>
+        <p>يكتب الجدار الناري آلاف الأسطر يوميًا، ومعظمها نشاط طبيعي. ولا يفيد التنبيه إلا إذا التقط الأسطر القليلة المهمة دون سيل من الإنذارات الكاذبة (False Positives).</p>
       </div>
     </section>
     <section class="part">
-      <h2>الاكتشافات</h2>
+      <h2>قواعد الكشف</h2>
       <div>
-        <div class="scroll" role="region" aria-label="الاكتشافات" tabindex="0">
+        <div class="scroll" role="region" aria-label="قواعد الكشف" tabindex="0">
           <table role="table">
-            <thead role="rowgroup"><tr role="row"><th role="columnheader">الرمز</th><th role="columnheader">ما يكشفه</th><th role="columnheader">الحد</th><th role="columnheader">MITRE ATT&amp;CK</th></tr></thead>
+            <thead role="rowgroup"><tr role="row"><th role="columnheader">الرمز</th><th role="columnheader">ما تكشفه</th><th role="columnheader">حد التنبيه</th><th role="columnheader">MITRE ATT&amp;CK</th></tr></thead>
             <tbody role="rowgroup">
-              <tr role="row"><td role="cell">D1</td><td role="cell">مسح منافذ من الإنترنت</td><td role="cell">١٥ منفذًا في ٥ دقائق</td><td role="cell">T1595 Active Scanning</td></tr>
-              <tr role="row"><td role="cell">D2</td><td role="cell">خادم في DMZ يستكشف شبكة المكتب</td><td role="cell">٣ أهداف في ١٠ دقائق</td><td role="cell">T1046 Network Service Discovery</td></tr>
-              <tr role="row"><td role="cell">D3</td><td role="cell">تخمين كلمة مرور المدير</td><td role="cell">٥ محاولات فاشلة ثم دخول ناجح في ١٥ دقيقة</td><td role="cell">T1110 Brute Force</td></tr>
-              <tr role="row"><td role="cell">D4</td><td role="cell">رفع بيانات كبير إلى عنوان خارجي واحد</td><td role="cell">٥٠٠ ميجابايت في ساعة</td><td role="cell">T1048 Exfiltration Over Alternative Protocol</td></tr>
-              <tr role="row"><td role="cell">D5</td><td role="cell">تغيير في سياسة الجدار الناري</td><td role="cell">كل تغيير، وبدرجة عالية إن فتح «الكل»</td><td role="cell">T1686.002 Network Device Firewall</td></tr>
-              <tr role="row"><td role="cell">D6</td><td role="cell">اتصال منتظم بعنوان خارجي واحد</td><td role="cell">١٢ اتصالًا بتفاوت ١٠٪</td><td role="cell">T1071 Application Layer Protocol</td></tr>
+              <tr role="row"><td role="cell">D1</td><td role="cell">عملية Port Scan من الإنترنت</td><td role="cell">١٥ منفذًا خلال ٥ دقائق</td><td role="cell">T1595 Active Scanning</td></tr>
+              <tr role="row"><td role="cell">D2</td><td role="cell">خادم في DMZ يستكشف شبكة المكتب</td><td role="cell">٣ أهداف خلال ١٠ دقائق</td><td role="cell">T1046 Network Service Discovery</td></tr>
+              <tr role="row"><td role="cell">D3</td><td role="cell">تخمين كلمة مرور حساب admin</td><td role="cell">٥ محاولات فاشلة ثم دخول ناجح خلال ١٥ دقيقة</td><td role="cell">T1110 Brute Force</td></tr>
+              <tr role="row"><td role="cell">D4</td><td role="cell">رفع كمية كبيرة من البيانات إلى عنوان خارجي واحد</td><td role="cell">٥٠٠ ميجابايت خلال ساعة</td><td role="cell">T1048 Exfiltration Over Alternative Protocol</td></tr>
+              <tr role="row"><td role="cell">D5</td><td role="cell">تغيير في سياسات الجدار الناري</td><td role="cell">كل تغيير، وبخطورة عالية إذا سمح للكل (all)</td><td role="cell">T1686.002 Network Device Firewall</td></tr>
+              <tr role="row"><td role="cell">D6</td><td role="cell">اتصال منتظم (Beacon) بعنوان خارجي واحد</td><td role="cell">١٢ اتصالًا بتفاوت زمني (Jitter) قدره ١٠٪</td><td role="cell">T1071 Application Layer Protocol</td></tr>
             </tbody>
           </table>
         </div>
@@ -39,9 +39,9 @@ description: عمليات بحث في Splunk تكشف مسح المنافذ، و
       </div>
     </section>
     <section class="part">
-      <h2>شرح بحث واحد</h2>
+      <h2>مثال: كيف يعمل البحث D3</h2>
       <div>
-        <p>يعدّ البحث D3 محاولات دخول المدير الفاشلة من كل عنوان خلال آخر ١٥ دقيقة، ثم يُبقي فقط الدخول الناجح الذي سبقته خمس محاولات فاشلة أو أكثر. المحاولات الفاشلة وحدها ضجيج، أما نجاح بعدها فمعناه أن أحدًا قد دخل.</p>
+        <p>يحسب البحث D3 محاولات الدخول الفاشلة إلى حساب admin من كل عنوان خلال آخر ١٥ دقيقة، ثم لا يُبقي إلا الدخول الناجح الذي سبقته خمس محاولات فاشلة أو أكثر. المحاولات الفاشلة وحدها مجرد ضجيج، أما نجاح الدخول بعدها فيعني أن شخصًا ما قد دخل بالفعل.</p>
         <pre class="code" dir="ltr" tabindex="0"><code>`fgt_logs` type="event" logid IN ("0100032001", "0100032002")
 | sort 0 _time
 | streamstats time_window=15m
@@ -54,22 +54,22 @@ description: عمليات بحث في Splunk تكشف مسح المنافذ، و
       <h2>الاختبار</h2>
       <div>
         <ul>
-          <li>كل هجوم يطلق تنبيهه وحده.</li>
-          <li>عشرون يومًا عاديًا مختلفًا لا تطلق أي تنبيه. وفيها أحداث تشبه الهجمات: نسخة احتياطية ليلية أكبر من حد الرفع، ومزامنة وقت منتظمة كالاتصال المشبوه، ومدير يخطئ في كلمة مروره.</li>
-          <li>في بحثَي المسح وكلمة المرور، يبقى الحدث الواحد تحت الحد صامتًا، ويطلق الحد نفسه التنبيه.</li>
+          <li>كل هجوم يطلق التنبيه الخاص به فقط.</li>
+          <li>عشرون يومًا طبيعيًا مختلفًا لا تطلق أي تنبيه، مع أن فيها أحداثًا تشبه الهجمات: نسخة احتياطية ليلية أكبر من حد الرفع، ومزامنة للوقت منتظمة مثل اتصال Beacon، ومسؤول شبكة يخطئ في كتابة كلمة مروره.</li>
+          <li>في قاعدتَي Port Scan وكلمة المرور، لا ينطلق التنبيه إذا قلّ العدد عن الحد بحدث واحد، وينطلق عند بلوغ الحد نفسه.</li>
         </ul>
-        <p>وشُغّلت عمليات البحث أيضًا في Splunk Enterprise 10.9، فأطلقت التنبيهات الستة نفسها على السجل التجريبي، ولم تطلق أي تنبيه في ثلاثة أيام عادية.</p>
-        <p>يعمل المنطق نفسه في Python، ويقرأ حدوده من الملف الذي يستخدمه Splunk، فتعمل الاختبارات دون Splunk.</p>
+        <p>وشُغّلت عمليات البحث أيضًا في Splunk Enterprise 10.9، فأطلقت التنبيهات الستة نفسها على السجل التجريبي، ولم تطلق أي تنبيه في ثلاثة أيام طبيعية.</p>
+        <p>يعمل المنطق نفسه في Python، ويقرأ الحدود من الملف الذي يستخدمه Splunk، لذلك تعمل الاختبارات دون الحاجة إلى Splunk.</p>
       </div>
     </section>
     <section class="part">
-      <h2>الحدود</h2>
+      <h2>حدود المشروع</h2>
       <div>
         <ul>
-          <li><strong>السجلات مُختلَقة.</strong> لم تُشغَّل عمليات البحث على سجلات شبكة حقيقية.</li>
-          <li>المهاجم الصبور يبقى تحت كل حد. ويجب ضبط الأرقام على الحركة الطبيعية لكل شبكة.</li>
-          <li>يحتاج D1 وD2 إلى أن يسجّل الجدار الناري ما يمنعه المنع الضمني.</li>
+          <li><strong>السجلات تجريبية.</strong> لم تُشغَّل عمليات البحث على سجلات شبكة حقيقية.</li>
+          <li>المهاجم الصبور يبقى تحت كل الحدود، لذلك يجب ضبط الأرقام وفق النشاط الطبيعي لكل شبكة.</li>
+          <li>تحتاج D1 وD2 إلى أن يسجّل الجدار الناري الاتصالات التي يمنعها Implicit Deny.</li>
         </ul>
       </div>
     </section>
-    <p class="page__actions"><a class="btn btn--primary" href="https://github.com/Mohamed-Qurtam/My_Portfolio/tree/main/labs/fortigate-splunk-detections" target="_blank" rel="noopener noreferrer">الكود على GitHub{{ext}}</a></p>
+    <p class="page__actions"><a class="btn btn--primary" href="https://github.com/Mohamed-Qurtam/My_Portfolio/tree/main/labs/fortigate-splunk-detections" target="_blank" rel="noopener noreferrer">شاهد الكود على GitHub{{ext}}</a></p>

@@ -46,8 +46,8 @@ const PAGES = [
 ];
 
 const WORDS = {
-  en: { name: 'Mohamed Qurtam', site: 'Mohamed Qurtam — Portfolio', locale: 'en_US', image: 'og-card-v5.jpg', skip: 'Skip to content', home: 'MQurtam, home page', menu: 'Pages', projects: 'Projects', notes: 'Notes', cv: 'CV', other: 'العربية', otherShort: 'ع', theme: 'Toggle light and dark theme', back: 'All projects', backHome: 'Home', contact: 'Get in touch', foot: '&copy; 2026 Mohamed Qurtam · Network &amp; Security Engineer', chart: 'Log events every 30 minutes on 20 December 2026. The six attacks are marked D1 to D6.', events: 'events' },
-  ar: { name: 'محمد قرطام', site: 'محمد قرطام — Portfolio', locale: 'ar_EG', image: 'og-card-ar-v4.jpg', skip: 'تخطَّ إلى المحتوى', home: 'MQurtam، الصفحة الرئيسية', menu: 'الصفحات', projects: 'المشاريع', notes: 'ملاحظات تقنية', cv: 'السيرة', other: 'English', otherShort: 'EN', theme: 'تبديل الوضع الفاتح والداكن', back: 'كل المشاريع', backHome: 'الرئيسية', contact: 'تواصل معي', foot: '&copy; ٢٠٢٦ محمد قرطام · مهندس شبكات وأمن سيبراني', chart: 'عدد أحداث السجل كل ٣٠ دقيقة يوم ٢٠ ديسمبر ٢٠٢٦. الهجمات الستة مُعلّمة من D1 إلى D6.', events: 'حدثًا' }
+  en: { name: 'Mohamed Qurtam', site: 'Mohamed Qurtam — Portfolio', locale: 'en_US', image: 'og-card-v5.jpg', skip: 'Skip to content', home: 'MQurtam, home page', menu: 'Pages', projects: 'Projects', notes: 'Notes', cv: 'CV', footCv: 'CV', other: 'العربية', otherShort: 'ع', theme: 'Toggle light and dark theme', back: 'All projects', backHome: 'Home', contact: 'Get in touch', foot: '&copy; 2026 Mohamed Qurtam · Network &amp; Security Engineer', chart: 'Log events every 30 minutes on 20 December 2026. The six attacks are marked D1 to D6.', events: () => 'events' },
+  ar: { name: 'محمد قرطام', site: 'محمد قرطام — Portfolio', locale: 'ar_EG', image: 'og-card-ar-v4.jpg', skip: 'تخطَّ إلى المحتوى', home: 'MQurtam، الصفحة الرئيسية', menu: 'الصفحات', projects: 'المشاريع', notes: 'ملاحظات تقنية', cv: 'CV', footCv: 'السيرة الذاتية (بالإنجليزية)', other: 'English', otherShort: 'EN', theme: 'تبديل الوضع الفاتح والداكن', back: 'كل المشاريع', backHome: 'الرئيسية', contact: 'تواصل معي', foot: '&copy; ٢٠٢٦ محمد قرطام · مهندس شبكات وأمن سيبراني', chart: 'عدد أحداث السجل كل ٣٠ دقيقة يوم ٢٠ ديسمبر ٢٠٢٦. الهجمات الستة مُعلّمة من D1 إلى D6.', events: (n) => (n % 100 >= 3 && n % 100 <= 10 ? 'أحداث' : n % 100 > 10 ? 'حدثًا' : 'حدث') }
 };
 
 const NEXT = { en: 'Next project', ar: 'المشروع التالي' };
@@ -70,7 +70,7 @@ function chart(lang, wide) {
   const bars = counts.map((n, i) => {
     const time = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`;
     const names = marked.get(i);
-    return `<rect${names ? ' class="is-alert"' : ''} x="${f(i * step + 1)}" y="${f(y(n))}" width="${f(step - 2)}" height="${f(floor - y(n))}" rx="1"><title>${digits(time, lang)}: ${digits(n, lang)} ${WORDS[lang].events}${names ? `. ${names.map((name) => `${name}: ${finds[name]}`).join('. ')}` : ''}</title></rect>`;
+    return `<rect${names ? ' class="is-alert"' : ''} x="${f(i * step + 1)}" y="${f(y(n))}" width="${f(step - 2)}" height="${f(floor - y(n))}" rx="1"><title>${digits(time, lang)}: ${digits(n, lang)} ${WORDS[lang].events(n)}${names ? `. ${names.map((name) => `${name}: ${finds[name]}`).join('. ')}` : ''}</title></rect>`;
   });
   // Two alerts in one bar, or in neighbouring bars, are stacked over the tallest bar the text covers.
   const above = (i) => y(Math.max(...counts.slice(Math.max(0, i - 1), i + 2))) - 4;
@@ -186,7 +186,7 @@ ${body.trimEnd().replace(/\{\{chart\}\}/g, () => chart(lang, true)).replace(/\{\
         <ul class="footer__links" role="list">
           <li><a href="${home}#projects">${t.projects}</a></li>
           <li><a href="${lang === 'ar' ? '/ar/notes' : '/notes'}">${t.notes}</a></li>
-          <li><a href="/cv"${lang === 'ar' ? ' hreflang="en"' : ''}>${t.cv}</a></li>
+          <li><a href="/cv"${lang === 'ar' ? ' hreflang="en"' : ''}>${t.footCv}</a></li>
           <li><a href="${home}#contact">${t.contact}</a></li>
         </ul>
         <p class="footer__copy">${t.foot}</p>

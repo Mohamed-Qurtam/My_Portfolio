@@ -1,6 +1,6 @@
 # Design system
 
-Applies to version 5.4.0 of every page. Every token lives at the top of `index.css`.
+Applies to version 5.5.0 of every page. Every token lives at the top of `index.css`.
 
 **Idea:** verify, don't trust. A claim on the page links to the certificate, job or project behind it.
 
@@ -21,7 +21,7 @@ Applies to version 5.4.0 of every page. Every token lives at the top of `index.c
 | `--line` | `#1f3a32` | `#cbdad3` | Dividers |
 | `--control-line` | `#587469` | `#748c83` | Button and field outlines |
 
-Contact is a deep green band (`#0a4431`), the same in both themes. `.contact` brings its own set of tokens for it.
+The contact form is a deep green square (`#0a4431`), the same in both themes. `.ask` brings its own set of tokens for it. The rest of Contact has the background of the page.
 
 The light theme says `color-scheme: only light`, in `index.css` and in a meta tag set by `theme.js` and `index.js`. Without `only`, Safari 27.3 and later (Adaptive Dark Mode) and Chrome on Android may darken it into a grey page with unreadable text.
 
@@ -43,6 +43,7 @@ White on `--deny-fill`: 4.90 / 5.88.
 - **Martian Mono** (400–600) only for addresses, packet names, searches and tool output.
 - **Alexandria** (400–800) on the Arabic page: its wide letters match the wide cut. Letter-spacing is 0 there because tracking breaks joined letters.
 - The licences are in `fonts/licences/`.
+- Arabic text: a technical term stays in English when its Arabic translation is not clear to a reader in the field (Port Scan, Switching, Implicit Deny, Security Profiles). Words with a clear Arabic meaning are in Arabic (الجدار الناري، الخوادم، السجلات).
 - Smallest text is 12px. Paragraphs stop at about 66 characters. Labels are in sentence case.
 
 ## Layout
@@ -67,7 +68,7 @@ White on `--deny-fill`: 4.90 / 5.88.
 | Progress | `.nav__progress`, `.to-top`, `.timeline::after` | The line under the bar and the ring of the "Back to top" button show how much of the page is read. The lines beside the jobs grow down to 60% of the height of the screen. All three are set by `setupProgress`. Do not use CSS scroll timelines for them: Safari on the iPhone left the line under the bar near its start. |
 | Next project | `.next` | The last thing on a project page. Added by `scripts/build-pages.js`, in the order of `PAGES`. |
 | Footer links | `.footer__links` | The same places on every page. On a phone this is the way from one project page to the others. |
-| Contact form | `.ask` | Hidden until JS runs. It opens the visitor's own email app or WhatsApp and does not keep the message. Fields with only spaces count as empty. After "Open in email" a line gives the address, in case no app opened. |
+| Contact form | `.ask` | A square with smooth corners beside the headline; the message field takes the height that is left. In one column (56.25em) it is as tall as its content. Hidden until JS runs. It opens the visitor's own email app or WhatsApp and does not keep the message. Fields with only spaces count as empty. After "Open in email" a line gives the address, in case no app opened. |
 | Lists | `.skill`, `.repo-card`, `.cert` | Rows with a line between them, not boxes. |
 | Proof link | `a[data-find]` | Opens the certificate list searched for that word. The number is checked by `npm test`. |
 | Moving strips | `[data-marquee]` | They move all the time, on every device (`setupStrips`). Every item has its own small animation and comes back at the end when it has left at the start. Do not animate the whole row instead: it is too large for the graphics memory of a phone, and badges go blank. A mouse over the strip, a finger on it or the keyboard focus holds it, and a finger can push it. `.moves` on `<html>` means motion is allowed; without it the items stand in a grid. |
