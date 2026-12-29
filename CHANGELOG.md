@@ -4,6 +4,18 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## [5.5.0] - 2026-12-29
+
+### Arabic
+- Every Arabic text is edited: the home page, the project pages, the notes, the firewall demo and the messages of the site. Sentences translated word for word are written again in natural Arabic.
+- Technical terms with no clear Arabic word stay in English: Port Scan, Switching, Virtual Routers, Security Zones, Implicit Deny, Security Profiles, SYN Flood and others.
+- The log chart counts correctly in Arabic ("٧ أحداث", "١٣ حدثًا"), before "حدثًا" for every number.
+
+### Contact
+- The green is now only the square that holds the form, with smooth round corners. The rest of the section has the background of the page.
+
+---
+
 ## [5.4.0] - 2026-12-29
 
 ### Faster

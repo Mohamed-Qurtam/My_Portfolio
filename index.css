@@ -104,7 +104,7 @@ strong { font-weight: 600; color: var(--text); }
 .section__title { font-size: clamp(1.875rem, 4.7vw, 3.75rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.04; margin-block-end: clamp(1.75rem, 4vw, 3.25rem); }
 .section__title:has(+ .section__lead) { margin-block-end: 1rem; }
 /* Full-width background; the content keeps the page width. */
-.projects, .contact { max-width: none; padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2)); background: var(--band); }
+.projects { max-width: none; padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2)); background: var(--band); }
 .section__lead { max-width: 62ch; color: var(--text-2); font-size: 1.0625rem; margin-block-end: clamp(1.75rem, 3vw, 2.5rem); }
 .subhead { font-size: clamp(1.25rem, 2.1vw, 1.625rem); font-weight: 700; letter-spacing: -.02em; margin-block: clamp(2.75rem, 6vw, 4.5rem) 1.5rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; padding: .7rem 1.5rem; border: 1px solid transparent; border-radius: 99px; font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color .2s, border-color .2s, color .2s, transform .2s var(--ease); }
@@ -440,15 +440,9 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 .js .certs.is-short .cert:not([data-featured]) { display: none; }
 
 /* ---------- Contact ---------- */
-/* The page ends on a deep green band, the same in both themes: it brings its own tokens. */
-.contact {
-  --bg: #0a4431; --surface: #07301f; --text: #f4fbf7; --text-2: #c5e2d5; --text-3: #a9cdbd;
-  --accent: #6be8b6; --accent-hover: #93f2cd; --on-accent: #03150d; --line: #1f6349; --control-line: #75ab95; --tint: rgb(107 232 182 / .16);
-  background: var(--bg); color: var(--text);
-}
 .contact .section__title { font-size: 1.125rem; font-weight: 600; letter-spacing: 0; margin-block-end: 1rem; }
 .contact__grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
-.contact__grid > :first-child { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: repeat(2, auto) 1fr; gap: .75rem clamp(2rem, 6vw, 5rem); }
+.contact__grid > :first-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, auto) 1fr; gap: .75rem clamp(2rem, 6vw, 5rem); }
 .contact__headline { font-size: clamp(2.75rem, 7.6vw, 7rem); font-weight: 800; letter-spacing: -.045em; line-height: .94; margin-inline-start: -.04em; }
 .contact__intro { max-width: 34ch; margin-block-start: 1.25rem; color: var(--text-2); font-size: 1.1875rem; }
 .knob-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.75rem 1rem; padding-block-start: clamp(2rem, 4vw, 3rem); border-block-start: 1px solid var(--line); }
@@ -466,7 +460,16 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
 .knob:focus-visible { outline: none; }
 .knob:focus-visible .knob__dial { outline: 3px solid var(--accent); outline-offset: 4px; }
 
-.ask { display: grid; grid-area: 1 / 2 / span 3; align-content: start; gap: .4rem; }
+/* The form is a deep green square, the same in both themes: it brings its own tokens. The
+   message field takes the height that is left; the square grows if its content needs more. */
+.ask {
+  --bg: #0a4431; --surface: #07301f; --text: #f4fbf7; --text-2: #c5e2d5;
+  --accent: #6be8b6; --accent-hover: #93f2cd; --on-accent: #03150d; --control-line: #75ab95; --tint: rgb(107 232 182 / .16);
+  display: grid; grid-area: 1 / 2 / span 3; grid-template-rows: repeat(3, auto) minmax(7.5rem, 1fr); align-self: start; gap: .4rem;
+  aspect-ratio: 1; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 2rem; background: var(--bg); color: var(--text);
+}
+/* Where the browser can, the corners flow into the sides instead of starting at a point. */
+@supports (corner-shape: squircle) { .ask { border-radius: 3.25rem; corner-shape: superellipse(1.4); } }
 .ask label { font-weight: 600; font-size: .9375rem; }
 .ask :is(input, textarea) { width: 100%; min-height: 48px; margin-block-end: .6rem; padding: .7rem 1rem; border: 1px solid var(--control-line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
 .ask__send { display: flex; flex-wrap: wrap; gap: .75rem; }
@@ -648,7 +651,7 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
   .facts { grid-template-columns: 1fr 1fr; }
   .contact__intro { margin-block-start: .5rem; }
   .contact__headline { font-size: clamp(2.75rem, 12vw, 7rem); }
-  .ask { grid-area: auto; margin-block-start: 1.25rem; }
+  .ask { grid-area: auto; aspect-ratio: auto; margin-block-start: 1.25rem; }
   .about__meta { grid-template-columns: 1fr 1fr; }
   .glance__list, .legend dl { grid-template-columns: 1fr 1fr; }
   .timeline-item { grid-template-columns: minmax(0, 1fr); }
@@ -794,7 +797,7 @@ html:not(.js) .guard__disc { outline: 2px dashed var(--control-line); outline-of
   .nav, .hero__canvas, .hero__actions, .hero__socials, .hero__photo-col, .chart__tools, #localTime span, .sim__controls, .sim__verdict, .finder, .legend summary, .filters, .certs-more, .marquee, .subhead:has(+ .marquee), .next, .footer__links, .to-top, .skip-link, .ask, .page__back, .page__actions { display: none !important; }
   .hero__grid, .sim { display: block; min-height: 0; }
   .hero__name, .contact__headline { font-size: 3rem; }
-  .projects, .contact { background: none; }
+  .projects { background: none; }
   .glance { background: none; color: #000; border: 1px solid var(--line); }
   .section { padding-block: 1.25rem; }
   .js .will-rise { opacity: 1; transform: none; }
