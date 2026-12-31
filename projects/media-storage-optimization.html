@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Built from content/pages by scripts/build-pages.js. Edit the source, not this file. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script src="/assets/theme.js?v=6501b33c54"></script>
+  <link rel="preload" href="/fonts/qurtam-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=325c005df1">
+  <script src="/assets/site.js?v=8c1b5870d6" defer></script>
+  <title>Storage and network optimisation for video editing — Mohamed Qurtam</title>
+  <meta name="description" content="Diagnosing slow network writes and editing stutter at a media production company: a QNAP NAS, a Cisco Catalyst 9300 and Mac editing workstations.">
+  <meta name="author" content="Mohamed Ahmed Qurtam">
+  <link rel="canonical" href="https://qurtamportfolio.vercel.app/projects/media-storage-optimization">
+  <link rel="alternate" hreflang="en" href="https://qurtamportfolio.vercel.app/projects/media-storage-optimization">
+  <link rel="alternate" hreflang="ar" href="https://qurtamportfolio.vercel.app/ar/projects/media-storage-optimization">
+  <link rel="alternate" hreflang="x-default" href="https://qurtamportfolio.vercel.app/projects/media-storage-optimization">
+  <meta property="og:title" content="Storage and network optimisation for video editing">
+  <meta property="og:description" content="Diagnosing slow network writes and editing stutter at a media production company: a QNAP NAS, a Cisco Catalyst 9300 and Mac editing workstations.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://qurtamportfolio.vercel.app/projects/media-storage-optimization">
+  <meta property="og:site_name" content="Mohamed Qurtam — Portfolio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://qurtamportfolio.vercel.app/images/og-card-v8.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Storage and network optimisation for video editing","author":{"@id":"https://qurtamportfolio.vercel.app/#person","@type":"Person","name":"Mohamed Qurtam","url":"https://qurtamportfolio.vercel.app/"},"description":"Diagnosing slow network writes and editing stutter at a media production company: a QNAP NAS, a Cisco Catalyst 9300 and Mac editing workstations.","inLanguage":"en","url":"https://qurtamportfolio.vercel.app/projects/media-storage-optimization"}</script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'self' https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <svg class="sprite" aria-hidden="true"><symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol></svg>
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__wordmark" dir="ltr" aria-label="MQurtam, home page"><span>M</span>Qurtam</a>
+      <nav class="nav__pages" aria-label="Pages">
+        <ul class="nav__links" role="list">
+          <li><a class="nav__link" href="/#projects" aria-current="true">Projects</a></li>
+          <li><a class="nav__link" href="/notes">Notes</a></li>
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <button type="button" class="nav__search" id="navSearch" aria-haspopup="dialog" data-search
+          data-module="/assets/palette.js?v=c7c1bf883b" data-list="/assets/search.json?v=3d6574e721"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg><span class="sr-only">Search this site</span><kbd>Ctrl K</kbd></button>
+        <a href="/cv" class="nav__cv">CV</a>
+        <a href="/ar/projects/media-storage-optimization" class="nav__lang-btn" lang="ar" hreflang="ar" aria-label="العربية"><span class="nav__lang-full">العربية</span><span class="nav__lang-short" aria-hidden="true">ع</span></a>
+        <button type="button" class="nav__theme-btn" id="navThemeToggle" aria-label="Toggle light and dark theme">
+          <svg class="nav__theme-icon nav__theme-icon--sun" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.220 4.220l1.420 1.420M18.360 18.360l1.420 1.420M1 12h2M21 12h2M4.220 19.780l1.420-1.420M18.360 5.640l1.420-1.420" /></svg>
+          <svg class="nav__theme-icon nav__theme-icon--moon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.790A9 9 0 1 1 11.210 3 7 7 0 0 0 21 12.790z" /></svg>
+        </button>
+      </div>
+    </div>
+    <span class="nav__progress" aria-hidden="true"></span>
+  </header>
+
+  <main id="main" class="page page--media-storage-optimization container">
+    <p class="page__back"><a href="/#projects"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>All projects</a></p>
+    <h1 class="page__title">Storage and Network Optimisation</h1>
+    <p class="page__lead">A video production team had slow writes to its storage, stuttering timelines and unexpected server reboots. An audit traced the slow writes and stutter to the network path and the editing setup.</p>
+    <dl class="facts">
+      <div><dt>What</dt><dd>Infrastructure audit and fixes for a media production company</dd></div>
+      <div><dt>When</dt><dd>November 2026</dd></div>
+      <div><dt>Result</dt><dd>Sequential writes from about 110 to 300 MB/s</dd></div>
+      <div><dt>Built with</dt><dd>QNAP NAS, RAID 6, Cisco Catalyst 9300, 10GbE, Adobe Premiere Pro</dd></div>
+    </dl>
+    <section class="part" id="problem">
+      <h2><a href="#problem">Problem</a></h2>
+      <div>
+        <ul>
+          <li>Writes to the NAS stopped at about 100 to 110 MB/s.</li>
+          <li>Premiere Pro stuttered and froze while editing 4K and raw footage.</li>
+          <li>The storage server had rebooted unexpectedly under heavy load.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part" id="findings">
+      <h2><a href="#findings">Findings</a></h2>
+      <div>
+        <ul>
+          <li><strong>Link:</strong> the server and switch supported 10GbE, but the server was connected through a 1GbE copper cable.</li>
+          <li><strong>Frames:</strong> an MTU of 1500 added load on the NAS processor during media scrubbing.</li>
+          <li><strong>Editing setup:</strong> the media cache went over the network, and local scratch space was on slow drives.</li>
+          <li><strong>Power:</strong> only one of the two power supplies was installed.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part" id="fixes">
+      <h2><a href="#fixes">Fixes</a></h2>
+      <div>
+        <ul>
+          <li>Moved the server to 10GbE.</li>
+          <li>Set jumbo frames (MTU 9000) on the NAS, the switch VLAN and the workstations.</li>
+          <li>Moved the Premiere Pro media cache to fast local storage and removed corrupt scratch files.</li>
+          <li>Moved the active HD proxy libraries to the NAS array.</li>
+          <li>Ran S.M.A.R.T. checks on all ten drives. All passed.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part" id="result">
+      <h2><a href="#result">Result</a></h2>
+      <div>
+        <p>In file transfer tests from a Mac Studio, sustained sequential writes reached 300 MB/s, about three times the earlier rate. Project loading became much faster and HD proxy playback stopped stuttering.</p>
+      </div>
+    </section>
+    <section class="part" id="limits">
+      <h2><a href="#limits">Open items</a></h2>
+      <div>
+        <p>The second power supply was still to be installed and tested, and the exact cause of the reboots was not confirmed. A mirrored SSD cache was recommended as the next step.</p>
+      </div>
+    </section>
+    <p class="next"><a href="/projects/graduation-network"><span>Next project</span><strong>Network Security Architecture</strong><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <ul class="footer__links" role="list">
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/notes">Notes</a></li>
+          <li><a href="/cv">CV</a></li>
+          <li><a href="/#contact">Get in touch</a></li>
+          <li><a href="https://github.com/Mohamed-Qurtam/My_Portfolio" target="_blank" rel="noopener noreferrer">Source code</a></li>
+        </ul>
+        <p class="footer__copy">&copy; 2026 Mohamed Qurtam · Network &amp; Security Engineer</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

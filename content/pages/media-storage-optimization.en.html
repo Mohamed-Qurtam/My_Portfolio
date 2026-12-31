@@ -1,0 +1,57 @@
+<!--
+title: Storage and network optimisation for video editing
+description: Diagnosing slow network writes and editing stutter at a media production company: a QNAP NAS, a Cisco Catalyst 9300 and Mac editing workstations.
+heading: Storage and Network Optimisation
+-->
+    <p class="page__lead">A video production team had slow writes to its storage, stuttering timelines and unexpected server reboots. An audit traced the slow writes and stutter to the network path and the editing setup.</p>
+    <dl class="facts">
+      <div><dt>What</dt><dd>Infrastructure audit and fixes for a media production company</dd></div>
+      <div><dt>When</dt><dd>November 2026</dd></div>
+      <div><dt>Result</dt><dd>Sequential writes from about 110 to 300 MB/s</dd></div>
+      <div><dt>Built with</dt><dd>QNAP NAS, RAID 6, Cisco Catalyst 9300, 10GbE, Adobe Premiere Pro</dd></div>
+    </dl>
+    <section class="part" id="problem">
+      <h2>Problem</h2>
+      <div>
+        <ul>
+          <li>Writes to the NAS stopped at about 100 to 110 MB/s.</li>
+          <li>Premiere Pro stuttered and froze while editing 4K and raw footage.</li>
+          <li>The storage server had rebooted unexpectedly under heavy load.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part" id="findings">
+      <h2>Findings</h2>
+      <div>
+        <ul>
+          <li><strong>Link:</strong> the server and switch supported 10GbE, but the server was connected through a 1GbE copper cable.</li>
+          <li><strong>Frames:</strong> an MTU of 1500 added load on the NAS processor during media scrubbing.</li>
+          <li><strong>Editing setup:</strong> the media cache went over the network, and local scratch space was on slow drives.</li>
+          <li><strong>Power:</strong> only one of the two power supplies was installed.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part" id="fixes">
+      <h2>Fixes</h2>
+      <div>
+        <ul>
+          <li>Moved the server to 10GbE.</li>
+          <li>Set jumbo frames (MTU 9000) on the NAS, the switch VLAN and the workstations.</li>
+          <li>Moved the Premiere Pro media cache to fast local storage and removed corrupt scratch files.</li>
+          <li>Moved the active HD proxy libraries to the NAS array.</li>
+          <li>Ran S.M.A.R.T. checks on all ten drives. All passed.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part" id="result">
+      <h2>Result</h2>
+      <div>
+        <p>In file transfer tests from a Mac Studio, sustained sequential writes reached 300 MB/s, about three times the earlier rate. Project loading became much faster and HD proxy playback stopped stuttering.</p>
+      </div>
+    </section>
+    <section class="part" id="limits">
+      <h2>Open items</h2>
+      <div>
+        <p>The second power supply was still to be installed and tested, and the exact cause of the reboots was not confirmed. A mirrored SSD cache was recommended as the next step.</p>
+      </div>
+    </section>
