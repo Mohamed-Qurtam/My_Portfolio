@@ -16,7 +16,9 @@ import sys
 from collections import defaultdict
 
 APP = pathlib.Path(__file__).resolve().parent / "fgt_lab" / "default"
-FIELD = re.compile(r'(\w+)=(?:"([^"]*)"|(\S+))')
+FIELD = re.compile(r'(\w+)=(?:"((?:\\.|[^"\\])*)"|(\S+))')
+# FortiGate's words for a session that was let through, however it ended.
+ALLOWED = ("accept", "close", "client-rst", "server-rst", "timeout")
 
 
 def read_conf(name: str) -> configparser.ConfigParser:
@@ -34,8 +36,9 @@ APPROVED = set(re.findall(r'"([^"]+)"', _macros["approved_backup"]["definition"]
 
 
 def parse(line: str) -> dict:
-    event = {k: quoted if bare == "" else bare for k, quoted, bare in FIELD.findall(line)}
-    event["_time"] = dt.datetime.fromisoformat(f"{event['date']}T{event['time']}{event['tz'][:3]}:{event['tz'][3:]}").timestamp()
+    event = {k: re.sub(r"\\(.)", r"\1", quoted) if bare == "" else bare for k, quoted, bare in FIELD.findall(line)}
+    tz = event.get("tz", "+0000")
+    event["_time"] = dt.datetime.fromisoformat(f"{event['date']}T{event['time']}{tz[:3]}:{tz[3:]}").timestamp()
     return event
 
 
@@ -47,9 +50,9 @@ def windows(events, seconds, *keys):
     return sorted(groups.items())
 
 
-def traffic(events, src, dst=None, actions=("accept", "close")):
-    return [e for e in events if e["type"] == "traffic" and e["srcintfrole"] == src
-            and (dst is None or e["dstintfrole"] == dst) and e["action"] in actions]
+def traffic(events, src, dst=None, actions=ALLOWED):
+    return [e for e in events if e.get("type") == "traffic" and e.get("srcintfrole") == src and "dstport" in e
+            and (dst is None or e.get("dstintfrole") == dst) and e.get("action") in actions]
 
 
 def d1_port_scan(events):
@@ -80,14 +83,14 @@ def d3_admin_guessed(events):
 def d4_large_upload(events):
     allowed = [e for e in traffic(events, "lan", "wan") if e["dstip"] not in APPROVED]
     for (when, src, dst), group in windows(allowed, 3600, "srcip", "dstip"):
-        sent = sum(int(e["sentbyte"]) for e in group)
+        sent = sum(int(e.get("sentbyte", 0)) for e in group)
         if sent >= LIMIT["upload_bytes"]:
             yield when, src, f"{sent / 1024 ** 2:.0f} MB sent to {dst}"
 
 
 def d5_policy_changed(events):
     for e in events:
-        if e.get("logid") == "0100044547" and e["cfgpath"] == "firewall.policy":
+        if e.get("logid") == "0100044547" and e.get("cfgpath") == "firewall.policy":
             wide = re.search(r"(srcaddr|dstaddr)\[([^\]]*->)?all\]|service\[([^\]]*->)?ALL\]", e["cfgattr"])
             yield e["_time"], re.sub(r"^.*\((.*)\)$", r"\1", e["ui"]), f"{e['user']} changed policy {e['cfgobj']}, severity {'high' if wide else 'medium'}"
 

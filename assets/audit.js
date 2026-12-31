@@ -145,9 +145,14 @@ for (const [zone, node] of config.section('system zone').blocks) {
 const members = new Set(node.list('interface').map((id) => this.roles.get(id) || 'undefined'));
 if (!this.roles.has(zone)) this.roles.set(zone, members.size === 1 ? [...members][0] : 'undefined');
 }
+for (const member of config.section('system sdwan').section('members').blocks.values()) {
+if (this.roles.get(member.get('interface')) === 'wan') this.roles.set(member.get('zone', 'virtual-wan-link'), 'wan');
+}
 }
 policies() { return [...this.config.section('firewall policy').blocks]; }
-hasRole(interfaces, role) { return interfaces.some((id) => this.roles.get(id) === role); }
+hasRole(interfaces, role) { // "any" includes the internet side
+return interfaces.some((id) => (role === 'wan' && id.toLowerCase() === 'any') || this.roles.get(id) === role);
+}
 expand(names, section, seen = []) {
 const groups = this.config.section(section).blocks;
 const out = new Set();
@@ -180,7 +185,7 @@ ports(names) { return this.once('service', names, () => this.findPorts(names)); 
 findPorts(names) {
 const custom = this.config.section('firewall service custom').blocks;
 const out = new Map();
-const port = (text) => (/^\d+$/.test(text) ? Number(text) : refuse('port', { value: text }));
+const port = (text) => (/^\d+$/.test(text) && Number(text) <= 65535 ? Number(text) : refuse('port', { value: text }));
 for (const name of this.expand(names, 'firewall service group')) {
 const node = custom.get(name), ranges = [];
 if (node) ['tcp', 'udp'].forEach((proto) => read(node, `${proto}-portrange`, (items) => items.forEach((item) => {
@@ -213,6 +218,7 @@ if (!wide.has(name) && !inside) return false;
 }
 if (!narrow.size) return false;
 }
+if (later.get('service-negate', 'disable') === 'enable') return false;
 if (isAny(earlier.list('service'))) return true;
 const wide = scope.ports(earlier.list('service')), narrow = scope.ports(later.list('service'));
 const open = known(wide);
@@ -251,18 +257,22 @@ if (cover && cover[0]) tell('FGT08', `policy ${cover[0]} above it already matche
 earlier.push([number, policy]);
 if (policy.get('action', 'deny') !== 'accept') continue;
 const src = policy.list('srcintf'), dst = policy.list('dstintf'), services = policy.list('service');
-const fromAny = isAny(policy.list('srcaddr')), toAny = isAny(policy.list('dstaddr')), anyService = isAny(services);
+const fromAny = isAny(policy.list('srcaddr')), toAny = isAny(policy.list('dstaddr'));
+const listedAll = isAny(services), negated = policy.get('service-negate', 'disable') === 'enable'; // everything except the list
+const anyService = listedAll && !negated;
 const ports = scope.ports(services);
+const allows = (proto, port) => (negated ? !(listedAll || opens(ports, proto, port)) : opens(ports, proto, port));
 const fromWan = scope.hasRole(src, 'wan'), toWan = scope.hasRole(dst, 'wan');
 const [from, to] = [src.join(', '), dst.join(', ')];
 if (anyService && fromAny && toAny) tell('FGT01', `${from} to ${to}, all to all, service ALL`, { from, to });
 else if (anyService) tell('FGT02', 'list the services it needs instead of ALL');
+else if (negated && !listedAll) tell('FGT02', 'it allows every service except the listed ones; list the services it needs');
 if (fromWan && fromAny) {
-const found = EXPOSED.filter(([port]) => anyService || opens(ports, 'tcp', port)).map(([, label]) => label);
+const found = EXPOSED.filter(([port]) => anyService || allows('tcp', port)).map(([, label]) => label);
 if (found.length) tell('FGT03', `${found.join(', ')} open from ${from}; use a VPN or limit the source`, { found, from });
 }
 if (scope.hasRole(src, 'dmz') && scope.hasRole(dst, 'lan')) tell('FGT04', `${from} to ${to}; a hacked public server could reach office PCs`, { from, to });
-const clear = CLEARTEXT.filter(([proto, port]) => opens(ports, proto, port)).map(([, , label]) => label);
+const clear = CLEARTEXT.filter(([proto, port]) => allows(proto, port)).map(([, , label]) => label);
 if (clear.length) tell('FGT06', `${clear.join(', ')}; use SSH or SFTP`, { clear });
 if ((fromWan || toWan) && (policy.get('utm-status', 'disable') !== 'enable' || !PROFILES.some((key) => policy.get(key)))) tell('FGT07', 'no IPS, antivirus, web or application profile is applied');
 const log = policy.get('logtraffic', 'utm');

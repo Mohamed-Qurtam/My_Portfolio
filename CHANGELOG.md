@@ -4,6 +4,18 @@ All notable improvements, security hardening measures, architectural decouplings
 
 ---
 
+## Unreleased
+
+### Fixed
+- **Splunk detections:** sessions ended by a reset or a timeout now count in D4 and D6. Time is read from `eventtime`, so the zone of the Splunk server does not matter. Not run in Splunk again yet.
+- **detections.py:** events without a port or a time zone no longer stop the run, and an escaped quote cannot add a field.
+- **Audit tool:** `any` as the source interface and custom SD-WAN zones count as internet-facing, negated services are read the right way round, ports above 65535 are refused, control characters in names are shown and not sent to the terminal, and very deeply nested groups end with a message.
+
+### Security
+- The CI jobs can only read the repository, and its actions are pinned to a commit.
+
+---
+
 ## [5.8.0] - 2026-12-29
 
 ### New

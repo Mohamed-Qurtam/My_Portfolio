@@ -115,5 +115,22 @@ class SplunkApp(unittest.TestCase):
         self.assertEqual(made, (ROOT / "samples" / "fortigate.log").read_text(encoding="utf-8"))
 
 
+class RealLogs(unittest.TestCase):
+    def test_sessions_ended_by_reset_or_timeout_still_count(self):
+        for ending in ("client-rst", "server-rst", "timeout"):
+            for name in ("D4", "D6"):
+                with self.subTest(name=name, ending=ending):
+                    lines = [line.replace('action="close"', f'action="{ending}"') for line in logs(name)]
+                    self.assertEqual(fired(lines), [name])
+
+    def test_events_without_ports_or_time_zone_do_not_stop_the_run(self):
+        ping = 'date=2026-12-20 time=10:00:00 type="traffic" srcip=10.0.10.5 srcintfrole="lan" dstip=192.0.2.1 dstintfrole="wan" action="accept"'
+        probe = ping.replace('srcintfrole="lan"', 'srcintfrole="wan"').replace('"accept"', '"deny"')
+        self.assertEqual(fired([ping, probe]), [])
+
+    def test_an_escaped_quote_cannot_add_a_field(self):
+        event = detections.parse(r'date=2026-12-20 time=10:00:00 srcip=10.0.0.1 user="a\" srcip=9.9.9.9 x=\""')
+        self.assertEqual(event["srcip"], "10.0.0.1")
+
 if __name__ == "__main__":
     unittest.main()

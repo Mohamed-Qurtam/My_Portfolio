@@ -159,10 +159,20 @@ class Scope:
             members = {self.roles.get(i, "undefined") for i in node.settings.get("interface", [])}
             self.roles.setdefault(zone, members.pop() if len(members) == 1 else "undefined")
 
+        sdwan = config.section("system sdwan")
+        zones: dict[str, set[str]] = {}
+        for member in sdwan.section("members").blocks.values():
+            zones.setdefault(member.get("zone", "virtual-wan-link"), set()).add(self.roles.get(member.get("interface"), "undefined"))
+        for zone, members in zones.items():
+            if "wan" in members:  # one way out to the internet is enough
+                self.roles[zone] = "wan"
+
     def policies(self) -> list[tuple[str, Node]]:
         return list(self.config.section("firewall policy").blocks.items())
 
     def has_role(self, interfaces: list[str], role: str) -> bool:
+        if role == "wan" and any(i.lower() == "any" for i in interfaces):
+            return True  # "any" includes the internet side
         return any(self.roles.get(i) == role for i in interfaces)
 
     def _expand(self, names: list[str], section: str, seen: frozenset = frozenset()) -> set[str]:
@@ -213,7 +223,7 @@ class Scope:
 
 
 def as_port(text: str) -> int:
-    if not (text.isascii() and text.isdigit()):
+    if not (text.isascii() and text.isdigit() and int(text) <= 65535):
         raise ValueError(f"'{text}' is not a port")
     return int(text)
 
@@ -248,6 +258,8 @@ def covers(scope: Scope, earlier: Node, later: Node) -> bool:
                 return False
         if not narrow:
             return False
+    if later.get("service-negate", "disable") == "enable":
+        return False
     if is_any(earlier.settings.get("service", [])):
         return True
     wide_ports, narrow_ports = scope.ports(earlier.settings.get("service", [])), scope.ports(later.settings.get("service", []))
@@ -294,21 +306,30 @@ def audit(root: Node, roles: dict[str, str] | None = None) -> list[Finding]:
 
             src, dst = policy.settings.get("srcintf", []), policy.settings.get("dstintf", [])
             from_any, to_any = is_any(policy.settings.get("srcaddr", [])), is_any(policy.settings.get("dstaddr", []))
-            any_service = is_any(policy.settings.get("service", []))
+            listed_all = is_any(policy.settings.get("service", []))
+            negated = policy.get("service-negate", "disable") == "enable"  # everything except the list
+            any_service = listed_all and not negated
             ports = scope.ports(policy.settings.get("service", []))
+
+            def allows(proto: str, port: int) -> bool:
+                if negated:
+                    return not (listed_all or opens(ports, proto, port))
+                return opens(ports, proto, port)
             from_wan, to_wan = scope.has_role(src, "wan"), scope.has_role(dst, "wan")
 
             if any_service and from_any and to_any:
                 report("FGT01", where, f"{', '.join(src)} to {', '.join(dst)}, all to all, service ALL")
             elif any_service:
                 report("FGT02", where, "list the services it needs instead of ALL")
+            elif negated and not listed_all:
+                report("FGT02", where, "it allows every service except the listed ones; list the services it needs")
             if from_wan and from_any:
-                found = [label for port, label in EXPOSED.items() if any_service or opens(ports, "tcp", port)]
+                found = [label for port, label in EXPOSED.items() if any_service or allows("tcp", port)]
                 if found:
                     report("FGT03", where, f"{', '.join(found)} open from {', '.join(src)}; use a VPN or limit the source")
             if scope.has_role(src, "dmz") and scope.has_role(dst, "lan"):
                 report("FGT04", where, f"{', '.join(src)} to {', '.join(dst)}; a hacked public server could reach office PCs")
-            clear = [label for (proto, port), label in CLEARTEXT.items() if opens(ports, proto, port)]
+            clear = [label for (proto, port), label in CLEARTEXT.items() if allows(proto, port)]
             if clear:
                 report("FGT06", where, f"{', '.join(clear)}; use SSH or SFTP")
             if (from_wan or to_wan) and (policy.get("utm-status", "disable") != "enable" or not any(policy.get(p) for p in PROFILES)):
@@ -325,11 +346,16 @@ def audit(root: Node, roles: dict[str, str] | None = None) -> list[Finding]:
 
 # ---------- Output ----------
 
+def printable(text: str) -> str:
+    """Names come from the file: control characters must not reach the terminal as they are."""
+    return "".join(c if c.isprintable() else repr(c)[1:-1] for c in text)
+
+
 def as_text(findings: list[Finding], source: str) -> str:
     totals = {s: sum(f.severity == s for f in findings) for s in reversed(SEVERITIES)}
     lines = [f"{source}: {len(findings)} findings (" + ", ".join(f"{n} {s}" for s, n in totals.items()) + ")", ""]
     for f in findings:
-        lines += [f"{f.severity.upper():<9}{f.check}  {f.title}", f"{'':<16} {f.where}: {f.detail}"]
+        lines += [f"{f.severity.upper():<9}{f.check}  {f.title}", printable(f"{'':<16} {f.where}: {f.detail}")]
     return "\n".join(lines).rstrip()
 
 
@@ -352,6 +378,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         with open(args.config, encoding="utf-8", errors="replace") as handle:
             findings = audit(parse_config(handle.read()), roles)
+    except RecursionError:
+        print(f"{args.config}: groups are nested too deeply", file=sys.stderr)
+        return 2
     except (OSError, ValueError) as error:  # not readable, cut off, or an address or port that is none
         print(f"{args.config}: {error}", file=sys.stderr)
         return 2

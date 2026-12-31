@@ -47,14 +47,16 @@ The sample is 1,244 events for 20 December 2026. The normal traffic contains loo
 
 ## What is tested, and what is not
 
-- `python3 -m unittest discover -s tests` runs 13 tests. Each attack raises only its own alert, 20 different normal days raise none, and the limits hold one event below and at the threshold.
+- `python3 -m unittest discover -s tests` runs 16 tests. Each attack raises only its own alert, 20 different normal days raise none, and the limits hold one event below and at the threshold.
 - `detections.py` repeats the logic of the searches in Python and reads its limits from the same `macros.conf`.
 - **The searches were run in Splunk Enterprise 10.9.0** on 28 December 2026, as saved reports over all time. They returned the same six alerts as `detections.py` on the sample log, and none on three normal days (3,351 events). This was done by hand: CI runs only the Python tests.
+- The searches and `props.conf` were changed on 31 December 2026 (sessions ended by a reset or timeout now count, and time is read from `eventtime`). This version has not been run in Splunk again.
 - They have not been run on logs from a real network.
 
 ## Limits
 
 - The logs are invented. Field names and log IDs follow Fortinet's log reference: `0000000013` for forward traffic, `0100032001` and `0100032002` for admin logins, `0100044547` for a changed object.
+- D6 measures the spread of all gaps, so one extra connection to the same address and port, hours away, can hide a beacon.
 - D1, D2 and D4 count in fixed windows, so an attack that straddles two windows can stay under the limit.
 - A patient attacker stays under every limit. Lower limits catch more and cost more false alarms; measure your own normal traffic first.
 - D1 and D2 need the implicit deny to be logged (`set fwpolicy-implicit-log enable`).

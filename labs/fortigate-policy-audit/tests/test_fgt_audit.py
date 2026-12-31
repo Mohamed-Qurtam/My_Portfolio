@@ -196,5 +196,51 @@ class CommandLine(unittest.TestCase):
         self.assertIn("'80x' is not a port", out)
 
 
+import fgt_audit  # noqa: E402
+
+
+class Reach(unittest.TestCase):
+    """RDP to everybody, reached through ways that hide the internet side."""
+
+    def found(self, source, extra="", service="RDP", options=""):
+        text = f"""config system interface
+edit "wan1"
+set role wan
+next
+end
+{extra}config firewall policy
+edit 1
+set name "x"
+set srcintf "{source}"
+set dstintf "port2"
+set srcaddr "all"
+set dstaddr "all"
+set service "{service}"
+set action accept
+{options}next
+end
+"""
+        return {f.check for f in fgt_audit.audit(fgt_audit.parse_config(text))}
+
+    def test_any_interface(self):
+        self.assertIn("FGT03", self.found("any"))
+
+    def test_sdwan_zone(self):
+        sdwan = 'config system sdwan\nconfig members\nedit 1\nset interface "wan1"\nset zone "out"\nnext\nend\nend\n'
+        self.assertIn("FGT03", self.found("out", sdwan))
+
+    def test_negated_services(self):
+        found = self.found("wan1", service="HTTPS", options="set service-negate enable\n")
+        self.assertLessEqual({"FGT02", "FGT03", "FGT06"}, found)
+
+    def test_port_out_of_range(self):
+        custom = 'config firewall service custom\nedit "bad"\nset tcp-portrange 99999\nnext\nend\n'
+        with self.assertRaises(ValueError):
+            self.found("wan1", custom, service="bad")
+
+    def test_control_characters_are_shown_not_sent(self):
+        finding = fgt_audit.Finding("FGT12", "low", "t", "policy 1 (\x1b[2J)", "d")
+        self.assertNotIn("\x1b", fgt_audit.as_text([finding], "f"))
+
 if __name__ == "__main__":
     unittest.main()
