@@ -69,4 +69,4 @@ A change goes into both. `tests/test_browser_copy.py` runs both on every configu
 python3 -m unittest discover -s tests
 ```
 
-29 tests: each check on its own, the cases that must stay quiet, multi-VDOM backups, damaged files, and the two copies against each other. The last one needs Node.js and is skipped without it.
+34 tests: each check on its own, the cases that must stay quiet, multi-VDOM backups, damaged files, and the two copies against each other. The last one needs Node.js and is skipped without it.
