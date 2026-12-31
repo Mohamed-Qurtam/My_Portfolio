@@ -44,6 +44,7 @@ const LISTS = { en: 'search.json', ar: 'search-ar.json' };
 
 // The last page is in English only.
 const PAGES = [
+  { slug: 'projects/media-storage-optimization', nav: 'projects' },
   { slug: 'projects/graduation-network', nav: 'projects' },
   { slug: 'projects/fortigate-splunk-detections', nav: 'projects' },
   { slug: 'projects/firewall-policy-audit', nav: 'projects' },
